@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Harga Pangan Pokok &amp; Prediksi 3 Bulan — PANEN-AI</title>
+<title>Harga Pangan Pokok, Merk &amp; Prediksi 3 Bulan — PANEN-AI</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -12,14 +12,14 @@
 
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
-   PREDIKSI.HTML — Regional Staple Food Prices & 3-Month Forecast Styles
-   Aligned 100% with /assets/panen-ui.css design tokens (Light & Dark)
+   PREDIKSI.HTML — Phase 2 Granular 4-Level Wilayah, 39 Commodities,
+   Brand Comparison (MinyakKita vs Bimoli, etc.) & 3-Month AI Forecast
    ═══════════════════════════════════════════════════════════════════════ */
 
 .forecast-hero {
   border-radius: var(--panen-radius-lg);
-  padding: 26px 28px;
-  margin-bottom: 20px;
+  padding: 24px 28px;
+  margin-bottom: 18px;
   border: 1px solid rgba(52, 211, 153, 0.24);
   box-shadow: var(--panen-shadow-lg);
   position: relative;
@@ -29,8 +29,8 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
-  gap: 22px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.9fr);
+  gap: 20px;
   align-items: start;
 }
 
@@ -46,14 +46,14 @@
   font-family: var(--panen-mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.45px;
   text-transform: uppercase;
   margin-bottom: 10px;
 }
 
 .forecast-hero h1 {
   margin: 0;
-  font-size: clamp(22px, 2.6vw, 31px);
+  font-size: clamp(22px, 2.5vw, 30px);
   font-weight: 800;
   line-height: 1.18;
   letter-spacing: -0.6px;
@@ -65,11 +65,11 @@
 }
 
 .hero-desc {
-  margin: 10px 0 14px;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: rgba(236, 253, 245, 0.78);
-  max-width: 680px;
+  margin: 9px 0 13px;
+  font-size: 13.2px;
+  line-height: 1.58;
+  color: rgba(236, 253, 245, 0.8);
+  max-width: 700px;
 }
 
 .region-staple-banner {
@@ -77,7 +77,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  padding: 11px 14px;
+  padding: 10px 14px;
   border-radius: 12px;
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(52, 211, 153, 0.28);
@@ -98,7 +98,7 @@
 }
 
 .region-staple-note {
-  font-size: 12.5px;
+  font-size: 12.2px;
   color: #d1fae5;
   line-height: 1.45;
   flex: 1;
@@ -108,62 +108,32 @@
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 9px;
   align-items: center;
 }
 
-/* Regional Control Box inside Hero */
 .hero-control-box {
-  background: rgba(6, 24, 16, 0.76);
+  background: rgba(6, 24, 16, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(52, 211, 153, 0.24);
   border-radius: var(--panen-radius);
-  padding: 16px 18px;
+  padding: 15px 17px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .control-label {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.7px;
   text-transform: uppercase;
   color: #6ee7b7;
   margin-bottom: 6px;
-}
-
-.hero-select {
-  width: 100%;
-  padding: 10px 34px 10px 13px;
-  border-radius: 10px;
-  border: 1px solid rgba(52, 211, 153, 0.34);
-  background: rgba(11, 38, 25, 0.92);
-  color: #ffffff;
-  font-family: var(--panen-font);
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2334d399' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.hero-select:focus {
-  outline: none;
-  border-color: #34d399;
-  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.24);
-}
-
-.hero-select option {
-  background: #061810;
-  color: #ecfdf5;
 }
 
 .preset-chips {
@@ -207,7 +177,7 @@
   font-size: 9.5px;
   padding: 1px 5px;
   border-radius: 4px;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(0, 0, 0, 0.25);
   color: #a7f3d0;
 }
 
@@ -223,7 +193,7 @@
 
 .weight-strip-label {
   font-size: 11.5px;
-  color: rgba(209, 250, 229, 0.8);
+  color: rgba(209, 250, 229, 0.82);
   font-weight: 600;
 }
 
@@ -245,18 +215,70 @@
   cursor: pointer;
   transition: all 0.15s ease;
 }
-
 .weight-btn:hover { border-color: #34d399; color: #fff; }
 .weight-btn.active { background: #10b981; border-color: #34d399; color: #05140d; }
 
-/* ── KPI ROW ── */
-.kpi-strip {
-  margin-bottom: 20px;
+/* ── 4-LEVEL WILAYAH CASCADING PICKER CARD ── */
+.wilayah-card {
+  margin-bottom: 18px;
+  padding: 16px 18px;
 }
 
-.kpi-clickable {
-  cursor: pointer;
+.wilayah-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
 }
+
+.wilayah-custom-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.custom-desa-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 250px;
+  max-width: 390px;
+}
+
+.custom-desa-input-wrap .panen-input {
+  height: 34px;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.calibration-bar {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.calibration-breakdown {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--panen-muted);
+}
+
+/* ── KPI ROW ── */
+.kpi-strip {
+  margin-bottom: 18px;
+}
+
+.kpi-clickable { cursor: pointer; }
 
 .kpi-primary-border {
   border-color: rgba(16, 185, 129, 0.38);
@@ -266,13 +288,18 @@
   background: linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, var(--panen-surface) 64%);
 }
 
-/* ── COMMODITY SELECTOR RAIL ── */
+/* ── CATEGORY TABS & COMMODITY RAIL ── */
+.category-strip-card {
+  margin-bottom: 18px;
+  padding: 14px 18px;
+}
+
 .commodity-rail {
   display: flex;
   gap: 7px;
   overflow-x: auto;
-  padding: 2px 2px 8px;
-  margin-bottom: 14px;
+  padding: 6px 2px 6px;
+  margin-top: 8px;
   scrollbar-width: thin;
 }
 
@@ -318,7 +345,6 @@
   background: #10b981;
   color: #ffffff;
   font-weight: 800;
-  letter-spacing: 0.3px;
 }
 
 .commodity-chip .pct-mini {
@@ -334,6 +360,83 @@
 .pct-down { background: var(--status-aman-bg);   color: var(--status-aman-text); }
 .pct-flat { background: var(--panen-surface-3);  color: var(--panen-muted); }
 
+/* ── BRAND COMPARISON PANEL ── */
+.brand-panel {
+  margin-bottom: 18px;
+}
+
+.brand-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-card-months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--panen-border);
+  font-family: var(--panen-mono);
+  font-size: 10.5px;
+}
+
+.brand-month-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brand-month-cell span:first-child {
+  font-size: 9.5px;
+  color: var(--panen-muted);
+  font-weight: 600;
+}
+
+.brand-month-cell span:last-child {
+  font-weight: 700;
+  color: var(--panen-ink);
+}
+
+.brand-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.brand-verified-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(6, 182, 212, 0.14);
+  color: #0e7490;
+  border: 1px solid rgba(6, 182, 212, 0.34);
+  font-size: 10px;
+  font-weight: 800;
+}
+[data-theme="dark"] .brand-verified-tag { color: #67e8f9; }
+
+.brand-report-mini {
+  background: transparent;
+  border: 1px solid var(--panen-border);
+  color: var(--panen-muted);
+  border-radius: 7px;
+  padding: 3px 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.brand-report-mini:hover {
+  border-color: var(--panen-emerald-500);
+  color: var(--panen-emerald-600);
+}
+
 /* ── MAIN FORECAST CHART + INSIGHT LAYOUT ── */
 .forecast-main-grid {
   display: grid;
@@ -344,7 +447,7 @@
 
 .chart-canvas-wrap {
   position: relative;
-  height: 330px;
+  height: 335px;
   width: 100%;
 }
 
@@ -355,10 +458,11 @@
   border-radius: 9px;
   padding: 3px;
   gap: 3px;
+  flex-wrap: wrap;
 }
 
 .chart-mode-btn {
-  padding: 5px 11px;
+  padding: 5px 10px;
   border-radius: 7px;
   border: none;
   background: transparent;
@@ -380,11 +484,11 @@
 .milestone-stack {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .milestone-card {
-  padding: 12px 14px;
+  padding: 11px 14px;
   border-radius: 12px;
   border: 1px solid var(--panen-border);
   background: var(--panen-surface-2);
@@ -408,12 +512,7 @@
   background: rgba(16, 185, 129, 0.12);
 }
 
-.milestone-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
+.milestone-meta { display: flex; flex-direction: column; gap: 2px; }
 .milestone-kicker {
   font-size: 10px;
   font-weight: 800;
@@ -421,18 +520,8 @@
   letter-spacing: 0.7px;
   color: var(--panen-muted);
 }
-
-.milestone-month {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--panen-ink);
-}
-
-.milestone-ci {
-  font-family: var(--panen-mono);
-  font-size: 10.5px;
-  color: var(--panen-muted);
-}
+.milestone-month { font-size: 13px; font-weight: 800; color: var(--panen-ink); }
+.milestone-ci { font-family: var(--panen-mono); font-size: 10.5px; color: var(--panen-muted); }
 
 .milestone-right {
   text-align: right;
@@ -441,29 +530,23 @@
   align-items: flex-end;
   gap: 4px;
 }
-
-.milestone-price {
-  font-family: var(--panen-mono);
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--panen-ink);
-}
+.milestone-price { font-family: var(--panen-mono); font-size: 15.5px; font-weight: 800; color: var(--panen-ink); }
 
 .driver-box {
-  padding: 13px 15px;
+  padding: 12px 14px;
   border-radius: 12px;
   border: 1px solid var(--panen-border);
   background: var(--panen-surface-2);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .driver-title {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -471,11 +554,7 @@
 }
 [data-theme="dark"] .driver-title { color: #34d399; }
 
-.driver-text {
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--panen-ink-2);
-}
+.driver-text { font-size: 12.3px; line-height: 1.55; color: var(--panen-ink-2); }
 
 .hedge-callout {
   padding: 11px 13px;
@@ -486,12 +565,10 @@
   flex-direction: column;
   gap: 8px;
 }
-
 .hedge-callout.is-urgent {
   background: linear-gradient(135deg, rgba(239, 68, 68, 0.11), rgba(249, 115, 22, 0.09));
   border-color: rgba(239, 68, 68, 0.34);
 }
-
 .hedge-head {
   display: flex;
   align-items: center;
@@ -509,14 +586,14 @@
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .search-wrap {
   position: relative;
-  min-width: 230px;
+  min-width: 240px;
   flex: 1;
-  max-width: 320px;
+  max-width: 360px;
 }
 
 .search-wrap i {
@@ -529,52 +606,23 @@
   pointer-events: none;
 }
 
-.search-wrap .panen-input {
-  padding-left: 34px;
-}
+.search-wrap .panen-input { padding-left: 34px; }
 
-.panen-table th.sortable {
-  cursor: pointer;
-  user-select: none;
-  transition: color 0.15s ease;
-}
-
-.panen-table th.sortable:hover {
-  color: var(--panen-emerald-600);
-}
-
-.panen-table th.sort-active {
-  color: var(--panen-emerald-700);
-}
+.panen-table th.sortable { cursor: pointer; user-select: none; transition: color 0.15s ease; }
+.panen-table th.sortable:hover { color: var(--panen-emerald-600); }
+.panen-table th.sort-active { color: var(--panen-emerald-700); }
 [data-theme="dark"] .panen-table th.sort-active { color: #34d399; }
 
-.panen-table tbody tr.row-primary-staple {
-  background: rgba(16, 185, 129, 0.07);
-}
-
+.panen-table tbody tr.row-primary-staple { background: rgba(16, 185, 129, 0.07); }
 .panen-table tbody tr.row-selected {
   box-shadow: inset 3px 0 0 var(--panen-emerald-500);
   background: rgba(16, 185, 129, 0.11);
 }
+.panen-table tbody tr.row-clickable { cursor: pointer; }
 
-.panen-table tbody tr.row-clickable {
-  cursor: pointer;
-}
-
-.comm-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.comm-name-row {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-  font-weight: 700;
-  color: var(--panen-ink);
-}
+.comm-cell { display: flex; flex-direction: column; gap: 4px; }
+.comm-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-weight: 700; color: var(--panen-ink); }
+.comm-cat { font-size: 11px; color: var(--panen-muted); }
 
 .staple-primer-tag {
   display: inline-flex;
@@ -584,9 +632,8 @@
   border-radius: 999px;
   background: linear-gradient(135deg, #10b981, #059669);
   color: #ffffff;
-  font-size: 10px;
+  font-size: 9.8px;
   font-weight: 800;
-  letter-spacing: 0.3px;
 }
 
 .staple-secondary-tag {
@@ -598,35 +645,22 @@
   background: var(--panen-cyan-bg);
   color: #0e7490;
   border: 1px solid rgba(6, 182, 212, 0.28);
-  font-size: 10px;
+  font-size: 9.8px;
   font-weight: 700;
 }
 [data-theme="dark"] .staple-secondary-tag { color: #67e8f9; }
 
-.comm-cat {
-  font-size: 11px;
-  color: var(--panen-muted);
-}
-
-.price-cell-main {
-  font-family: var(--panen-mono);
-  font-weight: 700;
-  font-size: 13px;
-  color: var(--panen-ink);
-}
-
-.price-cell-sub {
-  font-family: var(--panen-mono);
-  font-size: 10.5px;
-  color: var(--panen-muted);
-  margin-top: 2px;
-}
-
-.spark-cell {
+.brand-pills-inline {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3px;
 }
+
+.price-cell-main { font-family: var(--panen-mono); font-weight: 700; font-size: 13px; color: var(--panen-ink); }
+.price-cell-sub { font-family: var(--panen-mono); font-size: 10.5px; color: var(--panen-muted); margin-top: 2px; }
+
+.spark-cell { display: flex; align-items: center; gap: 9px; }
 
 .delta-pill {
   display: inline-flex;
@@ -639,7 +673,6 @@
   font-weight: 700;
   white-space: nowrap;
 }
-
 .delta-up   { background: var(--status-krisis-bg); color: var(--status-krisis-text); }
 .delta-warn { background: var(--status-siaga-bg);  color: var(--status-siaga-text); }
 .delta-down { background: var(--status-aman-bg);   color: var(--status-aman-text); }
@@ -653,17 +686,8 @@
   align-items: stretch;
 }
 
-.comparison-chart-wrap {
-  position: relative;
-  height: 360px;
-  width: 100%;
-}
-
-.hotspot-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+.comparison-chart-wrap { position: relative; height: 360px; width: 100%; }
+.hotspot-stack { display: flex; flex-direction: column; gap: 10px; }
 
 .hotspot-card {
   padding: 12px 14px;
@@ -676,13 +700,11 @@
   cursor: pointer;
   transition: all 0.18s var(--panen-ease);
 }
-
 .hotspot-card:hover {
   border-color: var(--panen-emerald-500);
   transform: translateY(-2px);
   box-shadow: var(--panen-shadow-sm);
 }
-
 .hotspot-kicker {
   font-size: 10px;
   font-weight: 800;
@@ -693,25 +715,10 @@
   align-items: center;
   justify-content: space-between;
 }
-
-.hotspot-prov {
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--panen-ink);
-}
-
-.hotspot-val {
-  font-family: var(--panen-mono);
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--panen-emerald-700);
-}
+.hotspot-prov { font-size: 14px; font-weight: 800; color: var(--panen-ink); }
+.hotspot-val { font-family: var(--panen-mono); font-size: 16px; font-weight: 800; color: var(--panen-emerald-700); }
 [data-theme="dark"] .hotspot-val { color: #34d399; }
-
-.hotspot-sub {
-  font-size: 11px;
-  color: var(--panen-muted);
-}
+.hotspot-sub { font-size: 11px; color: var(--panen-muted); }
 
 /* ── XGBOOST DAILY SIMULATOR & 4-WEEK HEATMAP SECTION ── */
 .xgb-controls-bar {
@@ -749,26 +756,14 @@
   border: 1px solid var(--panen-border);
   background: var(--panen-surface-2);
 }
-
 .xgb-month-card.current {
   border-color: var(--panen-emerald-500);
   background: var(--panen-emerald-50);
 }
-[data-theme="dark"] .xgb-month-card.current {
-  background: rgba(16, 185, 129, 0.12);
-}
+[data-theme="dark"] .xgb-month-card.current { background: rgba(16, 185, 129, 0.12); }
 
-.xgb-chart-wrap {
-  position: relative;
-  height: 250px;
-  width: 100%;
-  margin-bottom: 18px;
-}
-
-.heatmap-scroll {
-  max-height: 310px;
-  overflow: auto;
-}
+.xgb-chart-wrap { position: relative; height: 250px; width: 100%; margin-bottom: 18px; }
+.heatmap-scroll { max-height: 310px; overflow: auto; }
 
 .heat-cell {
   display: inline-flex;
@@ -786,14 +781,7 @@
 .heat-waspada { background: var(--status-waspada-bg); color: var(--status-waspada-text); }
 .heat-aman    { background: var(--status-aman-bg);    color: var(--status-aman-text); }
 
-.topn-list {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  max-height: 310px;
-  overflow-y: auto;
-}
-
+.topn-list { display: flex; flex-direction: column; gap: 7px; max-height: 310px; overflow-y: auto; }
 .topn-row-item {
   display: flex;
   align-items: center;
@@ -805,11 +793,7 @@
   cursor: pointer;
   transition: border-color 0.16s ease, transform 0.16s ease;
 }
-
-.topn-row-item:hover {
-  border-color: var(--panen-emerald-500);
-  transform: translateX(2px);
-}
+.topn-row-item:hover { border-color: var(--panen-emerald-500); transform: translateX(2px); }
 
 /* ── BOTTOM AI SUPPLY CHAIN CTA BANNER ── */
 .mbg-cta-banner {
@@ -823,57 +807,54 @@
   gap: 20px;
   flex-wrap: wrap;
 }
+.mbg-cta-content { position: relative; z-index: 2; max-width: 720px; }
+.mbg-cta-content h3 { margin: 6px 0 6px; font-size: 20px; font-weight: 800; color: #ffffff; }
+.mbg-cta-content p { margin: 0; font-size: 13.5px; color: rgba(236, 253, 245, 0.8); line-height: 1.55; }
+.mbg-cta-actions { position: relative; z-index: 2; display: flex; gap: 10px; flex-wrap: wrap; }
 
-.mbg-cta-content {
-  position: relative;
-  z-index: 2;
-  max-width: 720px;
+/* ── MODAL FORM FIELDS ── */
+.modal-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.mbg-cta-content h3 {
-  margin: 6px 0 6px;
-  font-size: 20px;
-  font-weight: 800;
-  color: #ffffff;
+.modal-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--panen-muted);
+  margin-bottom: 5px;
 }
 
-.mbg-cta-content p {
-  margin: 0;
-  font-size: 13.5px;
-  color: rgba(236, 253, 245, 0.8);
+.report-result-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--panen-emerald-50);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  font-size: 12.5px;
   line-height: 1.55;
+  color: var(--panen-ink);
+  display: none;
 }
+[data-theme="dark"] .report-result-box { background: rgba(16, 185, 129, 0.14); }
 
-.mbg-cta-actions {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
+.section-gap { margin-bottom: 20px; }
 
-.section-gap {
-  margin-bottom: 20px;
-}
-
-/* Responsive */
 @media (max-width: 1120px) {
   .forecast-hero-grid,
   .forecast-main-grid,
-  .comparison-grid {
-    grid-template-columns: 1fr;
-  }
-  .xgb-controls-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .comparison-grid { grid-template-columns: 1fr; }
+  .xgb-controls-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 700px) {
   .forecast-hero { padding: 18px 16px; }
   .xgb-controls-bar,
-  .xgb-month-cards {
-    grid-template-columns: 1fr;
-  }
+  .xgb-month-cards,
+  .modal-grid-2 { grid-template-columns: 1fr; }
   .mbg-cta-banner { padding: 18px 16px; }
 }
 </style>
@@ -883,18 +864,18 @@
 <main class="panen-container">
 
   <!-- ═══════════════════════════════════════════════════════════════════
-       1. GEOSPATIAL COMMAND HERO + REGIONAL SELECTOR
+       1. GEOSPATIAL COMMAND HERO
        ═══════════════════════════════════════════════════════════════════ -->
   <section class="panen-command-hero forecast-hero panen-reveal" style="--stagger:0;">
     <div class="forecast-hero-grid">
       <div>
         <div class="hero-kicker">
           <i class="fa-solid fa-satellite-dish"></i>
-          <span>Proyeksi Harga Pangan 3 Bulan · 38 Provinsi · 13 Komoditas Pokok</span>
+          <span>Proyeksi 3 Bulan · 4 Tingkat Wilayah (Desa) · 39 Komoditas · Multi-Merk</span>
         </div>
         <h1>Harga Pangan Pokok · <span id="heroRegionTitle">Nasional</span></h1>
         <p class="hero-desc" id="heroRegionDesc">
-          Pantau harga pasar realtime seluruh bahan pangan pokok (Beras, Sagu, Jagung, Singkong, Protein &amp; Bumbu) beserta prediksi 3 bulan ke depan dengan pita kepercayaan AI dan deteksi pangan pokok primer lokal.
+          Pantau harga pasar realtime dari tingkat Provinsi hingga <strong>Desa/Kelurahan</strong> untuk <strong>39 bahan pokok</strong> (Beras, Sagu, Jagung, Tepung, Tahu, Tempe, Sayur, Buah, Ikan, Merica, Ketumbar &amp; Minyak Goreng) lengkap dengan perbandingan merk seperti <strong>MinyakKita vs Bimoli</strong>.
         </p>
 
         <div class="region-staple-banner" id="regionStapleBanner">
@@ -902,7 +883,7 @@
             <i class="fa-solid fa-wheat-awn"></i> Pangan Pokok Primer: Beras Medium
           </span>
           <span class="region-staple-note" id="heroRegionExplanation">
-            Menyinkronkan profil pangan pokok lokal dan tren harga 3 bulan...
+            Menyinkronkan profil pangan pokok lokal, kalibrasi wilayah desa, dan tren harga 3 bulan...
           </span>
         </div>
 
@@ -912,32 +893,27 @@
             <span>Optimasi Stok AI Supply Chain MBG</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
-          <a href="/peta" class="panen-btn panen-btn-ghost">
-            <i class="fa-solid fa-map-location-dot"></i>
-            <span>Lihat Peta Ketahanan</span>
-          </a>
+          <button type="button" class="panen-btn panen-btn-ghost" id="btnCompareMinyakQuick">
+            <i class="fa-solid fa-droplet"></i>
+            <span>Cek MinyakKita vs Bimoli</span>
+          </button>
+          <button type="button" class="panen-btn panen-btn-ghost" id="btnOpenReportHero">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span>Lapor Harga Pasar Desa</span>
+          </button>
           <button type="button" class="panen-btn panen-btn-ghost" id="btnExportCsvTop">
             <i class="fa-solid fa-file-csv"></i>
-            <span>Unduh CSV 3 Bulan</span>
+            <span>Unduh CSV</span>
           </button>
         </div>
       </div>
 
-      <!-- Regional Selector + Quick Presets + Weight Scaling -->
+      <!-- Quick Presets + Volume Multiplier -->
       <div class="hero-control-box">
         <div>
           <div class="control-label">
-            <span><i class="fa-solid fa-location-dot"></i> Pilih Provinsi / Wilayah</span>
-            <span class="panen-mono" id="heroSyncTag">38 Wilayah</span>
-          </div>
-          <select id="regionSelect" class="hero-select" aria-label="Pilih Provinsi atau Wilayah">
-            <option value="Nasional">Nasional (Rata-rata 38 Provinsi)</option>
-          </select>
-        </div>
-
-        <div>
-          <div class="control-label">
-            <span><i class="fa-solid fa-bolt"></i> Preset Wilayah &amp; Pangan Lokal</span>
+            <span><i class="fa-solid fa-bolt"></i> Preset Cepat Wilayah &amp; Pangan Lokal</span>
+            <span class="panen-mono" id="heroSyncTag">38 Provinsi</span>
           </div>
           <div class="preset-chips" id="presetChips">
             <button type="button" class="preset-chip active" data-region="Nasional">Nasional</button>
@@ -945,6 +921,7 @@
             <button type="button" class="preset-chip" data-region="Nusa Tenggara Timur">NTT <span class="chip-tag">Jagung</span></button>
             <button type="button" class="preset-chip" data-region="Maluku">Maluku <span class="chip-tag">Sagu</span></button>
             <button type="button" class="preset-chip" data-region="DKI Jakarta">DKI Jakarta</button>
+            <button type="button" class="preset-chip" data-region="Jawa Barat">Jawa Barat</button>
             <button type="button" class="preset-chip" data-region="Jawa Timur">Jawa Timur</button>
             <button type="button" class="preset-chip" data-region="Sumatera Utara">Sumatera Utara</button>
             <button type="button" class="preset-chip" data-region="Sulawesi Selatan">Sulawesi Selatan</button>
@@ -952,13 +929,13 @@
         </div>
 
         <div class="weight-strip">
-          <span class="weight-strip-label"><i class="fa-solid fa-scale-balanced"></i> Skala Volume Harga:</span>
+          <span class="weight-strip-label"><i class="fa-solid fa-scale-balanced"></i> Skala Volume:</span>
           <div class="weight-btn-group" id="globalWeightBtns">
-            <button type="button" class="weight-btn active" data-kg="1">1 kg</button>
-            <button type="button" class="weight-btn" data-kg="5">5 kg</button>
-            <button type="button" class="weight-btn" data-kg="10">10 kg</button>
-            <button type="button" class="weight-btn" data-kg="50">50 kg</button>
-            <button type="button" class="weight-btn" data-kg="100">100 kg</button>
+            <button type="button" class="weight-btn active" data-kg="1">1 kg/L</button>
+            <button type="button" class="weight-btn" data-kg="5">5</button>
+            <button type="button" class="weight-btn" data-kg="10">10</button>
+            <button type="button" class="weight-btn" data-kg="50">50</button>
+            <button type="button" class="weight-btn" data-kg="100">100</button>
           </div>
         </div>
       </div>
@@ -966,11 +943,98 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════════════
-       2. ANIMATED KPI SUMMARY CARDS
+       2. 4-LEVEL CASCADING WILAYAH PICKER + MARKET TIER + CALIBRATION BAR
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="panen-card wilayah-card panen-reveal" style="--stagger:1;" id="wilayahPickerSection">
+    <div class="wilayah-header">
+      <div class="panen-panel-title">
+        <i class="fa-solid fa-map-pin"></i>
+        <span>Filter Wilayah 4 Tingkat (Provinsi → Kabupaten/Kota → Kecamatan → Desa/Kelurahan)</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="panen-btn panen-btn-primary panen-btn-sm" id="btnOpenReportModal">
+          <i class="fa-solid fa-bullhorn"></i> Lapor Harga Pasar Desa
+        </button>
+        <button type="button" class="panen-btn panen-btn-outline panen-btn-sm" id="btnResetWilayah">
+          <i class="fa-solid fa-rotate-left"></i> Reset ke Nasional
+        </button>
+      </div>
+    </div>
+
+    <div class="panen-loc-bar" style="display:flex;flex-wrap:wrap;gap:10px;">
+      <div class="panen-loc-step">
+        <label for="regionSelect"><i class="fa-solid fa-flag"></i> 1. Provinsi</label>
+        <select id="regionSelect" class="panen-select" aria-label="Pilih Provinsi">
+          <option value="Nasional">Nasional (Rata-rata 38 Provinsi)</option>
+        </select>
+      </div>
+
+      <div class="panen-loc-step">
+        <label for="kabupatenSelect"><i class="fa-solid fa-city"></i> 2. Kabupaten / Kota</label>
+        <select id="kabupatenSelect" class="panen-select" aria-label="Pilih Kabupaten atau Kota" disabled>
+          <option value="">Semua Kab/Kota</option>
+        </select>
+      </div>
+
+      <div class="panen-loc-step">
+        <label for="kecamatanSelect"><i class="fa-solid fa-building-wheat"></i> 3. Kecamatan</label>
+        <select id="kecamatanSelect" class="panen-select" aria-label="Pilih Kecamatan" disabled>
+          <option value="">Semua Kecamatan</option>
+        </select>
+      </div>
+
+      <div class="panen-loc-step">
+        <label for="desaSelect"><i class="fa-solid fa-house-chimney"></i> 4. Desa / Kelurahan</label>
+        <select id="desaSelect" class="panen-select" aria-label="Pilih Desa atau Kelurahan" disabled>
+          <option value="">Semua Desa/Kelurahan</option>
+        </select>
+      </div>
+
+      <div class="panen-loc-step">
+        <label for="marketTierSelect"><i class="fa-solid fa-store"></i> 5. Tipe Pasar</label>
+        <select id="marketTierSelect" class="panen-select" aria-label="Pilih Tipe Pasar">
+          <option value="pasar_kecamatan">Pasar Kecamatan (Standar)</option>
+          <option value="pasar_induk">Pasar Induk Kota</option>
+          <option value="pasar_desa">Pasar Desa / Warung</option>
+          <option value="minimarket">Minimarket / Modern</option>
+          <option value="wilayah_3t">Wilayah 3T / Pedalaman</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Optional Custom Kecamatan / Desa Search Entry -->
+    <div class="wilayah-custom-row">
+      <div class="custom-desa-input-wrap">
+        <input type="text" id="customDesaInput" class="panen-input" placeholder="Atau ketik nama Desa/Kelurahan kustom (mis. Desa Sukamaju)..." aria-label="Nama Desa atau Kelurahan Kustom">
+        <button type="button" class="panen-btn panen-btn-outline panen-btn-sm" id="btnApplyCustomDesa">Terapkan</button>
+      </div>
+      <div class="calibration-breakdown" id="calibrationBreakdownText">
+        <i class="fa-solid fa-circle-info" style="color:var(--panen-emerald-500);"></i>
+        <span>Pilih hingga tingkat Desa &amp; Tipe Pasar untuk kalibrasi harga realtime yang presisi.</span>
+      </div>
+    </div>
+
+    <!-- Location Breadcrumb & Calibration Multiplier Pill -->
+    <div class="calibration-bar">
+      <div class="panen-loc-crumb" id="locationBreadcrumb">
+        <i class="fa-solid fa-location-crosshairs" style="color:var(--panen-emerald-500);"></i>
+        <span>Nasional</span>
+        <span class="panen-loc-crumb-sep">›</span>
+        <span>Pasar Kecamatan</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="panen-loc-factor" id="locationFactorPill" title="Faktor pengali kalibrasi harga wilayah dan tipe pasar">
+          <i class="fa-solid fa-sliders"></i> Kalibrasi Lokasi: ×1,00
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       3. ANIMATED KPI SUMMARY CARDS
        ═══════════════════════════════════════════════════════════════════ -->
   <section class="panen-grid-4 kpi-strip" id="kpiStrip">
-    <!-- KPI 1: Pangan Pokok Utama Wilayah -->
-    <article class="panen-kpi kpi-primary-border kpi-clickable panen-reveal" style="--stagger:1;" id="kpiPrimaryCard" title="Klik untuk fokus ke grafik pangan pokok primer">
+    <article class="panen-kpi kpi-primary-border kpi-clickable panen-reveal" style="--stagger:2;" id="kpiPrimaryCard" title="Klik untuk fokus ke grafik pangan pokok primer">
       <div class="panen-kpi-top">
         <div class="panen-kpi-icon"><i class="fa-solid fa-seedling"></i></div>
         <span class="panen-kpi-delta good" id="kpiPrimaryDelta">—</span>
@@ -980,32 +1044,29 @@
       <div class="panen-kpi-sub" id="kpiPrimarySub">Memuat komoditas primer...</div>
     </article>
 
-    <!-- KPI 2: Rata-rata Tren 3 Bulan -->
-    <article class="panen-kpi panen-reveal" style="--stagger:2;" id="kpiAvgTrendCard">
+    <article class="panen-kpi panen-reveal" style="--stagger:3;" id="kpiAvgTrendCard">
       <div class="panen-kpi-top">
         <div class="panen-kpi-icon"><i class="fa-solid fa-chart-line"></i></div>
         <span class="panen-kpi-delta neutral" id="kpiAvgTrendPill">3 Bulan</span>
       </div>
       <div class="panen-kpi-value" id="kpiAvgTrendVal">—</div>
       <div class="panen-kpi-label">Rata-rata Tren 3 Bulan</div>
-      <div class="panen-kpi-sub" id="kpiAvgTrendSub">Akumulasi proyeksi 13 komoditas pokok</div>
+      <div class="panen-kpi-sub" id="kpiAvgTrendSub">Akumulasi proyeksi 39 komoditas bahan baku</div>
     </article>
 
-    <!-- KPI 3: Komoditas Paling Volatil -->
-    <article class="panen-kpi kpi-clickable panen-reveal" style="--stagger:3;" id="kpiVolatileCard" title="Klik untuk melihat grafik komoditas paling volatil">
+    <article class="panen-kpi kpi-clickable panen-reveal" style="--stagger:4;" id="kpiVolatileCard" title="Klik untuk melihat grafik komoditas paling volatil">
       <div class="panen-kpi-top">
         <div class="panen-kpi-icon" style="background:var(--status-krisis-bg);color:var(--status-krisis-text);">
           <i class="fa-solid fa-fire-flame-curved"></i>
         </div>
         <span class="panen-kpi-delta up" id="kpiVolatileDelta">—</span>
       </div>
-      <div class="panen-kpi-value" id="kpiVolatileName" style="font-size:19px;line-height:1.25;">—</div>
+      <div class="panen-kpi-value" id="kpiVolatileName" style="font-size:18px;line-height:1.25;">—</div>
       <div class="panen-kpi-label">Komoditas Paling Volatil (3 Bln)</div>
       <div class="panen-kpi-sub" id="kpiVolatileSub">Klik untuk inspeksi lonjakan</div>
     </article>
 
-    <!-- KPI 4: Status Harga & Ketahanan Wilayah -->
-    <article class="panen-kpi panen-reveal" style="--stagger:4;" id="kpiStatusCard">
+    <article class="panen-kpi panen-reveal" style="--stagger:5;" id="kpiStatusCard">
       <div class="panen-kpi-top">
         <div class="panen-kpi-icon"><i class="fa-solid fa-shield-halved"></i></div>
         <div id="kpiStatusBadge"></div>
@@ -1017,9 +1078,62 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════════════
-       3. MULTI-SERIES 3-MONTH FORECAST CHART + CONFIDENCE INTERVAL BAND
+       4. 7-CATEGORY TABS + 39-COMMODITY QUICK SELECTOR RAIL
        ═══════════════════════════════════════════════════════════════════ -->
-  <section class="forecast-main-grid panen-reveal" style="--stagger:5;">
+  <section class="panen-card category-strip-card panen-reveal" style="--stagger:5;">
+    <div class="panen-panel-header" style="margin-bottom:8px;">
+      <div class="panen-panel-title">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span>Jelajah 7 Kategori &amp; 39 Komoditas Bahan Baku Pangan</span>
+      </div>
+      <span class="panen-panel-subtitle" id="activeCategorySummary">Menampilkan semua kategori · Klik komoditas untuk cek perbandingan merk &amp; prediksi 3 bulan</span>
+    </div>
+
+    <div class="panen-cat-tabs" id="categoryTabsStrip" role="tablist" aria-label="Kategori Bahan Pangan">
+      <button type="button" class="panen-cat-tab active" data-cat="all">
+        <i class="fa-solid fa-layer-group"></i> Semua <span class="panen-cat-count" id="catCountAll">39</span>
+      </button>
+    </div>
+
+    <div class="commodity-rail" id="commodityRail" aria-label="Pilih Komoditas Pangan">
+      <div class="panen-skeleton" style="height:34px;width:100%;"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       5. BRAND / MERK PRICE COMPARISON & 3-MONTH FORECAST CARDS
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="panen-card brand-panel panen-reveal" style="--stagger:6;" id="brandComparisonSection">
+    <div class="panen-panel-header">
+      <div>
+        <div class="panen-panel-title">
+          <i class="fa-solid fa-tags"></i>
+          <span id="brandSectionTitle">Perbandingan Harga per Merk / Grade &amp; Proyeksi 3 Bulan</span>
+        </div>
+        <div class="panen-panel-subtitle" id="brandSectionSub">
+          Klik kartu merk untuk memfokuskan kurva merk pada grafik 3 bulan di bawah, atau laporkan harga aktual di pasar desa Anda
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="panen-brand-range" id="brandRangeHeaderPill">Rentang: —</span>
+        <button type="button" class="panen-btn panen-btn-outline panen-btn-sm" id="btnPlotAllBrands">
+          <i class="fa-solid fa-chart-line"></i> Bandingkan Semua Merk di Grafik
+        </button>
+      </div>
+    </div>
+
+    <div class="panen-brand-grid" id="brandCardsGrid">
+      <div class="panen-skeleton" style="height:130px;"></div>
+      <div class="panen-skeleton" style="height:130px;"></div>
+      <div class="panen-skeleton" style="height:130px;"></div>
+      <div class="panen-skeleton" style="height:130px;"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       6. MULTI-SERIES 3-MONTH FORECAST CHART + MILESTONES & HEDGE SIGNAL
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="forecast-main-grid panen-reveal" style="--stagger:6;">
     <div class="panen-card" id="forecastChartPanel">
       <div class="panen-panel-header">
         <div>
@@ -1028,12 +1142,15 @@
             <span id="mainChartTitle">Kurva Proyeksi 3 Bulan &amp; Pita Kepercayaan AI</span>
           </div>
           <div class="panen-panel-subtitle" id="mainChartSubtitle">
-            Garis solid = historis &amp; realtime · Garis putus-putus = proyeksi Bulan +1 s/d +3 · Area arsir = interval kepercayaan (Lower–Upper)
+            Garis solid = historis &amp; realtime · Garis putus-putus = proyeksi Bulan +1 s/d +3 · Area arsir = pita kepercayaan (Lower–Upper)
           </div>
         </div>
         <div class="chart-mode-toggle" id="chartModeToggle" role="tablist" aria-label="Mode Grafik">
           <button type="button" class="chart-mode-btn active" data-mode="detail">
             <i class="fa-solid fa-chart-area"></i> Detail + Pita CI
+          </button>
+          <button type="button" class="chart-mode-btn" data-mode="brands">
+            <i class="fa-solid fa-tags"></i> Semua Merk
           </button>
           <button type="button" class="chart-mode-btn" data-mode="multi">
             <i class="fa-solid fa-layer-group"></i> Multi-Komoditas
@@ -1041,41 +1158,35 @@
         </div>
       </div>
 
-      <!-- Commodity Quick Selector Rail -->
-      <div class="commodity-rail" id="commodityRail" aria-label="Pilih Komoditas Pangan Pokok">
-        <div class="panen-skeleton" style="height:34px;width:100%;"></div>
-      </div>
-
       <div class="chart-canvas-wrap">
         <canvas id="chartForecast3M"></canvas>
       </div>
     </div>
 
-    <!-- Right Insight Column: Current + Bulan +1/+2/+3 Milestones & Hedge Signal -->
     <aside class="panen-card" id="milestonePanel">
-      <div class="panen-panel-header" style="margin-bottom:12px;">
+      <div class="panen-panel-header" style="margin-bottom:10px;">
         <div>
           <div class="panen-panel-title">
             <i class="fa-solid fa-calendar-check"></i>
             <span id="milestonePanelTitle">Ringkasan 3 Bulan</span>
           </div>
-          <div class="panen-panel-subtitle" id="milestonePanelSub">Pilih komoditas untuk detail proyeksi</div>
+          <div class="panen-panel-subtitle" id="milestonePanelSub">Pilih komoditas &amp; merk untuk detail proyeksi</div>
         </div>
         <div id="milestoneRiskBadge"></div>
       </div>
 
       <div class="milestone-stack" id="milestoneStack">
-        <div class="panen-skeleton panen-skeleton-line" style="height:64px;"></div>
-        <div class="panen-skeleton panen-skeleton-line" style="height:64px;"></div>
-        <div class="panen-skeleton panen-skeleton-line" style="height:64px;"></div>
+        <div class="panen-skeleton panen-skeleton-line" style="height:62px;"></div>
+        <div class="panen-skeleton panen-skeleton-line" style="height:62px;"></div>
+        <div class="panen-skeleton panen-skeleton-line" style="height:62px;"></div>
       </div>
 
-      <div class="driver-box" style="margin-top:12px;" id="driverBox">
-        <div class="driver-title"><i class="fa-solid fa-microchip"></i> Faktor Penggerak &amp; Analisis AI</div>
+      <div class="driver-box" style="margin-top:11px;" id="driverBox">
+        <div class="driver-title"><i class="fa-solid fa-microchip"></i> Faktor Penggerak &amp; Kalibrasi Lokasi</div>
         <div class="driver-text" id="driverText">Memuat analisis pendorong harga komoditas...</div>
       </div>
 
-      <div class="hedge-callout" style="margin-top:12px;" id="hedgeCallout">
+      <div class="hedge-callout" style="margin-top:11px;" id="hedgeCallout">
         <div class="hedge-head">
           <span><i class="fa-solid fa-shield-virus"></i> Sinyal Hedging Stok MBG</span>
           <span class="panen-mono" id="hedgeSignalTag">—</span>
@@ -1090,17 +1201,17 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════════════
-       4. FULL SORTABLE / SEARCHABLE 13-STAPLE PRICE & 3-MONTH FORECAST TABLE
+       7. FULL SORTABLE / SEARCHABLE 39-COMMODITY PRICE & BRAND TABLE
        ═══════════════════════════════════════════════════════════════════ -->
-  <section class="panen-card section-gap panen-reveal" style="--stagger:6;" id="staplesTableSection">
+  <section class="panen-card section-gap panen-reveal" style="--stagger:7;" id="staplesTableSection">
     <div class="panen-panel-header">
       <div>
         <div class="panen-panel-title">
           <i class="fa-solid fa-table-list"></i>
-          <span id="tablePanelTitle">Daftar Lengkap Harga &amp; Prediksi 3 Bulan Semua Bahan Pangan Pokok</span>
+          <span id="tablePanelTitle">Daftar Lengkap Harga, Rentang Merk &amp; Prediksi 3 Bulan (39 Komoditas)</span>
         </div>
         <div class="panen-panel-subtitle">
-          Klik baris komoditas untuk memfokuskan grafik 3 bulan &amp; perbandingan antar-provinsi · Klik judul kolom untuk mengurutkan
+          Klik baris komoditas untuk membuka kartu perbandingan merk &amp; kurva 3 bulan · Klik judul kolom untuk mengurutkan
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1113,14 +1224,10 @@
     <div class="table-toolbar">
       <div class="search-wrap">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="tableSearchInput" class="panen-input" placeholder="Cari komoditas (Sagu, Beras, Cabai, Telur...)">
+        <input type="text" id="tableSearchInput" class="panen-input" placeholder="Cari komoditas atau merk (MinyakKita, Bimoli, Tahu, Merica, Tepung...)">
       </div>
-      <div class="panen-pills" id="categoryFilterPills">
-        <button type="button" class="panen-pill active" data-cat="all">Semua (13)</button>
-        <button type="button" class="panen-pill" data-cat="pokok"><i class="fa-solid fa-wheat-awn"></i> Karbohidrat Pokok</button>
-        <button type="button" class="panen-pill" data-cat="protein"><i class="fa-solid fa-egg"></i> Protein Hewani</button>
-        <button type="button" class="panen-pill" data-cat="bumbu"><i class="fa-solid fa-pepper-hot"></i> Hortikultura &amp; Bumbu</button>
-        <button type="button" class="panen-pill" data-cat="lainnya"><i class="fa-solid fa-droplet"></i> Gula &amp; Minyak</button>
+      <div style="font-size:12px;color:var(--panen-muted);font-weight:600;" id="tableRowCounter">
+        Menampilkan 39 komoditas
       </div>
     </div>
 
@@ -1128,8 +1235,8 @@
       <table class="panen-table" id="staplesTable">
         <thead>
           <tr>
-            <th class="sortable" data-sort="commodity">Komoditas &amp; Status Lokal <i class="fa-solid fa-sort"></i></th>
-            <th class="sortable" data-sort="current_price">Harga Saat Ini <i class="fa-solid fa-sort"></i></th>
+            <th class="sortable" data-sort="commodity">Komoditas &amp; Varian Merk <i class="fa-solid fa-sort"></i></th>
+            <th class="sortable" data-sort="current_price">Harga Acuan &amp; Rentang Merk <i class="fa-solid fa-sort"></i></th>
             <th class="sortable" data-sort="month_1">Bulan +1 <i class="fa-solid fa-sort"></i></th>
             <th class="sortable" data-sort="month_2">Bulan +2 <i class="fa-solid fa-sort"></i></th>
             <th class="sortable" data-sort="month_3">Bulan +3 <i class="fa-solid fa-sort"></i></th>
@@ -1150,7 +1257,7 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════════════
-       5. REGIONAL COMPARISON MATRIX & BAR CHART (DISPARITY & HOTSPOTS)
+       8. REGIONAL COMPARISON MATRIX & BAR CHART (DISPARITY & HOTSPOTS)
        ═══════════════════════════════════════════════════════════════════ -->
   <section class="panen-card section-gap panen-reveal" style="--stagger:7;" id="comparisonSection">
     <div class="panen-panel-header">
@@ -1165,7 +1272,7 @@
       </div>
 
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <select id="comparisonCommoditySelect" class="panen-select" style="width:auto;min-width:190px;" aria-label="Pilih Komoditas Komparasi"></select>
+        <select id="comparisonCommoditySelect" class="panen-select" style="width:auto;min-width:205px;" aria-label="Pilih Komoditas Komparasi"></select>
         <div class="panen-pills" id="comparisonViewPills">
           <button type="button" class="panen-pill active" data-view="spike">Top 15 Lonjakan</button>
           <button type="button" class="panen-pill" data-view="expensive">Top 15 Termahal</button>
@@ -1190,7 +1297,7 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════════════
-       6. PRESERVED XGBOOST DAILY MODEL SIMULATOR & 4-WEEK RISK HEATMAP
+       9. PRESERVED XGBOOST DAILY MODEL SIMULATOR & 4-WEEK RISK HEATMAP
        ═══════════════════════════════════════════════════════════════════ -->
   <section class="panen-card section-gap panen-reveal" style="--stagger:8;" id="xgbSection">
     <div class="panen-panel-header">
@@ -1234,18 +1341,15 @@
       </div>
     </div>
 
-    <!-- 3-Month XGBoost Comparison Strip -->
     <div id="xgbMonthlyWrap" style="display:none;">
       <div class="xgb-month-cards" id="xgbMonthCards"></div>
       <div class="driver-box" id="xgbSummaryBox" style="margin-bottom:14px;"></div>
     </div>
 
-    <!-- Daily XGBoost Chart -->
     <div class="xgb-chart-wrap" id="xgbChartBox">
       <canvas id="chartXgbDaily"></canvas>
     </div>
 
-    <!-- Heatmap + Top-N Risk Grid -->
     <div class="panen-grid-2" style="margin-top:8px;">
       <div>
         <div class="panen-panel-header" style="margin-bottom:10px;">
@@ -1283,16 +1387,16 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════════════
-       7. DIRECT CTA TO AI SUPPLY CHAIN MBG (HEDGING 3-MONTH SPIKES)
+       10. DIRECT CTA TO AI SUPPLY CHAIN MBG
        ═══════════════════════════════════════════════════════════════════ -->
   <section class="panen-command-hero mbg-cta-banner panen-reveal" style="--stagger:9;">
     <div class="mbg-cta-content">
       <div class="hero-kicker" style="margin-bottom:6px;">
-        <i class="fa-solid fa-shield-halved"></i> Mitigasi Lonjakan Harga 3 Bulan · Program MBG
+        <i class="fa-solid fa-shield-halved"></i> Mitigasi Lonjakan Harga 3 Bulan · Program MBG Tingkat Desa
       </div>
       <h3 id="ctaBannerTitle">Amankan Pasokan SPPG &amp; Kontrak Panen Petani di Wilayah Terpilih</h3>
       <p id="ctaBannerDesc">
-        Gunakan proyeksi harga 3 bulan di atas untuk menyusun strategi Pre-Buy, mengalokasikan stok pangan pokok lokal (Sagu/Jagung/Beras) langsung dari Gapoktan ke dapur SPPG MBG, dan menekan biaya lonjakan harga.
+        Gunakan harga terkalibrasi desa dan strategi pemilihan merk (mis. MinyakKita &amp; bahan pokok lokal) untuk menyusun kontrak panen Gapoktan → SPPG MBG sebelum puncak harga 3 bulan mendatang.
       </p>
     </div>
     <div class="mbg-cta-actions">
@@ -1310,6 +1414,79 @@
 
 </main>
 
+<!-- ═══════════════════════════════════════════════════════════════════
+     MODAL: REALTIME LAPOR / KOREKSI HARGA PASAR DESA
+     ═══════════════════════════════════════════════════════════════════ -->
+<div class="panen-modal-backdrop" id="reportPriceModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+  <div class="panen-modal">
+    <div class="panen-modal-header">
+      <div>
+        <div class="panen-panel-title" id="reportModalTitle">
+          <i class="fa-solid fa-bullhorn"></i>
+          <span>Lapor / Koreksi Harga Pasar Desa (Realtime)</span>
+        </div>
+        <div class="panen-panel-subtitle">
+          Bantu akurasi harga pasar tingkat desa &amp; merk — hasil kalibrasi langsung diterapkan ke tampilan realtime
+        </div>
+      </div>
+      <button type="button" class="panen-btn panen-btn-outline panen-btn-sm" id="btnCloseReportModal" aria-label="Tutup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <form id="reportPriceForm">
+      <div class="panen-modal-body">
+        <div class="panen-loc-crumb" id="modalLocationSummary">
+          <i class="fa-solid fa-location-dot" style="color:var(--panen-emerald-500);"></i>
+          <span>Nasional · Pasar Kecamatan</span>
+        </div>
+
+        <div class="modal-grid-2">
+          <div class="modal-field">
+            <label for="reportCommoditySelect">Komoditas</label>
+            <select id="reportCommoditySelect" class="panen-select" required></select>
+          </div>
+          <div class="modal-field">
+            <label for="reportBrandSelect">Merk / Varian Grade</label>
+            <select id="reportBrandSelect" class="panen-select" required></select>
+          </div>
+        </div>
+
+        <div class="modal-grid-2">
+          <div class="modal-field">
+            <label for="reportPriceInput">Harga Aktual Terpantau (Rp per 1 kg/L)</label>
+            <input type="number" id="reportPriceInput" class="panen-input panen-mono" min="500" max="500000" step="100" required placeholder="Contoh: 19500">
+          </div>
+          <div class="modal-field">
+            <label for="reportRoleSelect">Peran Pelapor</label>
+            <select id="reportRoleSelect" class="panen-select">
+              <option value="petugas_pasar">Petugas Pasar</option>
+              <option value="warga_desa">Warga Desa</option>
+              <option value="petani">Petani / Gapoktan</option>
+              <option value="pengelola_sppg">Pengelola SPPG (MBG)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-field">
+          <label for="reportCustomDesa">Konfirmasi Nama Desa / Pasar (Opsional)</label>
+          <input type="text" id="reportCustomDesa" class="panen-input" placeholder="Misal: Pasar Desa Sukamaju / Warung RW 03">
+        </div>
+
+        <div class="report-result-box" id="reportResultBox"></div>
+      </div>
+
+      <div class="panen-modal-footer">
+        <button type="button" class="panen-btn panen-btn-outline panen-btn-sm" id="btnCancelReportModal">Tutup</button>
+        <button type="submit" class="panen-btn panen-btn-primary panen-btn-sm" id="btnSubmitReport">
+          <i class="fa-solid fa-paper-plane" id="btnSubmitReportIcon"></i>
+          <span>Kirim &amp; Kalibrasi Harga</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -1320,6 +1497,17 @@
     'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
   ];
   const BULAN_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+  const CATEGORY_ICONS = {
+    all: 'fa-layer-group',
+    karbohidrat: 'fa-wheat-awn',
+    minyak_gula_tepung: 'fa-bottle-droplet',
+    protein_nabati: 'fa-cubes',
+    protein_hewani: 'fa-egg',
+    sayuran: 'fa-carrot',
+    buah: 'fa-apple-whole',
+    bumbu: 'fa-pepper-hot',
+  };
 
   const REGION_ALIASES = {
     'ntt': 'Nusa Tenggara Timur',
@@ -1348,9 +1536,14 @@
   // Application State
   const state = {
     selectedProvince: 'Nasional',
+    selectedKabupaten: '',
+    selectedKecamatan: '',
+    selectedDesa: '',
+    selectedMarketTier: 'pasar_kecamatan',
     selectedCommodity: null,
+    selectedBrand: null,
     weightKg: 1,
-    chartMode: 'detail', // 'detail' | 'multi'
+    chartMode: 'detail', // 'detail' | 'brands' | 'multi'
     categoryFilter: 'all',
     searchQuery: '',
     sortKey: 'forecast_3m_pct',
@@ -1360,6 +1553,10 @@
     forecastPayload: null,
     provincesList: [],
     commoditiesList: [],
+    categoriesList: [],
+    marketTiers: [],
+    // Session-local verified desa reports map: key = "prov|kab|kec|desa|comm|brand"
+    verifiedReports: new Map(),
     // Charts
     mainChart: null,
     compareChart: null,
@@ -1390,8 +1587,9 @@
     return PanenUI.formatRupiah(Math.round(Number(val) || 0));
   }
 
-  function unitSuffix() {
-    return state.weightKg === 1 ? '/kg' : `/${state.weightKg} kg`;
+  function unitSuffix(unitStr) {
+    const baseUnit = (unitStr || 'Rp/kg').replace(/^Rp\s*\/\s*/i, '');
+    return state.weightKg === 1 ? `/${baseUnit}` : `/${state.weightKg} ${baseUnit}`;
   }
 
   function getChartColors() {
@@ -1405,13 +1603,19 @@
     };
   }
 
-  function classifyCategory(item) {
-    const c = (item.category || '').toLowerCase();
-    const n = (item.commodity || '').toLowerCase();
-    if (c.includes('pokok') || c.includes('karbo') || n.includes('beras') || n.includes('sagu') || n.includes('jagung') || n.includes('singkong') || n.includes('ubi')) return 'pokok';
-    if (c.includes('protein') || n.includes('ayam') || n.includes('telur') || n.includes('sapi') || n.includes('ikan')) return 'protein';
-    if (c.includes('bumbu') || c.includes('horti') || n.includes('cabai') || n.includes('bawang')) return 'bumbu';
-    return 'lainnya';
+  function normalizeCategorySlug(item) {
+    const raw = String(item.category || '').toLowerCase();
+    if (['karbohidrat', 'minyak_gula_tepung', 'protein_nabati', 'protein_hewani', 'sayuran', 'buah', 'bumbu'].includes(raw)) {
+      return raw;
+    }
+    const lbl = `${raw} ${item.category_label || ''} ${item.commodity || ''}`.toLowerCase();
+    if (lbl.includes('tahu') || lbl.includes('tempe') || lbl.includes('nabati')) return 'protein_nabati';
+    if (lbl.includes('minyak') || lbl.includes('gula') || lbl.includes('tepung')) return 'minyak_gula_tepung';
+    if (lbl.includes('bayam') || lbl.includes('kangkung') || lbl.includes('wortel') || lbl.includes('tomat') || lbl.includes('kubis') || lbl.includes('kentang') || lbl.includes('buncis') || lbl.includes('sayur')) return 'sayuran';
+    if (lbl.includes('pisang') || lbl.includes('jeruk') || lbl.includes('pepaya') || lbl.includes('semangka') || lbl.includes('apel') || lbl.includes('buah')) return 'buah';
+    if (lbl.includes('ayam') || lbl.includes('telur') || lbl.includes('sapi') || lbl.includes('ikan') || lbl.includes('hewani')) return 'protein_hewani';
+    if (lbl.includes('cabai') || lbl.includes('bawang') || lbl.includes('merica') || lbl.includes('ketumbar') || lbl.includes('kemiri') || lbl.includes('jahe') || lbl.includes('garam') || lbl.includes('kecap') || lbl.includes('bumbu')) return 'bumbu';
+    return 'karbohidrat';
   }
 
   function riskRank(tier) {
@@ -1442,40 +1646,266 @@
     return aliased;
   }
 
-  function updateSupplyChainLinks(province) {
-    const targetProv = province && province !== 'Nasional' ? province : 'Papua';
-    const url = `/supply-chain?province=${encodeURIComponent(targetProv)}`;
+  function getActiveLocationQueryString() {
+    const params = new URLSearchParams();
+    const targetProv = state.selectedProvince && state.selectedProvince !== 'Nasional' ? state.selectedProvince : 'Papua';
+    params.set('province', targetProv);
+    if (state.selectedKabupaten) params.set('kabupaten', state.selectedKabupaten);
+    if (state.selectedKecamatan) params.set('kecamatan', state.selectedKecamatan);
+    if (state.selectedDesa) params.set('desa', state.selectedDesa);
+    if (state.selectedMarketTier) params.set('market_tier', state.selectedMarketTier);
+    return params.toString();
+  }
+
+  function updateSupplyChainLinks() {
+    const qs = getActiveLocationQueryString();
+    const url = `/supply-chain?${qs}`;
+    const shortLoc = state.selectedDesa
+      ? `${state.selectedDesa}, ${state.selectedProvince}`
+      : (state.selectedKabupaten ? `${state.selectedKabupaten}` : state.selectedProvince);
+
     const heroBtn = document.getElementById('heroSupplyChainCta');
     const hedgeBtn = document.getElementById('hedgeCtaLink');
     const bottomBtn = document.getElementById('bottomSupplyChainCta');
     if (heroBtn) {
       heroBtn.href = url;
-      heroBtn.querySelector('span').textContent = province === 'Nasional'
+      heroBtn.querySelector('span').textContent = state.selectedProvince === 'Nasional'
         ? 'Optimasi Stok AI Supply Chain MBG'
-        : `Optimasi Supply Chain MBG · ${province}`;
+        : `Optimasi Supply Chain · ${shortLoc}`;
     }
     if (hedgeBtn) hedgeBtn.href = url;
     if (bottomBtn) {
       bottomBtn.href = url;
-      bottomBtn.querySelector('span').textContent = province === 'Nasional'
+      bottomBtn.querySelector('span').textContent = state.selectedProvince === 'Nasional'
         ? 'Buka AI Supply Chain MBG'
-        : `Lindungi Stok MBG ${province}`;
+        : `Lindungi Stok MBG · ${shortLoc}`;
     }
   }
 
-  function updateUrlParams(province, commodity) {
+  function updateUrlParams() {
     try {
       const url = new URL(window.location.href);
-      if (province && province !== 'Nasional') {
-        url.searchParams.set('province', province);
-        url.searchParams.delete('region');
-      } else {
-        url.searchParams.delete('province');
-        url.searchParams.delete('region');
-      }
-      if (commodity) url.searchParams.set('commodity', commodity);
+      url.searchParams.delete('region');
+      if (state.selectedProvince && state.selectedProvince !== 'Nasional') url.searchParams.set('province', state.selectedProvince);
+      else url.searchParams.delete('province');
+
+      if (state.selectedKabupaten) url.searchParams.set('kabupaten', state.selectedKabupaten);
+      else url.searchParams.delete('kabupaten');
+
+      if (state.selectedKecamatan) url.searchParams.set('kecamatan', state.selectedKecamatan);
+      else url.searchParams.delete('kecamatan');
+
+      if (state.selectedDesa) url.searchParams.set('desa', state.selectedDesa);
+      else url.searchParams.delete('desa');
+
+      if (state.selectedMarketTier && state.selectedMarketTier !== 'pasar_kecamatan') url.searchParams.set('market_tier', state.selectedMarketTier);
+      else url.searchParams.delete('market_tier');
+
+      if (state.selectedCommodity) url.searchParams.set('commodity', state.selectedCommodity);
       window.history.replaceState({}, '', url.toString());
     } catch (_) {}
+  }
+
+  function getActiveCommodityObj() {
+    const items = state.pricesPayload?.items || [];
+    return items.find(i => i.commodity === state.selectedCommodity) || items[0] || null;
+  }
+
+  function getActiveBrandObj(item) {
+    if (!item || !Array.isArray(item.brands) || !item.brands.length) return null;
+    if (state.selectedBrand) {
+      const found = item.brands.find(b => b.brand === state.selectedBrand);
+      if (found) return found;
+    }
+    return item.brands.find(b => b.brand === item.default_brand) || item.brands[0];
+  }
+
+  function applyLocalVerifiedReports(payload) {
+    if (!payload || !Array.isArray(payload.items) || !state.verifiedReports.size) return;
+    payload.items.forEach(item => {
+      if (!Array.isArray(item.brands)) return;
+      item.brands.forEach(b => {
+        const key = `${state.selectedProvince}|${state.selectedKabupaten}|${state.selectedKecamatan}|${state.selectedDesa}|${item.commodity}|${b.brand}`;
+        const rep = state.verifiedReports.get(key);
+        if (rep) {
+          b.price = rep.blended_realtime_price;
+          b.is_verified_report = true;
+          item.verified_report = rep;
+          if (item.default_brand === b.brand) {
+            item.current_price = rep.blended_realtime_price;
+          }
+        }
+      });
+      const prices = item.brands.map(x => x.price).filter(v => typeof v === 'number' && v > 0);
+      if (prices.length) {
+        item.price_min = Math.min(...prices);
+        item.price_max = Math.max(...prices);
+        item.price_range_text = `${fmtRpBase(item.price_min)} – ${fmtRpBase(item.price_max)}`;
+      }
+    });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     4-LEVEL WILAYAH CASCADING API (/api/wilayah/children)
+     ═══════════════════════════════════════════════════════════════════ */
+  async function fetchWilayahChildren(level, parent) {
+    const qs = new URLSearchParams({ level });
+    if (parent.province && parent.province !== 'Nasional') qs.set('province', parent.province);
+    if (parent.kabupaten) qs.set('kabupaten', parent.kabupaten);
+    if (parent.kecamatan) qs.set('kecamatan', parent.kecamatan);
+    try {
+      const res = await fetch(`${API}/api/wilayah/children?${qs.toString()}`, {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(9000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (Array.isArray(data.market_tiers) && data.market_tiers.length) {
+        state.marketTiers = data.market_tiers;
+        populateMarketTierSelect();
+      }
+      return Array.isArray(data.items) ? data.items : [];
+    } catch (err) {
+      console.warn(`[wilayah] fallback ${level}:`, err);
+      return [];
+    }
+  }
+
+  function populateMarketTierSelect() {
+    const sel = document.getElementById('marketTierSelect');
+    if (!sel || !state.marketTiers.length) return;
+    sel.innerHTML = state.marketTiers.map(mt => {
+      const pct = Math.round((Number(mt.factor || 1) - 1) * 100);
+      const tag = pct === 0 ? 'Standar' : (pct > 0 ? `+${pct}%` : `${pct}%`);
+      return `<option value="${escHtml(mt.id)}">${escHtml(mt.label)} (${tag})</option>`;
+    }).join('');
+    sel.value = state.selectedMarketTier;
+  }
+
+  async function refreshKabupatenDropdown(preselectKab) {
+    const kabSel = document.getElementById('kabupatenSelect');
+    const kecSel = document.getElementById('kecamatanSelect');
+    const desaSel = document.getElementById('desaSelect');
+
+    if (!state.selectedProvince || state.selectedProvince === 'Nasional') {
+      kabSel.innerHTML = '<option value="">Semua Kab/Kota (Nasional)</option>';
+      kabSel.disabled = true;
+      kecSel.innerHTML = '<option value="">Semua Kecamatan</option>';
+      kecSel.disabled = true;
+      desaSel.innerHTML = '<option value="">Semua Desa/Kelurahan</option>';
+      desaSel.disabled = true;
+      state.selectedKabupaten = '';
+      state.selectedKecamatan = '';
+      state.selectedDesa = '';
+      return;
+    }
+
+    kabSel.disabled = false;
+    kabSel.innerHTML = '<option value="">Memuat Kab/Kota...</option>';
+    const items = await fetchWilayahChildren('kabupaten', { province: state.selectedProvince });
+
+    kabSel.innerHTML = `<option value="">Semua Kab/Kota (${items.length})</option>` +
+      items.map(it => {
+        const zone = it.zone_type ? ` · ${it.zone_type}` : '';
+        return `<option value="${escHtml(it.name)}">${escHtml(it.name)}${escHtml(zone)}</option>`;
+      }).join('');
+
+    if (preselectKab) {
+      const match = items.find(i => i.name.toLowerCase() === preselectKab.toLowerCase() || i.name.toLowerCase().includes(preselectKab.toLowerCase()));
+      if (match) {
+        kabSel.value = match.name;
+        state.selectedKabupaten = match.name;
+      } else {
+        const opt = document.createElement('option');
+        opt.value = preselectKab;
+        opt.textContent = preselectKab;
+        kabSel.appendChild(opt);
+        kabSel.value = preselectKab;
+        state.selectedKabupaten = preselectKab;
+      }
+    } else {
+      state.selectedKabupaten = '';
+    }
+  }
+
+  async function refreshKecamatanDropdown(preselectKec) {
+    const kecSel = document.getElementById('kecamatanSelect');
+    const desaSel = document.getElementById('desaSelect');
+
+    if (!state.selectedKabupaten) {
+      kecSel.innerHTML = '<option value="">Semua Kecamatan</option>';
+      kecSel.disabled = true;
+      desaSel.innerHTML = '<option value="">Semua Desa/Kelurahan</option>';
+      desaSel.disabled = true;
+      state.selectedKecamatan = '';
+      state.selectedDesa = '';
+      return;
+    }
+
+    kecSel.disabled = false;
+    kecSel.innerHTML = '<option value="">Memuat Kecamatan...</option>';
+    const items = await fetchWilayahChildren('kecamatan', {
+      province: state.selectedProvince,
+      kabupaten: state.selectedKabupaten,
+    });
+
+    kecSel.innerHTML = `<option value="">Semua Kecamatan (${items.length})</option>` +
+      items.map(it => `<option value="${escHtml(it.name)}">${escHtml(it.name)}</option>`).join('');
+
+    if (preselectKec) {
+      const match = items.find(i => i.name.toLowerCase() === preselectKec.toLowerCase());
+      if (match) {
+        kecSel.value = match.name;
+        state.selectedKecamatan = match.name;
+      } else {
+        const opt = document.createElement('option');
+        opt.value = preselectKec;
+        opt.textContent = preselectKec;
+        kecSel.appendChild(opt);
+        kecSel.value = preselectKec;
+        state.selectedKecamatan = preselectKec;
+      }
+    } else {
+      state.selectedKecamatan = '';
+    }
+  }
+
+  async function refreshDesaDropdown(preselectDesa) {
+    const desaSel = document.getElementById('desaSelect');
+    if (!state.selectedKecamatan) {
+      desaSel.innerHTML = '<option value="">Semua Desa/Kelurahan</option>';
+      desaSel.disabled = true;
+      if (!preselectDesa) state.selectedDesa = '';
+      return;
+    }
+
+    desaSel.disabled = false;
+    desaSel.innerHTML = '<option value="">Memuat Desa/Kelurahan...</option>';
+    const items = await fetchWilayahChildren('desa', {
+      province: state.selectedProvince,
+      kabupaten: state.selectedKabupaten,
+      kecamatan: state.selectedKecamatan,
+    });
+
+    desaSel.innerHTML = `<option value="">Semua Desa/Kelurahan (${items.length})</option>` +
+      items.map(it => `<option value="${escHtml(it.name)}">${escHtml(it.name)}</option>`).join('');
+
+    if (preselectDesa) {
+      const match = items.find(i => i.name.toLowerCase() === preselectDesa.toLowerCase());
+      if (match) {
+        desaSel.value = match.name;
+        state.selectedDesa = match.name;
+      } else {
+        const opt = document.createElement('option');
+        opt.value = preselectDesa;
+        opt.textContent = `${preselectDesa} (Kustom)`;
+        desaSel.appendChild(opt);
+        desaSel.value = preselectDesa;
+        state.selectedDesa = preselectDesa;
+      }
+    } else {
+      state.selectedDesa = '';
+    }
   }
 
   /* ═══════════════════════════════════════════════════════════════════
@@ -1486,25 +1916,64 @@
     const isNtt = /nusa tenggara timur|gorontalo|sulawesi tenggara/i.test(province);
     const primary = isPapua ? 'Sagu' : (isNtt ? 'Jagung Pipilan' : 'Beras Medium');
     const secondary = isPapua ? ['Singkong/Ubi Kayu', 'Beras Medium'] : (isNtt ? ['Singkong/Ubi Kayu', 'Beras Medium'] : ['Beras Premium', 'Jagung Pipilan']);
-    const mult = isPapua ? 1.18 : (isNtt ? 1.06 : 1.0);
+    const tierMultMap = { pasar_induk: 0.94, pasar_kecamatan: 1.0, pasar_desa: 1.03, minimarket: 1.09, wilayah_3t: 1.18 };
+    const mMult = tierMultMap[state.selectedMarketTier] || 1.0;
+    const provMult = isPapua ? 1.16 : (isNtt ? 1.05 : 1.0);
+    const totalMult = Number((provMult * mMult).toFixed(3));
+
     const defs = [
-      ['Beras Medium', 'Pangan Pokok', 13800, 3.2],
-      ['Beras Premium', 'Pangan Pokok', 15600, 3.6],
-      ['Sagu', 'Pangan Pokok', isPapua ? 10900 : 14200, isPapua ? 2.1 : 3.4],
-      ['Jagung Pipilan', 'Pangan Pokok', isNtt ? 7400 : 8600, 4.8],
-      ['Singkong/Ubi Kayu', 'Pangan Pokok', 6200, 2.5],
-      ['Gula Pasir', 'Gula & Minyak', 17800, 4.1],
-      ['Minyak Goreng', 'Gula & Minyak', 18400, 3.9],
-      ['Daging Ayam Ras', 'Protein', 38200, 6.2],
-      ['Telur Ayam Ras', 'Protein', 30600, 5.5],
-      ['Daging Sapi Murni', 'Protein', 136500, 3.1],
-      ['Cabai Rawit Merah', 'Bumbu & Hortikultura', 54800, 12.4],
-      ['Bawang Merah', 'Bumbu & Hortikultura', 39400, 9.6],
-      ['Bawang Putih', 'Bumbu & Hortikultura', 41200, 4.7],
+      ['Beras Medium', 'karbohidrat', 'Pangan Pokok & Karbohidrat', 'Rp/kg', 13800, 3.2, [['Beras SPHP Bulog', 'subsidi', 0.91], ['Beras Medium Lokal', 'lokal', 1.0], ['Beras Medium Kemasan', 'standar', 1.07]]],
+      ['Beras Premium', 'karbohidrat', 'Pangan Pokok & Karbohidrat', 'Rp/kg', 15800, 3.6, [['Beras Premium Lokal', 'lokal', 0.96], ['Rojolele / Setra Ramos', 'standar', 1.0], ['Pandan Wangi Super', 'premium', 1.12]]],
+      ['Sagu', 'karbohidrat', 'Pangan Pokok & Karbohidrat', 'Rp/kg', isPapua ? 10800 : 14200, 2.1, [['Sagu Basah Pasar Lokal', 'lokal', 0.85], ['Tepung Sagu Curah', 'curah', 1.0], ['Tepung Sagu Tani Kemasan', 'premium', 1.24]]],
+      ['Jagung Pipilan', 'karbohidrat', 'Pangan Pokok & Karbohidrat', 'Rp/kg', isNtt ? 7400 : 8600, 4.8, [['Jagung Pipilan Petani', 'lokal', 0.92], ['Jagung Pipilan Kering', 'standar', 1.0]]],
+      ['Singkong/Ubi Kayu', 'karbohidrat', 'Pangan Pokok & Karbohidrat', 'Rp/kg', 6200, 2.5, [['Singkong Kebun Desa', 'lokal', 0.90], ['Singkong Mentega Pilihan', 'standar', 1.08]]],
+      ['Minyak Goreng', 'minyak_gula_tepung', 'Minyak, Gula & Tepung', 'Rp/L', 19500, 4.4, [['Minyak Goreng Curah', 'curah', 0.897], ['MinyakKita (Subsidi 1L)', 'subsidi', 1.0], ['Sania / Fortune / Filma (1L)', 'standar', 1.23], ['Bimoli / SunCo / Tropical (Premium 1L)', 'premium', 1.58]]],
+      ['Gula Pasir', 'minyak_gula_tepung', 'Minyak, Gula & Tepung', 'Rp/kg', 17800, 4.1, [['Gula Pasir Curah Lokal', 'curah', 0.95], ['Gulaku / Rose Brand (1kg)', 'premium', 1.09]]],
+      ['Tepung Terigu', 'minyak_gula_tepung', 'Minyak, Gula & Tepung', 'Rp/kg', 13200, 3.3, [['Terigu Curah / Lencana Merah', 'curah', 0.86], ['Segitiga Biru (1kg)', 'standar', 1.0], ['Cakra Kembar (Protein Tinggi)', 'premium', 1.15]]],
+      ['Tepung Tapioka', 'minyak_gula_tepung', 'Minyak, Gula & Tepung', 'Rp/kg', 14200, 2.9, [['Tapioka Curah Pasar', 'curah', 0.88], ['Rose Brand / Pak Tani', 'standar', 1.06]]],
+      ['Tepung Beras', 'minyak_gula_tepung', 'Minyak, Gula & Tepung', 'Rp/kg', 15200, 3.0, [['Tepung Beras Lokal', 'lokal', 0.92], ['Rose Brand (500g x2)', 'standar', 1.05]]],
+      ['Tahu Putih/Sutera', 'protein_nabati', 'Protein Nabati (Tahu & Tempe)', 'Rp/kg', 13500, 3.1, [['Tahu Putih Pengrajin Pasar', 'lokal', 0.92], ['Tahu Sutera / Kong Kee', 'premium', 1.28]]],
+      ['Tempe Kedelai', 'protein_nabati', 'Protein Nabati (Tahu & Tempe)', 'Rp/kg', 15600, 3.8, [['Tempe Daun Pisang Lokal', 'lokal', 0.93], ['Tempe Higienis Super', 'premium', 1.18]]],
+      ['Daging Ayam Ras', 'protein_hewani', 'Protein Hewani', 'Rp/kg', 38200, 6.2, [['Ayam Broiler Segar Pasar', 'lokal', 1.0], ['Ayam Fillet / Karkas Modern', 'premium', 1.24]]],
+      ['Telur Ayam Ras', 'protein_hewani', 'Protein Hewani', 'Rp/kg', 30600, 5.5, [['Telur Ayam Ras Curah', 'lokal', 1.0], ['Telur Omega-3 Kemasan', 'premium', 1.28]]],
+      ['Daging Sapi Murni', 'protein_hewani', 'Protein Hewani', 'Rp/kg', 136500, 3.1, [['Daging Sapi Beku Bulog', 'subsidi', 0.72], ['Daging Sapi Segar Lokal', 'standar', 1.0]]],
+      ['Ikan Segar (Kembung/Tongkol/Lele)', 'protein_hewani', 'Protein Hewani', 'Rp/kg', 36000, 4.9, [['Lele / Tongkol Segar Pasar', 'lokal', 0.85], ['Ikan Kembung Segar', 'standar', 1.05]]],
+      ['Bayam', 'sayuran', 'Sayuran Segar', 'Rp/kg', 12000, 4.2, [['Bayam Petani Desa', 'lokal', 0.92], ['Bayam Hidroponik', 'premium', 1.45]]],
+      ['Kangkung', 'sayuran', 'Sayuran Segar', 'Rp/kg', 11000, 3.9, [['Kangkung Akar Pasar', 'lokal', 0.94], ['Kangkung Cabut Segar', 'standar', 1.12]]],
+      ['Wortel', 'sayuran', 'Sayuran Segar', 'Rp/kg', 16500, 5.1, [['Wortel Lokal Pasar', 'lokal', 0.94], ['Wortel Brastagi / Impor', 'premium', 1.32]]],
+      ['Tomat', 'sayuran', 'Sayuran Segar', 'Rp/kg', 17500, 7.6, [['Tomat Sayur Pasar', 'lokal', 0.94], ['Tomat Buah / Cherry', 'premium', 1.35]]],
+      ['Pisang', 'buah', 'Buah-buahan', 'Rp/kg', 16000, 3.4, [['Pisang Kepok / Ambon Lokal', 'lokal', 0.92], ['Pisang Cavendish Sunpride', 'premium', 1.48]]],
+      ['Jeruk', 'buah', 'Buah-buahan', 'Rp/kg', 24000, 4.5, [['Jeruk Siam / Medan Lokal', 'lokal', 0.95], ['Jeruk Santang / Sunkist', 'premium', 1.42]]],
+      ['Cabai Rawit Merah', 'bumbu', 'Bumbu Dapur & Rempah', 'Rp/kg', 54800, 12.4, [['Cabai Rawit Pasar Tradisional', 'lokal', 1.0], ['Cabai Rawit Sortir Super', 'premium', 1.16]]],
+      ['Bawang Merah', 'bumbu', 'Bumbu Dapur & Rempah', 'Rp/kg', 39400, 9.6, [['Bawang Merah Brebes / Lokal', 'lokal', 1.0], ['Bawang Merah Super Kupas', 'premium', 1.18]]],
+      ['Bawang Putih', 'bumbu', 'Bumbu Dapur & Rempah', 'Rp/kg', 41200, 4.7, [['Bawang Putih Honan Curah', 'curah', 0.96], ['Bawang Putih Kating Super', 'premium', 1.14]]],
+      ['Merica / Lada Putih', 'bumbu', 'Bumbu Dapur & Rempah', 'Rp/kg', 135000, 5.2, [['Merica Biji Curah Pasar', 'curah', 0.92], ['Ladaku / Merica Bubuk Kemasan', 'premium', 1.24]]],
+      ['Ketumbar', 'bumbu', 'Bumbu Dapur & Rempah', 'Rp/kg', 36000, 4.4, [['Ketumbar Biji Curah', 'curah', 0.90], ['Desaku / Ketumbar Bubuk', 'premium', 1.26]]],
     ];
+
     const now = new Date();
-    const items = defs.map(([name, cat, base, f3]) => {
-      const cur = Math.round(base * (name === primary ? 0.96 : mult) / 50) * 50;
+    const items = defs.map(([name, cat, catLbl, unit, base, f3, brandSpecs]) => {
+      const cur = Math.round(base * (name === primary ? 0.96 * mMult : totalMult) / 50) * 50;
+      const brands = brandSpecs.map(([bName, grade, bMult]) => {
+        const bp = Math.round(cur * bMult / 50) * 50;
+        const bm1 = Math.round(bp * (1 + f3 * 0.34 / 100));
+        const bm2 = Math.round(bp * (1 + f3 * 0.68 / 100));
+        const bm3 = Math.round(bp * (1 + f3 / 100));
+        return {
+          brand: bName,
+          grade,
+          badge: grade === 'subsidi' ? 'Subsidi Pemerintah' : (grade === 'premium' ? 'Merk Premium' : (grade === 'curah' ? 'Curah Ekonomis' : 'Standar Pasar')),
+          price: bp,
+          forecast_m1: bm1,
+          forecast_m2: bm2,
+          forecast_m3: bm3,
+          forecast_3m_pct: f3,
+          is_subsidi: grade === 'subsidi' || grade === 'curah' || grade === 'lokal',
+          is_premium: grade === 'premium',
+          is_verified_report: false,
+        };
+      });
+      const bPrices = brands.map(b => b.price);
       const m1 = Math.round(cur * (1 + f3 * 0.34 / 100));
       const m2 = Math.round(cur * (1 + f3 * 0.68 / 100));
       const m3 = Math.round(cur * (1 + f3 / 100));
@@ -1512,26 +1981,24 @@
       const meta = PanenUI.getStatusMeta(tier);
       const hist = [-3, -2, -1].map(offset => {
         const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
-        return { label: `${BULAN_SHORT[d.getMonth()]}`, month: `${BULAN_SHORT[d.getMonth()]} ${d.getFullYear()}`, price: Math.round(cur * (1 + offset * 0.012)) };
+        return { label: BULAN_SHORT[d.getMonth()], month: `${BULAN_SHORT[d.getMonth()]} ${d.getFullYear()}`, price: Math.round(cur * (1 + offset * 0.012)) };
       });
       const fcast = [1, 2, 3].map((hm, idx) => {
         const d = new Date(now.getFullYear(), now.getMonth() + hm, 1);
         const p = [m1, m2, m3][idx];
         const band = Math.round(p * (0.03 + idx * 0.018));
-        return {
-          horizon_month: hm,
-          label: `Bulan +${hm}`,
-          month: `${BULAN_SHORT[d.getMonth()]} ${d.getFullYear()}`,
-          price: p,
-          lower: p - band,
-          upper: p + band,
-          pct_change: Number(((p - cur) / cur * 100).toFixed(1)),
-        };
+        return { horizon_month: hm, label: `Bulan +${hm}`, month: `${BULAN_SHORT[d.getMonth()]} ${d.getFullYear()}`, price: p, lower: p - band, upper: p + band, pct_change: Number(((p - cur) / cur * 100).toFixed(1)) };
       });
       return {
         commodity: name,
         category: cat,
-        unit: 'Rp/kg',
+        category_label: catLbl,
+        unit,
+        default_brand: brands[Math.min(1, brands.length - 1)].brand,
+        price_min: Math.min(...bPrices),
+        price_max: Math.max(...bPrices),
+        price_range_text: `${fmtRpBase(Math.min(...bPrices))} – ${fmtRpBase(Math.max(...bPrices))}`,
+        brands,
         is_primary_staple: name === primary,
         is_secondary_staple: secondary.includes(name),
         current_price: cur,
@@ -1545,13 +2012,12 @@
         trend: f3 > 3 ? 'naik' : 'stabil',
         risk_tier: tier,
         risk_color: meta.color,
-        driver_reason: name === primary
-          ? `Pasokan lokal ${primary} di ${province} menjaga stabilitas akses pangan pokok masyarakat.`
-          : `Dipengaruhi pola musiman panen, biaya distribusi antar-pulau, dan permintaan pasar menjelang kuartal mendatang.`,
+        driver_reason: `Kalibrasi harga ${name} mempertimbangkan ongkos logistik wilayah dan variasi merk di tingkat pasar terpilih.`,
         hedge_signal: f3 >= 8 ? 'Beli Awal / Kontrak Panen' : (f3 >= 4 ? 'Siapkan Buffer 14 Hari' : 'Pengadaan Reguler'),
         data_source: 'Fallback Cache',
       };
     });
+
     const mostVol = [...items].sort((a, b) => b.forecast_3m_pct - a.forecast_3m_pct)[0];
     const primItem = items.find(i => i.is_primary_staple) || items[0];
     return {
@@ -1559,38 +2025,69 @@
       updated_at: new Date().toISOString(),
       selected_province: province,
       provinces_list: ['Nasional', 'Papua', 'Papua Barat', 'Maluku', 'Nusa Tenggara Timur', 'DKI Jakarta', 'Jawa Barat', 'Jawa Tengah', 'Jawa Timur', 'Sumatera Utara', 'Sulawesi Selatan'],
-      commodities_list: defs.map(d => d[0]),
+      commodities_list: items.map(i => i.commodity),
+      categories_list: [
+        { id: 'karbohidrat', label: 'Pangan Pokok & Karbohidrat', count: 5 },
+        { id: 'minyak_gula_tepung', label: 'Minyak, Gula & Tepung', count: 5 },
+        { id: 'protein_nabati', label: 'Protein Nabati (Tahu & Tempe)', count: 2 },
+        { id: 'protein_hewani', label: 'Protein Hewani', count: 4 },
+        { id: 'sayuran', label: 'Sayuran Segar', count: 4 },
+        { id: 'buah', label: 'Buah-buahan', count: 2 },
+        { id: 'bumbu', label: 'Bumbu Dapur & Rempah', count: 5 },
+      ],
+      location: {
+        province,
+        kabupaten: state.selectedKabupaten,
+        kecamatan: state.selectedKecamatan,
+        desa: state.selectedDesa,
+        market_tier: state.selectedMarketTier,
+        market_tier_label: state.selectedMarketTier.replace(/_/g, ' '),
+        display_label: [province, state.selectedKabupaten, state.selectedKecamatan, state.selectedDesa].filter(Boolean).join(' › '),
+      },
+      location_breakdown: {
+        province_factor: provMult,
+        kabupaten_factor: 1.0,
+        kecamatan_desa_factor: 1.0,
+        market_tier_factor: mMult,
+        total_multiplier: totalMult,
+        market_tier_label: state.selectedMarketTier.replace(/_/g, ' '),
+        logistics_note: 'Menggunakan kalibrasi cadangan lokal saat server tidak terjangkau.',
+      },
       region_profile: {
         province,
         primary_staple: primary,
         secondary_staples: secondary,
         staple_group: isPapua ? 'sagu' : (isNtt ? 'jagung' : 'beras'),
         status: isPapua ? 'Aman' : (isNtt ? 'Waspada' : 'Aman'),
-        color: isPapua ? '#10b981' : (isNtt ? '#eab308' : '#10b981'),
-        resilience_score: isPapua ? 76.4 : (isNtt ? 68.2 : 79.5),
-        explanation: isPapua
-          ? `Ketahanan pangan ${province} dievaluasi dengan Sagu & Umbi sebagai pangan pokok primer lokal, bukan bias beras semata.`
-          : `Profil harga dan ketersediaan pangan pokok utama (${primary}) terpantau aktif untuk perencanaan stok 3 bulan.`,
+        resilience_score: isPapua ? 76.2 : (isNtt ? 68.2 : 79.5),
+        explanation: `Profil harga realtime ${province} dengan pangan pokok primer ${primary} terkalibrasi hingga tingkat desa.`,
       },
       items,
       summary: {
         avg_forecast_3m_pct: Number((items.reduce((s, i) => s + i.forecast_3m_pct, 0) / items.length).toFixed(1)),
         most_volatile: { commodity: mostVol.commodity, forecast_3m_pct: mostVol.forecast_3m_pct, current_price: mostVol.current_price },
         primary_staple_item: { commodity: primItem.commodity, current_price: primItem.current_price, forecast_3m_pct: primItem.forecast_3m_pct },
-        price_status: 'Terkendali dengan Pantauan Hortikultura',
+        price_status: 'Waspada',
       },
     };
   }
 
   /* ═══════════════════════════════════════════════════════════════════
-     DATA FETCHING: /api/staples/prices & /api/staples/forecast
+     FETCH /api/staples/prices (4-LEVEL WILAYAH + MARKET TIER)
      ═══════════════════════════════════════════════════════════════════ */
-  async function loadRegionPrices(province, opts) {
-    const o = Object.assign({ keepCommodity: false, silent: false, _retried: false }, opts || {});
-    const target = province || 'Nasional';
+  async function loadRegionPrices(opts) {
+    const o = Object.assign({ keepCommodity: true, silent: false, _retried: false }, opts || {});
+    const target = state.selectedProvince || 'Nasional';
+
+    const qs = new URLSearchParams();
+    qs.set('province', target);
+    if (state.selectedKabupaten) qs.set('kabupaten', state.selectedKabupaten);
+    if (state.selectedKecamatan) qs.set('kecamatan', state.selectedKecamatan);
+    if (state.selectedDesa) qs.set('desa', state.selectedDesa);
+    if (state.selectedMarketTier) qs.set('market_tier', state.selectedMarketTier);
 
     try {
-      const res = await fetch(`${API}/api/staples/prices?province=${encodeURIComponent(target)}`, {
+      const res = await fetch(`${API}/api/staples/prices?${qs.toString()}`, {
         cache: 'no-store',
         signal: AbortSignal.timeout(12000),
       });
@@ -1604,7 +2101,8 @@
           Array.isArray(data.provinces_list) && data.provinces_list.length) {
         const resolved = resolveProvinceParam(target, data.provinces_list);
         if (resolved && resolved !== 'Nasional' && resolved !== target) {
-          return loadRegionPrices(resolved, Object.assign({}, o, { _retried: true }));
+          state.selectedProvince = resolved;
+          return loadRegionPrices(Object.assign({}, o, { _retried: true }));
         }
       }
       state.pricesPayload = data;
@@ -1612,40 +2110,56 @@
       console.warn('[prediksi] Fallback /api/staples/prices:', err);
       state.pricesPayload = buildFallbackPrices(target);
       if (!o.silent) {
-        PanenUI.toast('Menampilkan data cadangan lokal (server belum merespons)', 'warning', 2600);
+        PanenUI.toast('Menampilkan data cadangan lokal (server belum merespons)', 'warning', 2400);
       }
     }
 
     const payload = state.pricesPayload;
+    applyLocalVerifiedReports(payload);
+
     state.selectedProvince = payload.selected_province || target;
     state.provincesList = payload.provinces_list || [];
     state.commoditiesList = payload.commodities_list || payload.items.map(i => i.commodity);
+    if (Array.isArray(payload.categories_list) && payload.categories_list.length) {
+      state.categoriesList = payload.categories_list;
+    }
+    if (Array.isArray(payload.market_tiers) && payload.market_tiers.length) {
+      state.marketTiers = payload.market_tiers;
+      populateMarketTierSelect();
+    }
 
     populateRegionSelect();
     populateComparisonCommoditySelect();
     syncPresetChips();
 
-    // Pick active commodity: keep user choice if valid, else focus Primary Staple of selected region!
     const items = payload.items || [];
     const primaryItem = items.find(i => i.is_primary_staple) || items[0];
     if (!o.keepCommodity || !items.some(i => i.commodity === state.selectedCommodity)) {
       state.selectedCommodity = primaryItem ? primaryItem.commodity : (items[0]?.commodity || 'Beras Medium');
+      state.selectedBrand = null;
+    } else {
+      const curItem = items.find(i => i.commodity === state.selectedCommodity);
+      if (curItem && state.selectedBrand && !curItem.brands?.some(b => b.brand === state.selectedBrand)) {
+        state.selectedBrand = null;
+      }
     }
 
-    updateUrlParams(state.selectedProvince, state.selectedCommodity);
-    updateSupplyChainLinks(state.selectedProvince);
+    updateUrlParams();
+    updateSupplyChainLinks();
 
+    renderLocationBreadcrumbAndCalibration();
     renderHeroAndKPIs();
+    renderCategoryTabs();
     renderCommodityRail();
+    renderBrandComparisonCards();
     renderMainForecastChart();
     renderMilestoneSidebar();
     renderStaplesTable();
     renderBottomCta();
 
-    // Sync regional comparison chart with selected commodity
     await loadRegionalComparison(state.selectedCommodity);
 
-    // Sync XGBoost province dropdown if matching
+    // Sync XGBoost province dropdown
     const selProv = document.getElementById('selProvinsi');
     if (selProv && state.selectedProvince !== 'Nasional') {
       const matchOpt = Array.from(selProv.options).find(opt => opt.value.toLowerCase() === state.selectedProvince.toLowerCase());
@@ -1653,6 +2167,31 @@
     }
   }
 
+  async function selectProvinceCascade(province, presetLoc) {
+    const loc = presetLoc || {};
+    state.selectedProvince = province || 'Nasional';
+    state.selectedKabupaten = loc.kabupaten || '';
+    state.selectedKecamatan = loc.kecamatan || '';
+    state.selectedDesa = loc.desa || '';
+    if (loc.market_tier) {
+      state.selectedMarketTier = loc.market_tier;
+      document.getElementById('marketTierSelect').value = state.selectedMarketTier;
+    }
+    document.getElementById('customDesaInput').value = '';
+
+    await refreshKabupatenDropdown(state.selectedKabupaten);
+    if (state.selectedKabupaten) {
+      await refreshKecamatanDropdown(state.selectedKecamatan);
+    }
+    if (state.selectedKecamatan) {
+      await refreshDesaDropdown(state.selectedDesa);
+    }
+    await loadRegionPrices({ keepCommodity: Boolean(loc.keepCommodity) });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     FETCH /api/staples/forecast (REGIONAL COMPARISON)
+     ═══════════════════════════════════════════════════════════════════ */
   async function loadRegionalComparison(commodity) {
     const comm = commodity || state.selectedCommodity || 'Beras Medium';
     const sel = document.getElementById('comparisonCommoditySelect');
@@ -1671,7 +2210,6 @@
       console.warn('[prediksi] Fallback /api/staples/forecast:', err);
       state.forecastPayload = buildFallbackComparison(comm);
     }
-
     renderRegionalComparison();
   }
 
@@ -1688,41 +2226,30 @@
       ['Jawa Timur', 'Beras Medium', 0.95, 5.4],
       ['Sulawesi Selatan', 'Beras Medium', 0.93, 2.8],
     ];
-    const base = 15000;
+    const base = 19500;
     const rows = provs.map(([p, ps, m, pct]) => {
       const cur = Math.round(base * m);
       const m3 = Math.round(cur * (1 + pct / 100));
       const tier = pct >= 8 ? 'Siaga' : (pct >= 4 ? 'Waspada' : 'Aman');
       return {
-        province: p,
-        primary_staple: ps,
-        is_primary_staple: ps === commodity,
-        current_price: cur,
-        month_1: Math.round(cur * (1 + pct * 0.33 / 100)),
-        month_2: Math.round(cur * (1 + pct * 0.67 / 100)),
-        month_3: m3,
-        lower_m3: Math.round(m3 * 0.94),
-        upper_m3: Math.round(m3 * 1.06),
-        forecast_3m_pct: pct,
-        trend: pct > 3 ? 'naik' : 'stabil',
-        risk_tier: tier,
-        risk_color: PanenUI.getStatusMeta(tier).color,
+        province: p, primary_staple: ps, is_primary_staple: ps === commodity,
+        current_price: cur, month_1: Math.round(cur * (1 + pct * 0.33 / 100)),
+        month_2: Math.round(cur * (1 + pct * 0.67 / 100)), month_3: m3,
+        lower_m3: Math.round(m3 * 0.94), upper_m3: Math.round(m3 * 1.06),
+        forecast_3m_pct: pct, trend: pct > 3 ? 'naik' : 'stabil',
+        risk_tier: tier, risk_color: PanenUI.getStatusMeta(tier).color,
         driver_reason: 'Dinamika pasokan wilayah & distribusi logistik.',
       };
     });
     return {
-      status: 'fallback',
-      commodity,
-      unit: 'Rp/kg',
-      national_current_avg: base,
-      national_forecast_m3_avg: Math.round(base * 1.052),
-      national_forecast_3m_pct: 5.2,
-      provinces: rows,
+      status: 'fallback', commodity, unit: 'Rp/kg',
+      national_current_avg: base, national_forecast_m3_avg: Math.round(base * 1.052),
+      national_forecast_3m_pct: 5.2, provinces: rows,
     };
   }
 
   /* ═══════════════════════════════════════════════════════════════════
-     POPULATE DROPDOWNS & PRESETS
+     POPULATE DROPDOWNS & BREADCRUMB
      ═══════════════════════════════════════════════════════════════════ */
   function populateRegionSelect() {
     const sel = document.getElementById('regionSelect');
@@ -1733,9 +2260,9 @@
 
     sel.innerHTML = finalList.map(p => {
       let label = p;
-      if (p === 'Nasional') label = '🇮🇩 Nasional (Rata-rata 38 Provinsi)';
-      else if (/papua|maluku/i.test(p)) label = `${p} · Pangan Lokal: Sagu`;
-      else if (/nusa tenggara timur|gorontalo|sulawesi tenggara/i.test(p)) label = `${p} · Pangan Lokal: Jagung`;
+      if (p === 'Nasional') label = 'Nasional (Rata-rata 38 Provinsi)';
+      else if (/papua|maluku/i.test(p)) label = `${p} · Sagu`;
+      else if (/nusa tenggara timur|gorontalo|sulawesi tenggara/i.test(p)) label = `${p} · Jagung`;
       return `<option value="${escHtml(p)}">${escHtml(label)}</option>`;
     }).join('');
     sel.value = state.selectedProvince;
@@ -1757,6 +2284,45 @@
     });
   }
 
+  function renderLocationBreadcrumbAndCalibration() {
+    const payload = state.pricesPayload || {};
+    const loc = payload.location || {};
+    const bd = payload.location_breakdown || {};
+    const tierLabel = bd.market_tier_label || loc.market_tier_label || state.selectedMarketTier.replace(/_/g, ' ');
+
+    const parts = [
+      state.selectedProvince,
+      state.selectedKabupaten,
+      state.selectedKecamatan,
+      state.selectedDesa,
+      tierLabel,
+    ].filter(Boolean);
+
+    document.getElementById('locationBreadcrumb').innerHTML =
+      `<i class="fa-solid fa-location-crosshairs" style="color:var(--panen-emerald-500);"></i> ` +
+      parts.map((p, idx) =>
+        `${idx > 0 ? '<span class="panen-loc-crumb-sep">›</span>' : ''}<span>${escHtml(p)}</span>`
+      ).join('');
+
+    const mult = Number(bd.total_multiplier || 1.0);
+    const pctDelta = ((mult - 1) * 100);
+    const pctText = Math.abs(pctDelta) < 0.05 ? 'Baseline' : `${pctDelta > 0 ? '+' : ''}${pctDelta.toFixed(1)}%`;
+
+    document.getElementById('locationFactorPill').innerHTML =
+      `<i class="fa-solid fa-sliders"></i> Kalibrasi Lokasi: ×${mult.toFixed(2).replace('.', ',')} (${pctText})`;
+
+    const pf = Number(bd.province_factor || 1).toFixed(2);
+    const kf = Number(bd.kabupaten_factor || 1).toFixed(2);
+    const df = Number(bd.kecamatan_desa_factor || 1).toFixed(2);
+    const mf = Number(bd.market_tier_factor || 1).toFixed(2);
+    const note = bd.logistics_note || 'Faktor wilayah & tipe pasar memengaruhi ongkos distribusi dan margin ritel.';
+
+    document.getElementById('calibrationBreakdownText').innerHTML = `
+      <i class="fa-solid fa-circle-info" style="color:var(--panen-emerald-500);"></i>
+      <span><strong>Breakdown:</strong> Prov ×${pf} · Kab ×${kf} · Kec/Desa ×${df} · Pasar ×${mf} — ${escHtml(note)}</span>
+    `;
+  }
+
   /* ═══════════════════════════════════════════════════════════════════
      RENDER 1: HERO & KPI CARDS
      ═══════════════════════════════════════════════════════════════════ */
@@ -1769,14 +2335,20 @@
     const primaryName = profile.primary_staple || summary.primary_staple_item?.commodity || 'Beras Medium';
     const primaryItem = items.find(i => i.is_primary_staple) || items.find(i => i.commodity === primaryName) || items[0];
     const secondary = Array.isArray(profile.secondary_staples) && profile.secondary_staples.length
-      ? profile.secondary_staples.join(', ')
-      : '';
+      ? profile.secondary_staples.join(', ') : '';
 
-    // Hero titles & local staple badge
-    document.getElementById('heroRegionTitle').textContent = state.selectedProvince;
+    // Hero title cleanly shows deepest selected location
+    const titleLoc = state.selectedDesa
+      ? `${state.selectedDesa}, ${state.selectedKabupaten || state.selectedProvince}`
+      : (state.selectedKecamatan
+        ? `Kec. ${state.selectedKecamatan}, ${state.selectedKabupaten || state.selectedProvince}`
+        : (state.selectedKabupaten
+          ? `${state.selectedKabupaten}, ${state.selectedProvince}`
+          : state.selectedProvince));
+    document.getElementById('heroRegionTitle').textContent = titleLoc;
+
     const iconClass = /sagu/i.test(primaryName)
-      ? 'fa-tree'
-      : (/jagung/i.test(primaryName) ? 'fa-seedling' : 'fa-wheat-awn');
+      ? 'fa-tree' : (/jagung/i.test(primaryName) ? 'fa-seedling' : 'fa-wheat-awn');
 
     document.getElementById('heroPrimaryStaplePill').innerHTML = `
       <i class="fa-solid ${iconClass}"></i>
@@ -1788,27 +2360,22 @@
     // KPI 1: Primary Staple
     const pPrice = (primaryItem?.current_price || summary.primary_staple_item?.current_price || 0) * state.weightKg;
     const pPct = primaryItem?.forecast_3m_pct ?? summary.primary_staple_item?.forecast_3m_pct ?? 0;
-    PanenUI.animateNumber('#kpiPrimaryPrice', pPrice, {
-      formatter: v => PanenUI.formatRupiah(v),
-    });
+    PanenUI.animateNumber('#kpiPrimaryPrice', pPrice, { formatter: v => PanenUI.formatRupiah(v) });
     document.getElementById('kpiPrimaryLabel').textContent = `Pangan Pokok Utama: ${primaryName}`;
     document.getElementById('kpiPrimarySub').textContent =
-      `Harga saat ini (${unitSuffix()}) · Proyeksi Bln +3: ${fmtRp(primaryItem?.forecast_3m_end_price || 0)}`;
+      `Saat ini (${unitSuffix(primaryItem?.unit)}) · Bln +3: ${fmtRp(primaryItem?.forecast_3m_end_price || 0)}`;
     const kpiPDelta = document.getElementById('kpiPrimaryDelta');
     kpiPDelta.className = `panen-kpi-delta ${pPct >= 8 ? 'up' : (pPct >= 4 ? 'warn' : 'good')}`;
     kpiPDelta.innerHTML = `<i class="fa-solid ${pPct >= 0 ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down'}"></i> 3B ${PanenUI.formatPercent(pPct)}`;
 
     // KPI 2: Avg 3M Trend
     const avgPct = Number(summary.avg_forecast_3m_pct ?? 0);
-    PanenUI.animateNumber('#kpiAvgTrendVal', avgPct, {
-      decimals: 1,
-      formatter: v => PanenUI.formatPercent(v),
-    });
+    PanenUI.animateNumber('#kpiAvgTrendVal', avgPct, { decimals: 1, formatter: v => PanenUI.formatPercent(v) });
     const avgPill = document.getElementById('kpiAvgTrendPill');
     avgPill.className = `panen-kpi-delta ${avgPct >= 7 ? 'up' : (avgPct >= 3.5 ? 'warn' : 'good')}`;
     avgPill.textContent = avgPct >= 7 ? 'Tekanan Tinggi' : (avgPct >= 3.5 ? 'Cenderung Naik' : 'Terkendali');
     document.getElementById('kpiAvgTrendSub').textContent =
-      `Rata-rata perubahan 3 bulan (${items.length} komoditas) di ${state.selectedProvince}`;
+      `Rata-rata 3 bulan (${items.length} komoditas · 7 kategori)`;
 
     // KPI 3: Most Volatile Commodity
     const mv = summary.most_volatile || [...items].sort((a, b) => Math.abs(b.forecast_3m_pct) - Math.abs(a.forecast_3m_pct))[0] || {};
@@ -1818,31 +2385,86 @@
     mvDelta.className = `panen-kpi-delta ${mvPct >= 8 ? 'up' : 'warn'}`;
     mvDelta.innerHTML = `<i class="fa-solid fa-bolt"></i> ${PanenUI.formatPercent(mvPct)}`;
     document.getElementById('kpiVolatileSub').textContent =
-      `Saat ini ${fmtRp(mv.current_price || 0)} ${unitSuffix()} · Klik untuk lihat kurva`;
+      `Saat ini ${fmtRp(mv.current_price || 0)} · Klik untuk inspeksi`;
 
     // KPI 4: Region Status & Resilience
     const statusTier = PanenUI.normalizeStatus(profile.status || 'Aman');
     document.getElementById('kpiStatusBadge').innerHTML = PanenUI.statusBadgeHTML(statusTier, { pulse: true });
     const score = Number(profile.resilience_score ?? 75);
-    PanenUI.animateNumber('#kpiResilienceScore', score, {
-      decimals: 1,
-      suffix: ' / 100',
-    });
+    PanenUI.animateNumber('#kpiResilienceScore', score, { decimals: 1, suffix: ' / 100' });
     document.getElementById('kpiStatusSub').textContent = summary.price_status
       ? `Ketahanan Lokal: ${statusTier} · Tekanan Harga: ${summary.price_status}`
       : `Indeks ketahanan pangan lokal ${state.selectedProvince} (0–100)`;
   }
 
   /* ═══════════════════════════════════════════════════════════════════
-     RENDER 2: COMMODITY QUICK SELECTOR RAIL
+     RENDER 2: 7-CATEGORY TABS & COMMODITY RAIL
      ═══════════════════════════════════════════════════════════════════ */
+  function renderCategoryTabs() {
+    const strip = document.getElementById('categoryTabsStrip');
+    const items = state.pricesPayload?.items || [];
+    if (!strip) return;
+
+    const cats = state.categoriesList.length ? state.categoriesList : [
+      { id: 'karbohidrat', label: 'Pangan Pokok & Karbohidrat' },
+      { id: 'minyak_gula_tepung', label: 'Minyak, Gula & Tepung' },
+      { id: 'protein_nabati', label: 'Tahu & Tempe' },
+      { id: 'protein_hewani', label: 'Protein Hewani' },
+      { id: 'sayuran', label: 'Sayuran Segar' },
+      { id: 'buah', label: 'Buah-buahan' },
+      { id: 'bumbu', label: 'Bumbu & Rempah' },
+    ];
+
+    const countByCat = {};
+    items.forEach(it => {
+      const slug = normalizeCategorySlug(it);
+      countByCat[slug] = (countByCat[slug] || 0) + 1;
+    });
+
+    const allTab = `
+      <button type="button" class="panen-cat-tab ${state.categoryFilter === 'all' ? 'active' : ''}" data-cat="all">
+        <i class="fa-solid ${CATEGORY_ICONS.all}"></i>
+        <span>Semua</span>
+        <span class="panen-cat-count">${items.length}</span>
+      </button>`;
+
+    const catTabs = cats.map(c => {
+      const cnt = countByCat[c.id] ?? c.count ?? 0;
+      const shortLbl = c.label
+        .replace('Pangan Pokok & Karbohidrat', 'Pangan Pokok')
+        .replace('Protein Nabati (Tahu & Tempe)', 'Tahu & Tempe')
+        .replace('Bumbu Dapur & Rempah', 'Bumbu & Rempah');
+      return `
+        <button type="button" class="panen-cat-tab ${state.categoryFilter === c.id ? 'active' : ''}" data-cat="${escHtml(c.id)}">
+          <i class="fa-solid ${CATEGORY_ICONS[c.id] || 'fa-tag'}"></i>
+          <span>${escHtml(shortLbl)}</span>
+          <span class="panen-cat-count">${cnt}</span>
+        </button>`;
+    }).join('');
+
+    strip.innerHTML = allTab + catTabs;
+    strip.querySelectorAll('.panen-cat-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.categoryFilter = btn.dataset.cat;
+        renderCategoryTabs();
+        renderCommodityRail();
+        renderStaplesTable();
+      });
+    });
+
+    const activeCatObj = cats.find(c => c.id === state.categoryFilter);
+    document.getElementById('activeCategorySummary').textContent = state.categoryFilter === 'all'
+      ? `Menampilkan semua ${items.length} komoditas lintas 7 kategori · Klik komoditas untuk cek perbandingan merk`
+      : `Kategori aktif: ${activeCatObj ? activeCatObj.label : state.categoryFilter} (${countByCat[state.categoryFilter] || 0} komoditas)`;
+  }
+
   function renderCommodityRail() {
     const rail = document.getElementById('commodityRail');
     const items = state.pricesPayload?.items || [];
     if (!rail || !items.length) return;
 
-    // Sort primary staple first, then secondary, then others
-    const ordered = [...items].sort((a, b) => {
+    const visible = items.filter(it => state.categoryFilter === 'all' || normalizeCategorySlug(it) === state.categoryFilter);
+    const ordered = [...visible].sort((a, b) => {
       if (a.is_primary_staple !== b.is_primary_staple) return a.is_primary_staple ? -1 : 1;
       if (a.is_secondary_staple !== b.is_secondary_staple) return a.is_secondary_staple ? -1 : 1;
       return 0;
@@ -1852,28 +2474,30 @@
       const isActive = item.commodity === state.selectedCommodity;
       const pct = Number(item.forecast_3m_pct || 0);
       const pctCls = pct >= 8 ? 'pct-up' : (pct >= 3.5 ? 'pct-warn' : (pct < 0 ? 'pct-down' : 'pct-flat'));
+      const brandCount = Array.isArray(item.brands) ? item.brands.length : 0;
       return `
         <button type="button"
           class="commodity-chip ${item.is_primary_staple ? 'is-primary' : ''} ${isActive ? 'active' : ''}"
           data-commodity="${escHtml(item.commodity)}">
           ${item.is_primary_staple ? '<span class="star-badge"><i class="fa-solid fa-star"></i> POKOK</span>' : ''}
           <span>${escHtml(item.commodity)}</span>
+          ${brandCount > 1 ? `<span style="font-size:10px;opacity:0.75;">(${brandCount} merk)</span>` : ''}
           <span class="pct-mini ${pctCls}">${PanenUI.formatPercent(pct)}</span>
         </button>`;
     }).join('');
 
     rail.querySelectorAll('.commodity-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectCommodity(btn.dataset.commodity);
-      });
+      btn.addEventListener('click', () => selectCommodity(btn.dataset.commodity));
     });
   }
 
-  function selectCommodity(commodity) {
+  function selectCommodity(commodity, brandName) {
     if (!commodity) return;
     state.selectedCommodity = commodity;
-    updateUrlParams(state.selectedProvince, state.selectedCommodity);
+    state.selectedBrand = brandName || null;
+    updateUrlParams();
     renderCommodityRail();
+    renderBrandComparisonCards();
     renderMainForecastChart();
     renderMilestoneSidebar();
     renderStaplesTable();
@@ -1881,16 +2505,118 @@
   }
 
   /* ═══════════════════════════════════════════════════════════════════
-     RENDER 3: ANIMATED MULTI-SERIES 3-MONTH FORECAST CHART (CHART.JS)
+     RENDER 3: BRAND / GRADE COMPARISON CARDS (.panen-brand-grid)
+     ═══════════════════════════════════════════════════════════════════ */
+  function renderBrandComparisonCards() {
+    const grid = document.getElementById('brandCardsGrid');
+    const item = getActiveCommodityObj();
+    if (!grid || !item) return;
+
+    const brands = Array.isArray(item.brands) && item.brands.length ? item.brands : [{
+      brand: item.default_brand || item.commodity,
+      grade: 'standar',
+      badge: 'Standar Pasar',
+      price: item.current_price,
+      forecast_m1: item.forecast_3m?.[0]?.price || item.current_price,
+      forecast_m2: item.forecast_3m?.[1]?.price || item.current_price,
+      forecast_m3: item.forecast_3m?.[2]?.price || item.forecast_3m_end_price || item.current_price,
+      forecast_3m_pct: item.forecast_3m_pct,
+      is_subsidi: false,
+      is_premium: false,
+      is_verified_report: Boolean(item.verified_report),
+    }];
+
+    const activeBrand = getActiveBrandObj(item);
+    const minP = item.price_min ?? Math.min(...brands.map(b => b.price));
+    const maxP = item.price_max ?? Math.max(...brands.map(b => b.price));
+    const spreadRp = maxP - minP;
+    const spreadPct = minP > 0 ? (spreadRp / minP * 100) : 0;
+
+    document.getElementById('brandSectionTitle').textContent =
+      `Perbandingan Harga per Merk & Grade: ${item.commodity} (${brands.length} Varian)`;
+    document.getElementById('brandSectionSub').textContent =
+      spreadRp > 0
+        ? `Selisih harga merk ekonomis/subsidi vs premium mencapai ${fmtRp(spreadRp)} (+${spreadPct.toFixed(0)}%) · Klik kartu untuk fokus di grafik 3 bulan`
+        : `Harga terkalibrasi wilayah & proyeksi 3 bulan per varian`;
+    document.getElementById('brandRangeHeaderPill').innerHTML =
+      `<i class="fa-solid fa-arrows-left-right"></i> Rentang ${unitSuffix(item.unit)}: <strong>${fmtRp(minP)} – ${fmtRp(maxP)}</strong>`;
+
+    grid.innerHTML = brands.map(b => {
+      const isSel = activeBrand && activeBrand.brand === b.brand;
+      const tierCls = b.is_subsidi || ['subsidi', 'curah', 'lokal'].includes((b.grade || '').toLowerCase())
+        ? 'is-subsidi'
+        : (b.is_premium || (b.grade || '').toLowerCase() === 'premium' ? 'is-premium' : '');
+
+      return `
+        <article class="panen-brand-card ${tierCls} ${isSel ? 'is-selected' : ''}" data-brand="${escHtml(b.brand)}">
+          <div class="brand-card-top">
+            <div class="panen-brand-name">${escHtml(b.brand)}</div>
+            ${PanenUI.brandPillHTML(escHtml(b.badge || b.grade || 'Standar'), b.grade)}
+          </div>
+
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+            <div class="panen-brand-price">${fmtRp(b.price)} <small style="font-size:11px;font-weight:600;color:var(--panen-muted);">${unitSuffix(item.unit)}</small></div>
+            <span class="delta-pill ${pctPillClass(b.forecast_3m_pct)}">3B ${PanenUI.formatPercent(b.forecast_3m_pct)}</span>
+          </div>
+
+          <div class="brand-card-months">
+            <div class="brand-month-cell">
+              <span>Bln +1</span>
+              <span>${fmtRp(b.forecast_m1)}</span>
+            </div>
+            <div class="brand-month-cell">
+              <span>Bln +2</span>
+              <span>${fmtRp(b.forecast_m2)}</span>
+            </div>
+            <div class="brand-month-cell">
+              <span>Bln +3</span>
+              <span>${fmtRp(b.forecast_m3)}</span>
+            </div>
+          </div>
+
+          <div class="brand-card-footer">
+            <div>
+              ${b.is_verified_report
+                ? '<span class="brand-verified-tag"><i class="fa-solid fa-circle-check"></i> Terverifikasi Laporan Desa</span>'
+                : `<span style="font-size:10.5px;color:var(--panen-muted);">${isSel ? '<i class="fa-solid fa-check" style="color:var(--panen-emerald-500);"></i> Aktif di grafik' : 'Klik untuk grafik'}</span>`}
+            </div>
+            <button type="button" class="brand-report-mini" data-report-brand="${escHtml(b.brand)}" title="Laporkan harga aktual merk ini di pasar desa">
+              <i class="fa-solid fa-pen"></i> Lapor
+            </button>
+          </div>
+        </article>`;
+    }).join('');
+
+    grid.querySelectorAll('.panen-brand-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('[data-report-brand]')) return;
+        state.selectedBrand = card.dataset.brand;
+        renderBrandComparisonCards();
+        renderMainForecastChart();
+        renderMilestoneSidebar();
+      });
+    });
+
+    grid.querySelectorAll('[data-report-brand]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openReportModal(item.commodity, btn.dataset.reportBrand);
+      });
+    });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     RENDER 4: ANIMATED 3-MONTH FORECAST CHART (DETAIL / ALL BRANDS / MULTI)
      ═══════════════════════════════════════════════════════════════════ */
   function renderMainForecastChart() {
     const canvas = document.getElementById('chartForecast3M');
     const items = state.pricesPayload?.items || [];
-    if (!canvas || !items.length) return;
+    const item = getActiveCommodityObj();
+    if (!canvas || !item) return;
 
-    const item = items.find(i => i.commodity === state.selectedCommodity) || items[0];
     const c = getChartColors();
     const w = state.weightKg;
+    const activeBrand = getActiveBrandObj(item);
 
     if (state.mainChart) {
       state.mainChart.destroy();
@@ -1899,7 +2625,6 @@
 
     const hist = Array.isArray(item.history_3m) ? item.history_3m : [];
     const fcast = Array.isArray(item.forecast_3m) ? item.forecast_3m : [];
-
     const labels = [
       ...hist.map(h => h.month || h.label || 'Hist'),
       'Saat Ini',
@@ -1908,45 +2633,49 @@
 
     const histCount = hist.length;
     const totalLen = labels.length;
-
     const datasets = [];
     const titleEl = document.getElementById('mainChartTitle');
     const subEl = document.getElementById('mainChartSubtitle');
 
     if (state.chartMode === 'detail') {
-      const primaryBadgeText = item.is_primary_staple ? ' ★ Pangan Pokok Primer' : '';
-      titleEl.textContent = `Proyeksi 3 Bulan: ${item.commodity}${primaryBadgeText} — ${state.selectedProvince}`;
-      subEl.textContent = `Skala ${unitSuffix()} · Garis solid = historis & realtime · Garis putus-putus = prediksi 3 bulan · Area arsir = pita kepercayaan (Lower–Upper)`;
+      const ratio = (activeBrand && item.current_price > 0) ? (activeBrand.price / item.current_price) : 1;
+      const brandSuffix = activeBrand ? ` · ${activeBrand.brand}` : '';
+      titleEl.textContent = `Proyeksi 3 Bulan: ${item.commodity}${brandSuffix}`;
+      subEl.textContent = `${state.pricesPayload?.location?.display_label || state.selectedProvince} · Skala ${unitSuffix(item.unit)} · Area arsir = pita kepercayaan (Lower–Upper)`;
 
       const historicalSeries = new Array(totalLen).fill(null);
-      hist.forEach((h, idx) => { historicalSeries[idx] = Math.round(h.price * w); });
-      historicalSeries[histCount] = Math.round(item.current_price * w);
+      hist.forEach((h, idx) => { historicalSeries[idx] = Math.round(h.price * ratio * w); });
+      const curPrice = activeBrand ? activeBrand.price : item.current_price;
+      historicalSeries[histCount] = Math.round(curPrice * w);
 
       const forecastSeries = new Array(totalLen).fill(null);
       const upperSeries = new Array(totalLen).fill(null);
       const lowerSeries = new Array(totalLen).fill(null);
 
-      forecastSeries[histCount] = Math.round(item.current_price * w);
-      upperSeries[histCount] = Math.round(item.current_price * w);
-      lowerSeries[histCount] = Math.round(item.current_price * w);
+      forecastSeries[histCount] = Math.round(curPrice * w);
+      upperSeries[histCount] = Math.round(curPrice * w);
+      lowerSeries[histCount] = Math.round(curPrice * w);
 
+      const bMonths = activeBrand ? [activeBrand.forecast_m1, activeBrand.forecast_m2, activeBrand.forecast_m3] : null;
       fcast.forEach((f, idx) => {
         const pos = histCount + 1 + idx;
-        forecastSeries[pos] = Math.round(f.price * w);
-        upperSeries[pos] = Math.round((f.upper ?? f.price * 1.05) * w);
-        lowerSeries[pos] = Math.round((f.lower ?? f.price * 0.95) * w);
+        const fp = (bMonths && typeof bMonths[idx] === 'number') ? bMonths[idx] : (f.price * ratio);
+        const lowRatio = f.price ? (f.lower / f.price) : 0.95;
+        const upRatio = f.price ? (f.upper / f.price) : 1.05;
+        forecastSeries[pos] = Math.round(fp * w);
+        lowerSeries[pos] = Math.round(fp * lowRatio * w);
+        upperSeries[pos] = Math.round(fp * upRatio * w);
       });
 
-      const accentColor = item.forecast_3m_pct >= 8 ? '#ef4444' : (item.forecast_3m_pct >= 4 ? '#f97316' : '#10b981');
-      const bandColor = item.forecast_3m_pct >= 8
-        ? 'rgba(239, 68, 68, 0.16)'
-        : (item.forecast_3m_pct >= 4 ? 'rgba(249, 115, 22, 0.16)' : 'rgba(16, 185, 129, 0.17)');
+      const pct3m = activeBrand ? activeBrand.forecast_3m_pct : item.forecast_3m_pct;
+      const accentColor = pct3m >= 8 ? '#ef4444' : (pct3m >= 4 ? '#f97316' : '#10b981');
+      const bandColor = pct3m >= 8 ? 'rgba(239,68,68,0.16)' : (pct3m >= 4 ? 'rgba(249,115,22,0.16)' : 'rgba(16,185,129,0.17)');
 
       datasets.push(
         {
           label: 'Batas Atas (Upper CI)',
           data: upperSeries,
-          borderColor: 'rgba(148, 163, 184, 0.35)',
+          borderColor: 'rgba(148,163,184,0.35)',
           borderWidth: 1,
           borderDash: [3, 3],
           pointRadius: 0,
@@ -1956,7 +2685,7 @@
         {
           label: 'Pita Kepercayaan (Lower–Upper)',
           data: lowerSeries,
-          borderColor: 'rgba(148, 163, 184, 0.35)',
+          borderColor: 'rgba(148,163,184,0.35)',
           borderWidth: 1,
           borderDash: [3, 3],
           backgroundColor: bandColor,
@@ -1965,10 +2694,10 @@
           fill: '-1',
         },
         {
-          label: `Historis & Saat Ini (${unitSuffix()})`,
+          label: `Historis & Saat Ini (${unitSuffix(item.unit)})`,
           data: historicalSeries,
           borderColor: '#06b6d4',
-          backgroundColor: 'rgba(6, 182, 212, 0.14)',
+          backgroundColor: 'rgba(6,182,212,0.14)',
           borderWidth: 2.8,
           pointRadius: 4.5,
           pointHoverRadius: 7,
@@ -1979,7 +2708,7 @@
           fill: false,
         },
         {
-          label: `Prediksi AI 3 Bulan (${unitSuffix()})`,
+          label: `Prediksi AI 3 Bulan (${unitSuffix(item.unit)})`,
           data: forecastSeries,
           borderColor: accentColor,
           backgroundColor: accentColor,
@@ -1997,8 +2726,8 @@
 
       if (item.national_avg_price && state.selectedProvince !== 'Nasional') {
         datasets.push({
-          label: `Acuan Nasional (${fmtRp(item.national_avg_price)})`,
-          data: new Array(totalLen).fill(Math.round(item.national_avg_price * w)),
+          label: `Acuan Nasional (${fmtRp(item.national_avg_price * ratio)})`,
+          data: new Array(totalLen).fill(Math.round(item.national_avg_price * ratio * w)),
           borderColor: '#94a3b8',
           borderWidth: 1.4,
           borderDash: [4, 4],
@@ -2006,10 +2735,42 @@
           fill: false,
         });
       }
+    } else if (state.chartMode === 'brands') {
+      // Plot ALL brand variants of the selected commodity together in Rp!
+      const brands = Array.isArray(item.brands) && item.brands.length ? item.brands : [];
+      titleEl.textContent = `Komparasi Harga Semua Merk 3 Bulan: ${item.commodity} (${unitSuffix(item.unit)})`;
+      subEl.textContent = `Membandingkan lintasan harga realtime & proyeksi 3 bulan antar merk (subsidi/curah vs standar vs premium)`;
+
+      const palette = ['#06b6d4', '#10b981', '#f97316', '#eab308', '#ef4444', '#8b5cf6'];
+      brands.forEach((b, idx) => {
+        const ratio = item.current_price > 0 ? (b.price / item.current_price) : 1;
+        const hVals = hist.map(h => Math.round(h.price * ratio * w));
+        const fVals = [
+          Math.round((b.forecast_m1 ?? b.price) * w),
+          Math.round((b.forecast_m2 ?? b.price) * w),
+          Math.round((b.forecast_m3 ?? b.price) * w),
+        ];
+        const col = b.is_subsidi ? '#10b981' : (b.is_premium ? '#f59e0b' : palette[idx % palette.length]);
+        const isSel = activeBrand && activeBrand.brand === b.brand;
+        datasets.push({
+          label: b.brand,
+          data: [...hVals, Math.round(b.price * w), ...fVals],
+          borderColor: col,
+          backgroundColor: col,
+          borderWidth: isSel ? 3.5 : 2.3,
+          pointRadius: isSel ? 5.5 : 4,
+          pointHoverRadius: 7,
+          tension: 0.3,
+          fill: false,
+          segment: {
+            borderDash: ctx => ctx.p0DataIndex >= histCount ? [6, 4] : undefined,
+          },
+        });
+      });
     } else {
-      // Multi-commodity comparison (Primary staple + 3 key items, indexed % change vs Saat Ini so scales compare cleanly!)
+      // Multi-commodity normalized % trajectory
       titleEl.textContent = `Komparasi Tren 3 Bulan Multi-Komoditas (% vs Saat Ini) — ${state.selectedProvince}`;
-      subEl.textContent = `Normalisasi indeks perubahan (%) terhadap harga saat ini (0%) untuk membandingkan laju kenaikan antar komoditas pokok`;
+      subEl.textContent = `Indeks perubahan (%) terhadap harga saat ini (0%) lintas komoditas pokok & volatil`;
 
       const palette = ['#10b981', '#ef4444', '#f97316', '#06b6d4'];
       const picked = [];
@@ -2019,18 +2780,17 @@
       addUnique(items.find(i => i.is_primary_staple));
       addUnique(item);
       addUnique([...items].sort((a, b) => b.forecast_3m_pct - a.forecast_3m_pct)[0]);
+      addUnique(items.find(i => /minyak goreng/i.test(i.commodity)));
       addUnique(items.find(i => /telur/i.test(i.commodity)));
-      addUnique(items.find(i => /beras medium/i.test(i.commodity)));
       items.forEach(addUnique);
 
       picked.forEach((it, idx) => {
         const base = it.current_price || 1;
         const hArr = (it.history_3m || []).map(h => Number(((h.price - base) / base * 100).toFixed(2)));
         const fArr = (it.forecast_3m || []).map(f => Number(((f.price - base) / base * 100).toFixed(2)));
-        const series = [...hArr, 0, ...fArr];
         datasets.push({
           label: `${it.commodity}${it.is_primary_staple ? ' (Pokok)' : ''}`,
-          data: series,
+          data: [...hArr, 0, ...fArr],
           borderColor: palette[idx % palette.length],
           backgroundColor: palette[idx % palette.length],
           borderWidth: it.is_primary_staple ? 3.2 : 2.3,
@@ -2038,9 +2798,7 @@
           pointHoverRadius: 6,
           tension: 0.32,
           fill: false,
-          segment: {
-            borderDash: ctx => ctx.p0DataIndex >= histCount ? [6, 4] : undefined,
-          },
+          segment: { borderDash: ctx => ctx.p0DataIndex >= histCount ? [6, 4] : undefined },
         });
       });
     }
@@ -2052,7 +2810,7 @@
         responsive: true,
         maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
-        animation: { duration: 750, easing: 'easeOutQuart' },
+        animation: { duration: 700, easing: 'easeOutQuart' },
         plugins: {
           legend: {
             position: 'top',
@@ -2062,7 +2820,7 @@
               boxWidth: 10,
               color: c.text,
               font: { family: "'Plus Jakarta Sans', sans-serif", size: 11.5, weight: '600' },
-              filter: (legendItem) => legendItem.text !== 'Batas Atas (Upper CI)',
+              filter: (li) => li.text !== 'Batas Atas (Upper CI)',
             },
           },
           tooltip: {
@@ -2075,19 +2833,14 @@
             callbacks: {
               label: (ctx) => {
                 if (ctx.parsed.y === null || ctx.parsed.y === undefined) return null;
-                if (state.chartMode === 'multi') {
-                  return ` ${ctx.dataset.label}: ${PanenUI.formatPercent(ctx.parsed.y)}`;
-                }
+                if (state.chartMode === 'multi') return ` ${ctx.dataset.label}: ${PanenUI.formatPercent(ctx.parsed.y)}`;
                 return ` ${ctx.dataset.label}: ${PanenUI.formatRupiah(ctx.parsed.y)}`;
               },
             },
           },
         },
         scales: {
-          x: {
-            ticks: { color: c.muted, font: { family: "'JetBrains Mono', monospace", size: 11 } },
-            grid: { color: c.grid },
-          },
+          x: { ticks: { color: c.muted, font: { family: "'JetBrains Mono', monospace", size: 11 } }, grid: { color: c.grid } },
           y: {
             ticks: {
               color: c.muted,
@@ -2104,73 +2857,81 @@
   }
 
   /* ═══════════════════════════════════════════════════════════════════
-     RENDER 4: 3-MONTH MILESTONE SIDEBAR & HEDGE SIGNAL
+     RENDER 5: 3-MONTH MILESTONE SIDEBAR
      ═══════════════════════════════════════════════════════════════════ */
   function renderMilestoneSidebar() {
-    const items = state.pricesPayload?.items || [];
-    const item = items.find(i => i.commodity === state.selectedCommodity) || items[0];
+    const item = getActiveCommodityObj();
     if (!item) return;
+    const activeBrand = getActiveBrandObj(item);
+    const curPrice = activeBrand ? activeBrand.price : item.current_price;
+    const ratio = (activeBrand && item.current_price > 0) ? (activeBrand.price / item.current_price) : 1;
+    const fcast = Array.isArray(item.forecast_3m) ? item.forecast_3m : [];
+    const bMonths = activeBrand ? [activeBrand.forecast_m1, activeBrand.forecast_m2, activeBrand.forecast_m3] : null;
+    const curDelta = Number(item.delta_24h_pct || 0);
 
     document.getElementById('milestonePanelTitle').textContent = item.commodity;
     document.getElementById('milestonePanelSub').textContent =
-      `${state.selectedProvince} · Satuan ${unitSuffix()}${item.is_primary_staple ? ' · Pangan Pokok Primer' : ''}`;
+      `${activeBrand ? activeBrand.brand + ' · ' : ''}${unitSuffix(item.unit)}`;
     document.getElementById('milestoneRiskBadge').innerHTML = PanenUI.statusBadgeHTML(item.risk_tier, { pulse: true });
-
-    const fcast = Array.isArray(item.forecast_3m) ? item.forecast_3m : [];
-    const curDelta = Number(item.delta_24h_pct || 0);
 
     const cardsHTML = [
       `
       <div class="milestone-card is-current">
         <div class="milestone-meta">
           <span class="milestone-kicker">Realtime Saat Ini</span>
-          <span class="milestone-month">Harga Pasar Aktif</span>
+          <span class="milestone-month">${escHtml(activeBrand ? activeBrand.brand : 'Harga Pasar Aktif')}</span>
           <span class="milestone-ci">vs Nasional: ${PanenUI.formatPercent(item.disparity_vs_national_pct || 0)}</span>
         </div>
         <div class="milestone-right">
-          <span class="milestone-price">${fmtRp(item.current_price)}</span>
+          <span class="milestone-price">${fmtRp(curPrice)}</span>
           <span class="delta-pill ${pctPillClass(curDelta)}">24j ${PanenUI.formatPercent(curDelta)}</span>
         </div>
       </div>`,
-      ...fcast.map(f => `
-        <div class="milestone-card">
-          <div class="milestone-meta">
-            <span class="milestone-kicker">${escHtml(f.label || ('Bulan +' + f.horizon_month))}</span>
-            <span class="milestone-month">${escHtml(f.month || ('Proyeksi +' + f.horizon_month + ' Bln'))}</span>
-            <span class="milestone-ci">CI: ${fmtRp(f.lower)} – ${fmtRp(f.upper)}</span>
-          </div>
-          <div class="milestone-right">
-            <span class="milestone-price">${fmtRp(f.price)}</span>
-            <span class="delta-pill ${pctPillClass(f.pct_change)}">${PanenUI.formatPercent(f.pct_change)}</span>
-          </div>
-        </div>
-      `),
+      ...fcast.map((f, idx) => {
+        const p = (bMonths && typeof bMonths[idx] === 'number') ? bMonths[idx] : (f.price * ratio);
+        const low = f.price ? p * (f.lower / f.price) : p * 0.95;
+        const up = f.price ? p * (f.upper / f.price) : p * 1.05;
+        const pct = curPrice > 0 ? ((p - curPrice) / curPrice * 100) : (f.pct_change || 0);
+        return `
+          <div class="milestone-card">
+            <div class="milestone-meta">
+              <span class="milestone-kicker">${escHtml(f.label || ('Bulan +' + f.horizon_month))}</span>
+              <span class="milestone-month">${escHtml(f.month || ('Proyeksi +' + f.horizon_month + ' Bln'))}</span>
+              <span class="milestone-ci">CI: ${fmtRp(low)} – ${fmtRp(up)}</span>
+            </div>
+            <div class="milestone-right">
+              <span class="milestone-price">${fmtRp(p)}</span>
+              <span class="delta-pill ${pctPillClass(pct)}">${PanenUI.formatPercent(pct)}</span>
+            </div>
+          </div>`;
+      }),
     ].join('');
 
     document.getElementById('milestoneStack').innerHTML = cardsHTML;
     document.getElementById('driverText').textContent =
-      item.driver_reason || 'Model menganalisis tren musiman, curah hujan, dan dinamika distribusi regional.';
+      item.driver_reason || 'Model menganalisis tren musiman, curah hujan, ongkos distribusi desa, dan dinamika merk.';
 
     const isUrgent = Number(item.forecast_3m_pct || 0) >= 7.5 || PanenUI.normalizeStatus(item.risk_tier) === 'Krisis';
     const hedgeEl = document.getElementById('hedgeCallout');
     hedgeEl.classList.toggle('is-urgent', isUrgent);
     document.getElementById('hedgeSignalTag').textContent = item.hedge_signal || 'Pantau Stok';
     document.getElementById('hedgeAdviceText').textContent = isUrgent
-      ? `Diproyeksikan naik ${PanenUI.formatPercent(item.forecast_3m_pct)} dalam 3 bulan. Disarankan kontrak panen / pre-buy langsung ke petani wilayah untuk menjaga anggaran SPPG MBG.`
-      : `Pergerakan harga ${item.commodity} relatif moderat (${PanenUI.formatPercent(item.forecast_3m_pct)}). Optimalkan alokasi pasokan petani lokal melalui AI Supply Chain MBG.`;
+      ? `Diproyeksikan naik ${PanenUI.formatPercent(item.forecast_3m_pct)} dalam 3 bulan. Prioritaskan kontrak panen Gapoktan atau pengadaan merk subsidi/lokal untuk efisiensi SPPG MBG.`
+      : `Pergerakan ${item.commodity} relatif moderat (${PanenUI.formatPercent(item.forecast_3m_pct)}). Optimalkan alokasi pasokan petani lokal & pilihan merk efisien di AI Supply Chain MBG.`;
   }
 
   /* ═══════════════════════════════════════════════════════════════════
-     RENDER 5: FULL SORTABLE / SEARCHABLE 13-STAPLE TABLE
+     RENDER 6: FULL SORTABLE / SEARCHABLE 39-COMMODITY TABLE
      ═══════════════════════════════════════════════════════════════════ */
   function getFilteredSortedItems() {
     const items = state.pricesPayload?.items || [];
     const q = state.searchQuery.trim().toLowerCase();
 
     let filtered = items.filter(it => {
-      if (state.categoryFilter !== 'all' && classifyCategory(it) !== state.categoryFilter) return false;
+      if (state.categoryFilter !== 'all' && normalizeCategorySlug(it) !== state.categoryFilter) return false;
       if (q) {
-        const hay = `${it.commodity} ${it.category} ${it.hedge_signal} ${it.risk_tier}`.toLowerCase();
+        const brandsText = (it.brands || []).map(b => `${b.brand} ${b.badge || ''}`).join(' ');
+        const hay = `${it.commodity} ${it.category_label || it.category} ${brandsText} ${it.hedge_signal} ${it.risk_tier}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -2189,7 +2950,6 @@
     };
 
     filtered.sort((a, b) => {
-      // Keep primary staple pinned on top ONLY when default sort & no search
       if (state.sortKey === 'forecast_3m_pct' && state.sortDir === 'desc' && !q && state.categoryFilter === 'all') {
         if (a.is_primary_staple !== b.is_primary_staple) return a.is_primary_staple ? -1 : 1;
       }
@@ -2206,14 +2966,18 @@
   function renderStaplesTable() {
     const tbody = document.getElementById('staplesTableBody');
     const items = getFilteredSortedItems();
+    const locLabel = state.pricesPayload?.location?.display_label || state.selectedProvince;
+
     document.getElementById('tablePanelTitle').textContent =
-      `Harga Realtime & Proyeksi 3 Bulan Semua Bahan Pangan Pokok — ${state.selectedProvince} (${unitSuffix()})`;
+      `Harga Realtime, Rentang Merk & Proyeksi 3 Bulan — ${locLabel}`;
+    document.getElementById('tableRowCounter').textContent =
+      `Menampilkan ${items.length} dari ${(state.pricesPayload?.items || []).length} komoditas`;
 
     if (!items.length) {
       tbody.innerHTML = `
         <tr>
           <td colspan="8" style="text-align:center;padding:30px;color:var(--panen-muted);">
-            Tidak ada komoditas yang cocok dengan filter pencarian.
+            Tidak ada komoditas atau merk yang cocok dengan filter pencarian.
           </td>
         </tr>`;
       return;
@@ -2225,10 +2989,7 @@
       const f3 = it.forecast_3m?.[2] || {};
       const sparkVals = [
         ...(it.history_3m || []).map(h => h.price),
-        it.current_price,
-        f1.price,
-        f2.price,
-        f3.price,
+        it.current_price, f1.price, f2.price, f3.price,
       ].filter(v => typeof v === 'number' && !Number.isNaN(v));
 
       const sparkColor = it.forecast_3m_pct >= 8 ? '#ef4444' : (it.forecast_3m_pct >= 3.5 ? '#f97316' : '#10b981');
@@ -2239,9 +3000,32 @@
         isSelected ? 'row-selected' : '',
       ].filter(Boolean).join(' ');
 
-      const badgeHtml = it.is_primary_staple
-        ? `<span class="staple-primer-tag"><i class="fa-solid fa-star"></i> Pangan Pokok Primer</span>`
-        : (it.is_secondary_staple ? `<span class="staple-secondary-tag">Pangan Sekunder</span>` : '');
+      const badgeHtml = [
+        it.is_primary_staple ? `<span class="staple-primer-tag"><i class="fa-solid fa-star"></i> Pokok Primer</span>` : '',
+        !it.is_primary_staple && it.is_secondary_staple ? `<span class="staple-secondary-tag">Sekunder</span>` : '',
+        it.verified_report ? `<span class="brand-verified-tag"><i class="fa-solid fa-circle-check"></i> Laporan Desa</span>` : '',
+      ].filter(Boolean).join('');
+
+      // Compact brand comparison pills (show subsidi/low + premium/high)
+      const brands = Array.isArray(it.brands) ? it.brands : [];
+      const brandHighlights = [];
+      if (brands.length >= 2) {
+        const sub = brands.find(b => b.is_subsidi || b.grade === 'subsidi') || brands[0];
+        const prem = brands.find(b => b.is_premium || b.grade === 'premium') || brands[brands.length - 1];
+        if (sub) brandHighlights.push(sub);
+        if (prem && prem.brand !== sub?.brand) brandHighlights.push(prem);
+      } else if (brands.length === 1) {
+        brandHighlights.push(brands[0]);
+      }
+
+      const brandPillsHtml = brandHighlights.map(b => {
+        const shortName = b.brand.split('(')[0].split('/')[0].trim();
+        return PanenUI.brandPillHTML(`${escHtml(shortName)} ${fmtRp(b.price)}`, b.grade);
+      }).join('');
+
+      const rangeLine = (it.price_min && it.price_max && it.price_max > it.price_min)
+        ? `<div class="panen-brand-range" style="margin-top:2px;">${fmtRp(it.price_min)} – ${fmtRp(it.price_max)}</div>`
+        : `<div class="price-cell-sub">24j: ${PanenUI.formatPercent(it.delta_24h_pct || 0)}</div>`;
 
       return `
         <tr class="${rowCls}" data-commodity="${escHtml(it.commodity)}">
@@ -2251,12 +3035,13 @@
                 <span>${escHtml(it.commodity)}</span>
                 ${badgeHtml}
               </div>
-              <span class="comm-cat">${escHtml(it.category || 'Pangan Pokok')} · ${escHtml(it.unit || 'Rp/kg')}</span>
+              <span class="comm-cat">${escHtml(it.category_label || it.category || 'Pangan')} · ${escHtml(it.unit || 'Rp/kg')}</span>
+              ${brandPillsHtml ? `<div class="brand-pills-inline">${brandPillsHtml}</div>` : ''}
             </div>
           </td>
           <td>
             <div class="price-cell-main">${fmtRp(it.current_price)}</div>
-            <div class="price-cell-sub">24j: ${PanenUI.formatPercent(it.delta_24h_pct || 0)}</div>
+            ${rangeLine}
           </td>
           <td>
             <div class="price-cell-main">${fmtRp(f1.price)}</div>
@@ -2268,14 +3053,12 @@
           </td>
           <td>
             <div class="price-cell-main">${fmtRp(f3.price ?? it.forecast_3m_end_price)}</div>
-            <div class="price-cell-sub" title="Rentang Kepercayaan Bulan +3">${fmtRp(f3.lower)}–${fmtRp(f3.upper)}</div>
+            <div class="price-cell-sub">${fmtRp(f3.lower)}–${fmtRp(f3.upper)}</div>
           </td>
           <td>
             <div class="spark-cell">
-              ${PanenUI.sparklineSVG(sparkVals, { width: 84, height: 26, color: sparkColor })}
-              <span class="delta-pill ${pctPillClass(it.forecast_3m_pct)}">
-                ${PanenUI.formatPercent(it.forecast_3m_pct)}
-              </span>
+              ${PanenUI.sparklineSVG(sparkVals, { width: 82, height: 26, color: sparkColor })}
+              <span class="delta-pill ${pctPillClass(it.forecast_3m_pct)}">${PanenUI.formatPercent(it.forecast_3m_pct)}</span>
             </div>
           </td>
           <td>${PanenUI.statusBadgeHTML(it.risk_tier, { pulse: PanenUI.normalizeStatus(it.risk_tier) === 'Krisis' })}</td>
@@ -2290,11 +3073,10 @@
     tbody.querySelectorAll('tr.row-clickable').forEach(tr => {
       tr.addEventListener('click', () => {
         selectCommodity(tr.dataset.commodity);
-        document.getElementById('forecastChartPanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        document.getElementById('brandComparisonSection')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     });
 
-    // Update sort icons
     document.querySelectorAll('#staplesTable th.sortable').forEach(th => {
       const active = th.dataset.sort === state.sortKey;
       th.classList.toggle('sort-active', active);
@@ -2314,9 +3096,10 @@
       return;
     }
     const headers = [
-      'Provinsi', 'Komoditas', 'Kategori', 'Pangan_Pokok_Primer', 'Skala_Kg',
-      'Harga_Saat_Ini_Rp', 'Delta_24j_Pct', 'Bulan_1_Rp', 'Bulan_2_Rp', 'Bulan_3_Rp',
-      'Batas_Bawah_Bln3_Rp', 'Batas_Atas_Bln3_Rp', 'Tren_3_Bulan_Pct', 'Status_Risiko', 'Sinyal_Pengadaan'
+      'Provinsi', 'Kabupaten', 'Kecamatan', 'Desa', 'Tipe_Pasar',
+      'Komoditas', 'Kategori', 'Satuan', 'Merk_Default', 'Harga_Min_Merk_Rp', 'Harga_Max_Merk_Rp',
+      'Skala_Volume', 'Harga_Saat_Ini_Rp', 'Bulan_1_Rp', 'Bulan_2_Rp', 'Bulan_3_Rp',
+      'Tren_3_Bulan_Pct', 'Status_Risiko', 'Sinyal_Pengadaan'
     ];
     const w = state.weightKg;
     const rows = items.map(it => {
@@ -2325,17 +3108,21 @@
       const f3 = it.forecast_3m?.[2] || {};
       return [
         state.selectedProvince,
+        state.selectedKabupaten || '-',
+        state.selectedKecamatan || '-',
+        state.selectedDesa || '-',
+        state.selectedMarketTier,
         it.commodity,
-        it.category || '',
-        it.is_primary_staple ? 'YA' : 'TIDAK',
+        it.category_label || it.category || '',
+        it.unit || 'Rp/kg',
+        it.default_brand || '',
+        Math.round((it.price_min || it.current_price || 0) * w),
+        Math.round((it.price_max || it.current_price || 0) * w),
         w,
         Math.round((it.current_price || 0) * w),
-        it.delta_24h_pct ?? 0,
         Math.round((f1.price || 0) * w),
         Math.round((f2.price || 0) * w),
         Math.round((f3.price ?? it.forecast_3m_end_price ?? 0) * w),
-        Math.round((f3.lower || 0) * w),
-        Math.round((f3.upper || 0) * w),
         it.forecast_3m_pct ?? 0,
         it.risk_tier || '',
         it.hedge_signal || '',
@@ -2346,16 +3133,17 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `panen-ai-prediksi-3bulan-${state.selectedProvince.toLowerCase().replace(/\s+/g, '-')}.csv`;
+    const slug = [state.selectedProvince, state.selectedKabupaten, state.selectedDesa].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+    a.download = `panen-ai-harga-3bulan-${slug || 'nasional'}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    PanenUI.toast(`CSV proyeksi 3 bulan (${state.selectedProvince}) berhasil diunduh`, 'success');
+    PanenUI.toast(`CSV harga & merk (${items.length} komoditas) berhasil diunduh`, 'success');
   }
 
   /* ═══════════════════════════════════════════════════════════════════
-     RENDER 6: REGIONAL COMPARISON BAR CHART & HOTSPOT CARDS
+     RENDER 7: REGIONAL COMPARISON BAR CHART & HOTSPOTS
      ═══════════════════════════════════════════════════════════════════ */
   function renderRegionalComparison() {
     const payload = state.forecastPayload;
@@ -2369,7 +3157,7 @@
     document.getElementById('comparisonTitle').textContent =
       `Komparasi Antar-Provinsi: ${comm} (Saat Ini vs Bulan +3)`;
     document.getElementById('comparisonSubtitle').textContent =
-      `Rata-rata Nasional Saat Ini: ${fmtRp(payload.national_current_avg)} · Bulan +3: ${fmtRp(payload.national_forecast_m3_avg)} (${PanenUI.formatPercent(payload.national_forecast_3m_pct)}) · Klik bar untuk pindah wilayah`;
+      `Rata-rata Nasional Saat Ini: ${fmtRp(payload.national_current_avg)} · Bulan +3: ${fmtRp(payload.national_forecast_m3_avg)} (${PanenUI.formatPercent(payload.national_forecast_3m_pct)}) · Klik bar untuk pindah provinsi`;
 
     let subset = [...allProvs];
     if (state.comparisonView === 'spike') {
@@ -2385,17 +3173,13 @@
       subset.sort((a, b) => b.month_3 - a.month_3);
     }
 
-    // Ensure selected province is visible in subset if not Nasional
     if (state.selectedProvince !== 'Nasional' && !subset.some(p => p.province === state.selectedProvince)) {
       const selObj = allProvs.find(p => p.province === state.selectedProvince);
       if (selObj) subset.unshift(selObj);
     }
 
     const canvas = document.getElementById('chartRegionalCompare');
-    if (state.compareChart) {
-      state.compareChart.destroy();
-      state.compareChart = null;
-    }
+    if (state.compareChart) { state.compareChart.destroy(); state.compareChart = null; }
 
     const labels = subset.map(p => p.province.replace('Kepulauan ', 'Kep. ').replace('Nusa Tenggara ', 'NT '));
     const curData = subset.map(p => Math.round(p.current_price * w));
@@ -2415,16 +3199,16 @@
         labels,
         datasets: [
           {
-            label: `Saat Ini (${unitSuffix()})`,
+            label: `Saat Ini (${unitSuffix(payload.unit)})`,
             data: curData,
-            backgroundColor: 'rgba(148, 163, 184, 0.45)',
-            borderColor: 'rgba(148, 163, 184, 0.85)',
+            backgroundColor: 'rgba(148,163,184,0.45)',
+            borderColor: 'rgba(148,163,184,0.85)',
             borderWidth: 1,
             borderRadius: 5,
             barPercentage: 0.82,
           },
           {
-            label: `Proyeksi Bulan +3 (${unitSuffix()})`,
+            label: `Proyeksi Bulan +3 (${unitSuffix(payload.unit)})`,
             data: m3Data,
             backgroundColor: m3Colors,
             borderRadius: 5,
@@ -2435,69 +3219,39 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        animation: { duration: 700, easing: 'easeOutQuart' },
+        animation: { duration: 680, easing: 'easeOutQuart' },
         onClick: (_, elements) => {
           if (elements && elements.length) {
-            const idx = elements[0].index;
-            const picked = subset[idx];
-            if (picked && picked.province) {
-              loadRegionPrices(picked.province, { keepCommodity: true });
+            const picked = subset[elements[0].index];
+            if (picked?.province) {
+              selectProvinceCascade(picked.province, { keepCommodity: true });
               PanenUI.toast(`Wilayah beralih ke ${picked.province}`, 'info', 2000);
             }
           }
         },
         plugins: {
           legend: {
-            position: 'top',
-            align: 'end',
-            labels: {
-              usePointStyle: true,
-              color: c.text,
-              font: { family: "'Plus Jakarta Sans', sans-serif", size: 11.5, weight: '600' },
-            },
+            position: 'top', align: 'end',
+            labels: { usePointStyle: true, color: c.text, font: { family: "'Plus Jakarta Sans', sans-serif", size: 11.5, weight: '600' } },
           },
           tooltip: {
-            backgroundColor: c.tooltipBg,
-            borderColor: c.tooltipBorder,
-            borderWidth: 1,
-            padding: 12,
+            backgroundColor: c.tooltipBg, borderColor: c.tooltipBorder, borderWidth: 1, padding: 12,
             callbacks: {
               afterBody: (items) => {
-                const idx = items[0]?.dataIndex;
-                const p = subset[idx];
+                const p = subset[items[0]?.dataIndex];
                 if (!p) return '';
-                return [
-                  `Tren 3 Bln: ${PanenUI.formatPercent(p.forecast_3m_pct)} (${p.risk_tier})`,
-                  `Pangan Pokok: ${p.primary_staple}`,
-                  `Klik bar untuk membuka wilayah ini`,
-                ];
+                return [`Tren 3 Bln: ${PanenUI.formatPercent(p.forecast_3m_pct)} (${p.risk_tier})`, `Pangan Pokok: ${p.primary_staple}`];
               },
             },
           },
         },
         scales: {
-          x: {
-            ticks: {
-              color: c.muted,
-              font: { family: "'Plus Jakarta Sans', sans-serif", size: 10.5, weight: '600' },
-              maxRotation: 40,
-              minRotation: 20,
-            },
-            grid: { display: false },
-          },
-          y: {
-            ticks: {
-              color: c.muted,
-              font: { family: "'JetBrains Mono', monospace", size: 10.5 },
-              callback: v => `Rp ${Number(v).toLocaleString('id-ID')}`,
-            },
-            grid: { color: c.grid },
-          },
+          x: { ticks: { color: c.muted, font: { family: "'Plus Jakarta Sans', sans-serif", size: 10.5, weight: '600' }, maxRotation: 40, minRotation: 20 }, grid: { display: false } },
+          y: { ticks: { color: c.muted, font: { family: "'JetBrains Mono', monospace", size: 10.5 }, callback: v => `Rp ${Number(v).toLocaleString('id-ID')}` }, grid: { color: c.grid } },
         },
       },
     });
 
-    // Hotspot Cards
     const byHigh = [...allProvs].sort((a, b) => b.month_3 - a.month_3)[0];
     const byLow = [...allProvs].sort((a, b) => a.month_3 - b.month_3)[0];
     const bySpike = [...allProvs].sort((a, b) => b.forecast_3m_pct - a.forecast_3m_pct)[0];
@@ -2516,27 +3270,21 @@
       </div>
 
       <div class="hotspot-card" data-jump-prov="${escHtml(byHigh?.province || '')}">
-        <div class="hotspot-kicker">
-          <span><i class="fa-solid fa-arrow-up-right-dots" style="color:var(--status-siaga);"></i> Harga Tertinggi (Bln +3)</span>
-        </div>
+        <div class="hotspot-kicker"><span><i class="fa-solid fa-arrow-up-right-dots" style="color:var(--status-siaga);"></i> Harga Tertinggi (Bln +3)</span></div>
         <div class="hotspot-prov">${escHtml(byHigh?.province || '—')}</div>
-        <div class="hotspot-val">${fmtRp(byHigh?.month_3 || 0)} <span style="font-size:11px;font-weight:600;">${unitSuffix()}</span></div>
+        <div class="hotspot-val">${fmtRp(byHigh?.month_3 || 0)} <span style="font-size:11px;font-weight:600;">${unitSuffix(payload.unit)}</span></div>
         <div class="hotspot-sub">Tren 3 Bln: ${PanenUI.formatPercent(byHigh?.forecast_3m_pct || 0)} · Klik untuk inspeksi</div>
       </div>
 
       <div class="hotspot-card" data-jump-prov="${escHtml(byLow?.province || '')}">
-        <div class="hotspot-kicker">
-          <span><i class="fa-solid fa-leaf" style="color:var(--status-aman);"></i> Sentra Termurah (Bln +3)</span>
-        </div>
+        <div class="hotspot-kicker"><span><i class="fa-solid fa-leaf" style="color:var(--status-aman);"></i> Sentra Termurah (Bln +3)</span></div>
         <div class="hotspot-prov">${escHtml(byLow?.province || '—')}</div>
-        <div class="hotspot-val">${fmtRp(byLow?.month_3 || 0)} <span style="font-size:11px;font-weight:600;">${unitSuffix()}</span></div>
+        <div class="hotspot-val">${fmtRp(byLow?.month_3 || 0)} <span style="font-size:11px;font-weight:600;">${unitSuffix(payload.unit)}</span></div>
         <div class="hotspot-sub">Potensi wilayah surplus pengirim stok MBG</div>
       </div>
 
       <div class="hotspot-card" style="cursor:default;">
-        <div class="hotspot-kicker">
-          <span><i class="fa-solid fa-arrows-left-right" style="color:var(--panen-cyan);"></i> Disparitas Harga Nasional</span>
-        </div>
+        <div class="hotspot-kicker"><span><i class="fa-solid fa-arrows-left-right" style="color:var(--panen-cyan);"></i> Disparitas Harga Nasional</span></div>
         <div class="hotspot-val">${fmtRp(spreadRp)}</div>
         <div class="hotspot-sub">Gap ${spreadPct.toFixed(1)}% antara ${escHtml(byHigh?.province || '—')} dan ${escHtml(byLow?.province || '—')}</div>
       </div>
@@ -2546,7 +3294,7 @@
       card.addEventListener('click', () => {
         const prov = card.dataset.jumpProv;
         if (prov) {
-          loadRegionPrices(prov, { keepCommodity: true });
+          selectProvinceCascade(prov, { keepCommodity: true });
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
@@ -2558,15 +3306,167 @@
     if (!payload) return;
     const mv = payload.summary?.most_volatile || {};
     const primary = payload.region_profile?.primary_staple || 'Beras Medium';
+    const loc = payload.location?.display_label || state.selectedProvince;
     document.getElementById('ctaBannerTitle').textContent = state.selectedProvince === 'Nasional'
       ? `Lindungi Anggaran MBG dari Lonjakan ${mv.commodity || 'Pangan'} (+${Number(mv.forecast_3m_pct || 0).toFixed(1)}%)`
-      : `Mitigasi Harga ${state.selectedProvince}: Amankan Stok ${primary} & ${mv.commodity || 'Protein'} untuk SPPG MBG`;
+      : `Mitigasi Harga ${loc}: Amankan ${primary}, MinyakKita & Sayur Segar SPPG`;
     document.getElementById('ctaBannerDesc').textContent =
-      `Prediksi 3 bulan menunjukkan potensi kenaikan ${mv.commodity || 'komoditas volatil'} hingga ${PanenUI.formatPercent(mv.forecast_3m_pct || 0)}. Aktifkan optimasi AI Supply Chain untuk menyambungkan Gapoktan lokal ke dapur SPPG dan melakukan pre-buy sebelum puncak harga.`;
+      `Proyeksi 3 bulan menunjukkan potensi kenaikan ${mv.commodity || 'komoditas volatil'} hingga ${PanenUI.formatPercent(mv.forecast_3m_pct || 0)}. Gunakan AI Supply Chain MBG untuk pengadaan langsung dari petani desa & hemat anggaran lewat pemilihan merk subsidi/lokal.`;
   }
 
   /* ═══════════════════════════════════════════════════════════════════
-     SECTION 6: PRESERVED XGBOOST DAILY SIMULATOR & 4-WEEK HEATMAP
+     REALTIME DESA PRICE REPORT MODAL (POST /api/staples/report-price)
+     ═══════════════════════════════════════════════════════════════════ */
+  function populateReportBrandSelect(commodityName, preselectBrand) {
+    const items = state.pricesPayload?.items || [];
+    const item = items.find(i => i.commodity === commodityName) || items[0];
+    const selBrand = document.getElementById('reportBrandSelect');
+    const priceInput = document.getElementById('reportPriceInput');
+    if (!item || !selBrand) return;
+
+    const brands = Array.isArray(item.brands) && item.brands.length
+      ? item.brands
+      : [{ brand: item.default_brand || item.commodity, price: item.current_price }];
+
+    selBrand.innerHTML = brands.map(b =>
+      `<option value="${escHtml(b.brand)}" data-price="${b.price}">${escHtml(b.brand)} (Est. ${fmtRpBase(b.price)})</option>`
+    ).join('');
+
+    const targetBrand = preselectBrand || state.selectedBrand || item.default_brand || brands[0].brand;
+    const match = brands.find(b => b.brand === targetBrand) || brands[0];
+    selBrand.value = match.brand;
+    if (priceInput) priceInput.value = Math.round(match.price || item.current_price || 15000);
+  }
+
+  function openReportModal(commodityOverride, brandOverride) {
+    const items = state.pricesPayload?.items || [];
+    const selComm = document.getElementById('reportCommoditySelect');
+    if (selComm && items.length) {
+      selComm.innerHTML = items.map(it =>
+        `<option value="${escHtml(it.commodity)}">${escHtml(it.commodity)} (${escHtml(it.category_label || it.category)})</option>`
+      ).join('');
+      const chosenComm = commodityOverride || state.selectedCommodity || items[0].commodity;
+      selComm.value = chosenComm;
+      populateReportBrandSelect(chosenComm, brandOverride);
+    }
+
+    const locParts = [
+      state.selectedProvince === 'Nasional' ? 'DKI Jakarta (Default)' : state.selectedProvince,
+      state.selectedKabupaten,
+      state.selectedKecamatan,
+      state.selectedDesa,
+      state.pricesPayload?.location_breakdown?.market_tier_label || state.selectedMarketTier,
+    ].filter(Boolean);
+
+    document.getElementById('modalLocationSummary').innerHTML =
+      `<i class="fa-solid fa-location-dot" style="color:var(--panen-emerald-500);"></i> ` +
+      locParts.map((p, i) => `${i > 0 ? '<span class="panen-loc-crumb-sep">›</span>' : ''}<span>${escHtml(p)}</span>`).join('');
+
+    document.getElementById('reportCustomDesa').value = state.selectedDesa || '';
+    const resBox = document.getElementById('reportResultBox');
+    resBox.style.display = 'none';
+    resBox.innerHTML = '';
+
+    PanenUI.openModal('reportPriceModal');
+  }
+
+  async function submitDesaPriceReport(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnSubmitReport');
+    const icon = document.getElementById('btnSubmitReportIcon');
+    const commodity = document.getElementById('reportCommoditySelect').value;
+    const brand = document.getElementById('reportBrandSelect').value;
+    const price = Number(document.getElementById('reportPriceInput').value);
+    const reporter_type = document.getElementById('reportRoleSelect').value;
+    const customDesa = document.getElementById('reportCustomDesa').value.trim();
+
+    if (!commodity || !brand || !price || price < 500) {
+      PanenUI.toast('Lengkapi komoditas, merk, dan harga valid (min. Rp 500)', 'warning');
+      return;
+    }
+
+    const province = state.selectedProvince === 'Nasional' ? 'DKI Jakarta' : state.selectedProvince;
+    const desa = customDesa || state.selectedDesa || '';
+
+    btn.disabled = true;
+    icon.className = 'fa-solid fa-circle-notch fa-spin';
+
+    let result = null;
+    try {
+      const res = await fetch(`${API}/api/staples/report-price`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          province,
+          kabupaten: state.selectedKabupaten,
+          kecamatan: state.selectedKecamatan,
+          desa,
+          market_tier: state.selectedMarketTier,
+          commodity,
+          brand,
+          price,
+          reporter_type,
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      result = await res.json();
+    } catch (err) {
+      const item = (state.pricesPayload?.items || []).find(i => i.commodity === commodity);
+      const bObj = item?.brands?.find(b => b.brand === brand);
+      const base = bObj?.price || item?.current_price || price;
+      const blended = Math.round(base * 0.4 + price * 0.6);
+      result = {
+        status: 'success',
+        report_id: `LOKAL-${Date.now().toString().slice(-5)}`,
+        verified_badge: 'Terverifikasi Laporan Desa',
+        reported_at_wib: PanenUI.formatClockWIB(),
+        location_label: [province, state.selectedKabupaten, state.selectedKecamatan, desa].filter(Boolean).join(' › '),
+        commodity,
+        brand,
+        reported_price: price,
+        model_baseline_price: base,
+        blended_realtime_price: blended,
+        delta_vs_baseline_pct: Number(((price - base) / base * 100).toFixed(1)),
+        plausibility_status: Math.abs((price - base) / base) <= 0.25 ? 'wajar' : (price > base ? 'tinggi' : 'rendah'),
+        message: 'Laporan desa tersimpan secara lokal dan langsung dikalibrasi ke harga realtime.',
+      };
+    } finally {
+      btn.disabled = false;
+      icon.className = 'fa-solid fa-paper-plane';
+    }
+
+    // Store in session verified reports map so even edge workers reflect live update immediately
+    if (customDesa && customDesa !== state.selectedDesa) {
+      state.selectedDesa = customDesa;
+    }
+    const key = `${state.selectedProvince}|${state.selectedKabupaten}|${state.selectedKecamatan}|${state.selectedDesa}|${commodity}|${brand}`;
+    state.verifiedReports.set(key, result);
+
+    const resBox = document.getElementById('reportResultBox');
+    resBox.style.display = 'block';
+    resBox.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+        <span class="brand-verified-tag"><i class="fa-solid fa-circle-check"></i> ${escHtml(result.verified_badge || 'Terverifikasi Laporan Desa')}</span>
+        <span class="panen-mono" style="font-size:11px;color:var(--panen-muted);">${escHtml(result.report_id || '')} · ${escHtml(result.reported_at_wib || '')}</span>
+      </div>
+      <div><strong>${escHtml(result.commodity)} — ${escHtml(result.brand)}</strong> (${escHtml(result.location_label || province)})</div>
+      <div style="margin-top:4px;font-family:var(--panen-mono);font-size:12px;">
+        Laporan: <strong>${fmtRpBase(result.reported_price)}</strong> · Acuan Model: ${fmtRpBase(result.model_baseline_price)} ·
+        Harga Realtime Baru: <strong style="color:var(--panen-emerald-700);">${fmtRpBase(result.blended_realtime_price)}</strong>
+        (${PanenUI.formatPercent(result.delta_vs_baseline_pct || 0)}, ${escHtml(result.plausibility_status || 'wajar')})
+      </div>
+      <div style="margin-top:5px;color:var(--panen-muted);font-size:11.5px;">${escHtml(result.message || '')}</div>
+    `;
+
+    state.selectedCommodity = commodity;
+    state.selectedBrand = brand;
+    await loadRegionPrices({ keepCommodity: true, silent: true });
+    PanenUI.flashElement('#brandComparisonSection');
+    PanenUI.toast(`Harga ${brand} diperbarui (${result.verified_badge || 'Terverifikasi Laporan Desa'})`, 'success', 3200);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     SECTION 9: PRESERVED XGBOOST DAILY SIMULATOR & 4-WEEK HEATMAP
      ═══════════════════════════════════════════════════════════════════ */
   async function initXgbSection() {
     try {
@@ -2637,14 +3537,11 @@
       }
 
       state.xgbLastState = {
-        provinsi,
-        komoditas,
-        horizon,
+        provinsi, komoditas, horizon,
         lastDataDate: predData.last_data_date || '',
         allPredictions: predData.predictions || [],
         histPrices,
       };
-
       if (predData.last_data_date) {
         document.getElementById('xgbBasisDate').textContent = `Basis Historis XGBoost s/d ${predData.last_data_date}`;
       }
@@ -2726,8 +3623,8 @@
     if (state.xgbChart) { state.xgbChart.destroy(); state.xgbChart = null; }
     const ctx = canvas.getContext('2d');
     const grad = ctx.createLinearGradient(0, 0, 0, 250);
-    grad.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
-    grad.addColorStop(1, 'rgba(16, 185, 129, 0.01)');
+    grad.addColorStop(0, 'rgba(16,185,129,0.28)');
+    grad.addColorStop(1, 'rgba(16,185,129,0.01)');
 
     state.xgbChart = new Chart(canvas, {
       type: 'line',
@@ -2760,17 +3657,8 @@
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: {
-            position: 'top',
-            align: 'end',
-            labels: { color: c.text, font: { family: "'Plus Jakarta Sans', sans-serif", size: 11 } },
-          },
-          tooltip: {
-            backgroundColor: c.tooltipBg,
-            callbacks: {
-              label: ctx => ` ${ctx.dataset.label}: ${PanenUI.formatRupiah(ctx.parsed.y)}`,
-            },
-          },
+          legend: { position: 'top', align: 'end', labels: { color: c.text, font: { family: "'Plus Jakarta Sans', sans-serif", size: 11 } } },
+          tooltip: { backgroundColor: c.tooltipBg, callbacks: { label: ctx => ` ${ctx.dataset.label}: ${PanenUI.formatRupiah(ctx.parsed.y)}` } },
         },
         scales: {
           x: { ticks: { color: c.muted, maxTicksLimit: 10, font: { family: "'JetBrains Mono', monospace", size: 10 } }, grid: { color: c.grid } },
@@ -2783,7 +3671,6 @@
   async function loadXgbHeatmap() {
     const komoditas = document.getElementById('selKomoditasHeatmap').value;
     if (!komoditas) return;
-
     const btn = document.getElementById('btnHeatmap');
     const icon = document.getElementById('btnHeatmapIcon');
     btn.disabled = true;
@@ -2811,7 +3698,7 @@
     const data = state.heatmapData;
     if (!data) return;
     const provs = Object.keys(data);
-    const html = `
+    document.getElementById('heatmapContent').innerHTML = `
       <div class="panen-table-wrap">
         <table class="panen-table" style="font-size:12px;">
           <thead>
@@ -2842,7 +3729,6 @@
           </tbody>
         </table>
       </div>`;
-    document.getElementById('heatmapContent').innerHTML = html;
   }
 
   function renderXgbTopN() {
@@ -2871,7 +3757,7 @@
       row.addEventListener('click', () => {
         const p = row.dataset.topProv;
         if (p) {
-          loadRegionPrices(p, { keepCommodity: true });
+          selectProvinceCascade(p, { keepCommodity: true });
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
@@ -2879,19 +3765,91 @@
   }
 
   /* ═══════════════════════════════════════════════════════════════════
-     EVENT BINDINGS & REALTIME SYNC
+     EVENT BINDINGS
      ═══════════════════════════════════════════════════════════════════ */
   function bindEvents() {
-    // Region select
+    // 4-Level Cascading Location Picker
     document.getElementById('regionSelect').addEventListener('change', (e) => {
-      loadRegionPrices(e.target.value, { keepCommodity: false });
+      selectProvinceCascade(e.target.value, { keepCommodity: false });
+    });
+
+    document.getElementById('kabupatenSelect').addEventListener('change', async (e) => {
+      state.selectedKabupaten = e.target.value;
+      state.selectedKecamatan = '';
+      state.selectedDesa = '';
+      await refreshKecamatanDropdown('');
+      await refreshDesaDropdown('');
+      await loadRegionPrices({ keepCommodity: true });
+    });
+
+    document.getElementById('kecamatanSelect').addEventListener('change', async (e) => {
+      state.selectedKecamatan = e.target.value;
+      state.selectedDesa = '';
+      await refreshDesaDropdown('');
+      await loadRegionPrices({ keepCommodity: true });
+    });
+
+    document.getElementById('desaSelect').addEventListener('change', async (e) => {
+      state.selectedDesa = e.target.value;
+      await loadRegionPrices({ keepCommodity: true });
+    });
+
+    document.getElementById('marketTierSelect').addEventListener('change', async (e) => {
+      state.selectedMarketTier = e.target.value;
+      await loadRegionPrices({ keepCommodity: true });
+      PanenUI.flashElement('#locationFactorPill');
+    });
+
+    // Custom Desa input
+    const applyCustomDesa = async () => {
+      const val = document.getElementById('customDesaInput').value.trim();
+      if (!val) return;
+      state.selectedDesa = val;
+      const desaSel = document.getElementById('desaSelect');
+      desaSel.disabled = false;
+      if (!Array.from(desaSel.options).some(o => o.value === val)) {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = `${val} (Kustom)`;
+        desaSel.appendChild(opt);
+      }
+      desaSel.value = val;
+      await loadRegionPrices({ keepCommodity: true });
+      PanenUI.toast(`Kalibrasi harga diterapkan untuk ${val}`, 'info', 2200);
+    };
+    document.getElementById('btnApplyCustomDesa').addEventListener('click', applyCustomDesa);
+    document.getElementById('customDesaInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); applyCustomDesa(); }
+    });
+
+    // Reset Wilayah
+    document.getElementById('btnResetWilayah').addEventListener('click', () => {
+      state.selectedMarketTier = 'pasar_kecamatan';
+      document.getElementById('marketTierSelect').value = 'pasar_kecamatan';
+      selectProvinceCascade('Nasional', { keepCommodity: false });
     });
 
     // Quick preset chips
     document.querySelectorAll('#presetChips .preset-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        loadRegionPrices(btn.dataset.region, { keepCommodity: false });
-      });
+      btn.addEventListener('click', () => selectProvinceCascade(btn.dataset.region, { keepCommodity: false }));
+    });
+
+    // Quick MinyakKita vs Bimoli button
+    document.getElementById('btnCompareMinyakQuick').addEventListener('click', () => {
+      state.categoryFilter = 'minyak_gula_tepung';
+      state.chartMode = 'brands';
+      document.querySelectorAll('#chartModeToggle .chart-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'brands'));
+      renderCategoryTabs();
+      selectCommodity('Minyak Goreng', 'MinyakKita (Subsidi 1L)');
+      document.getElementById('brandComparisonSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Plot All Brands shortcut button
+    document.getElementById('btnPlotAllBrands').addEventListener('click', () => {
+      state.chartMode = 'brands';
+      document.querySelectorAll('#chartModeToggle .chart-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'brands'));
+      renderMainForecastChart();
+      document.getElementById('forecastChartPanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
 
     // Global weight multiplier
@@ -2900,6 +3858,7 @@
         state.weightKg = Number(btn.dataset.kg) || 1;
         document.querySelectorAll('#globalWeightBtns .weight-btn').forEach(b => b.classList.toggle('active', b === btn));
         renderHeroAndKPIs();
+        renderBrandComparisonCards();
         renderMainForecastChart();
         renderMilestoneSidebar();
         renderStaplesTable();
@@ -2913,14 +3872,14 @@
       const prim = state.pricesPayload?.items?.find(i => i.is_primary_staple);
       if (prim) {
         selectCommodity(prim.commodity);
-        document.getElementById('forecastChartPanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        document.getElementById('brandComparisonSection')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     });
     document.getElementById('kpiVolatileCard').addEventListener('click', () => {
       const mv = state.pricesPayload?.summary?.most_volatile?.commodity;
       if (mv) {
         selectCommodity(mv);
-        document.getElementById('forecastChartPanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        document.getElementById('brandComparisonSection')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     });
 
@@ -2933,29 +3892,17 @@
       });
     });
 
-    // Table search & category pills & sorting
+    // Table search & sorting
     document.getElementById('tableSearchInput').addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
       renderStaplesTable();
     });
 
-    document.querySelectorAll('#categoryFilterPills .panen-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.categoryFilter = btn.dataset.cat;
-        document.querySelectorAll('#categoryFilterPills .panen-pill').forEach(b => b.classList.toggle('active', b === btn));
-        renderStaplesTable();
-      });
-    });
-
     document.querySelectorAll('#staplesTable th.sortable').forEach(th => {
       th.addEventListener('click', () => {
         const key = th.dataset.sort;
-        if (state.sortKey === key) {
-          state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
-        } else {
-          state.sortKey = key;
-          state.sortDir = key === 'commodity' || key === 'risk_rank' ? 'asc' : 'desc';
-        }
+        if (state.sortKey === key) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        else { state.sortKey = key; state.sortDir = key === 'commodity' || key === 'risk_rank' ? 'asc' : 'desc'; }
         renderStaplesTable();
       });
     });
@@ -2965,10 +3912,7 @@
     document.getElementById('btnExportCsvTable').addEventListener('click', exportTableCSV);
 
     // Regional comparison controls
-    document.getElementById('comparisonCommoditySelect').addEventListener('change', (e) => {
-      loadRegionalComparison(e.target.value);
-    });
-
+    document.getElementById('comparisonCommoditySelect').addEventListener('change', (e) => loadRegionalComparison(e.target.value));
     document.querySelectorAll('#comparisonViewPills .panen-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         state.comparisonView = btn.dataset.view;
@@ -2976,6 +3920,18 @@
         renderRegionalComparison();
       });
     });
+
+    // Modal triggers & form
+    document.getElementById('btnOpenReportHero').addEventListener('click', () => openReportModal());
+    document.getElementById('btnOpenReportModal').addEventListener('click', () => openReportModal());
+    document.getElementById('btnCloseReportModal').addEventListener('click', () => PanenUI.closeModal('reportPriceModal'));
+    document.getElementById('btnCancelReportModal').addEventListener('click', () => PanenUI.closeModal('reportPriceModal'));
+    document.getElementById('reportCommoditySelect').addEventListener('change', (e) => populateReportBrandSelect(e.target.value, null));
+    document.getElementById('reportBrandSelect').addEventListener('change', (e) => {
+      const opt = e.target.selectedOptions[0];
+      if (opt && opt.dataset.price) document.getElementById('reportPriceInput').value = Math.round(Number(opt.dataset.price));
+    });
+    document.getElementById('reportPriceForm').addEventListener('submit', submitDesaPriceReport);
 
     // XGBoost controls
     document.getElementById('horizonSlider').addEventListener('input', (e) => {
@@ -2991,7 +3947,7 @@
       });
     });
 
-    // Re-render charts on Light/Dark theme switch
+    // Re-render charts on Light/Dark theme toggle
     window.addEventListener('panen:theme', () => {
       renderMainForecastChart();
       renderRegionalComparison();
@@ -3001,11 +3957,8 @@
 
   function handleRealtimeTick(data, meta) {
     if (!meta || meta.tick <= 1) return;
-    // Flash KPI strip gently on live telemetry update and refresh active region silently
     PanenUI.flashElement('#kpiPrimaryCard');
-    if (meta.manual) {
-      loadRegionPrices(state.selectedProvince, { keepCommodity: true, silent: true });
-    }
+    if (meta.manual) loadRegionPrices({ keepCommodity: true, silent: true });
   }
 
   /* ═══════════════════════════════════════════════════════════════════
@@ -3021,17 +3974,25 @@
 
     bindEvents();
 
-    // Parse URL query params (?region= / ?province= / ?commodity=)
     const params = new URLSearchParams(window.location.search);
     const rawRegion = params.get('province') || params.get('region') || 'Nasional';
-    const rawCommodity = params.get('commodity');
+    const rawKab = params.get('kabupaten') || '';
+    const rawKec = params.get('kecamatan') || '';
+    const rawDesa = params.get('desa') || '';
+    const rawTier = params.get('market_tier') || 'pasar_kecamatan';
+    const rawComm = params.get('commodity') || '';
+
     const initialProv = resolveProvinceParam(rawRegion, []);
+    if (rawComm) state.selectedCommodity = rawComm;
 
-    if (rawCommodity) {
-      state.selectedCommodity = rawCommodity;
-    }
+    await selectProvinceCascade(initialProv, {
+      kabupaten: rawKab,
+      kecamatan: rawKec,
+      desa: rawDesa,
+      market_tier: rawTier,
+      keepCommodity: Boolean(rawComm),
+    });
 
-    await loadRegionPrices(initialProv, { keepCommodity: Boolean(rawCommodity) });
     initXgbSection();
   });
 })();

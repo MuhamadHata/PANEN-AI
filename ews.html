@@ -205,11 +205,11 @@
     <div>
       <div style="display:inline-flex;align-items:center;gap:8px;font-family:var(--panen-mono);font-size:11px;font-weight:700;color:#fca5a5;text-transform:uppercase;letter-spacing:0.6px;">
         <span class="panen-beacon beacon-krisis"></span>
-        <span>Early Warning System · Deteksi Dini 4-Tier + Proyeksi 3 Bulan</span>
+        <span>Early Warning System · 4-Tier · 39 Komoditas Multi-Merk · 4 Tingkat Wilayah</span>
       </div>
       <h1>Sistem Peringatan Dini Ketahanan &amp; Harga Pangan</h1>
       <p>
-        Sinkronisasi realtime status <strong>Krisis, Siaga, Waspada, dan Aman</strong> dengan memperhitungkan pangan pokok lokal tiap wilayah (<strong>Sagu Papua/Maluku</strong>, <strong>Jagung NTT</strong>, <strong>Beras</strong>), tekanan inflasi 3 bulan, dan horizon intervensi H-7 hingga H-21.
+        Sinkronisasi realtime status <strong>Krisis, Siaga, Waspada, dan Aman</strong> hingga tingkat <strong>Desa/Kelurahan</strong> berbasis pangan pokok lokal (<strong>Sagu Papua/Maluku</strong>, <strong>Jagung NTT</strong>, <strong>Beras</strong>), disparitas harga antar merk (<strong>MinyakKita vs Bimoli</strong>, tepung, tahu/tempe, sayur, buah, bumbu), dan horizon intervensi H-7 hingga H-21.
       </p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -315,6 +315,39 @@
     </div>
   </section>
 
+  <!-- ── PHASE 2: 39-COMMODITY & BRAND SPREAD EARLY WARNING MONITOR ── -->
+  <section class="panen-card panen-reveal" id="ewsBrandSpreadSection">
+    <div class="panen-panel-header">
+      <div>
+        <div class="panen-panel-title">
+          <i class="fa-solid fa-scale-unbalanced-flip"></i>
+          <span>Radar Tekanan Harga 39 Komoditas &amp; Disparitas Merk (7 Kategori)</span>
+        </div>
+        <div class="panen-panel-subtitle">Pantau selisih harga merk subsidi/lokal vs premium (mis. MinyakKita vs Bimoli) dan proyeksi kenaikan 3 bulan</div>
+      </div>
+      <div class="panen-loc-crumb" style="padding:5px 10px;font-size:11px;">
+        <span>Cakupan: Provinsi</span>
+        <span class="panen-loc-crumb-sep">›</span>
+        <span>Kab/Kota</span>
+        <span class="panen-loc-crumb-sep">›</span>
+        <span>Kecamatan</span>
+        <span class="panen-loc-crumb-sep">›</span>
+        <strong style="color:var(--panen-emerald-600);">Desa/Kelurahan</strong>
+      </div>
+    </div>
+
+    <div class="panen-cat-tabs" id="ewsCategoryTabs" style="margin-bottom:12px;">
+      <button type="button" class="panen-cat-tab active" data-cat="all">Semua Kategori <span class="panen-cat-count" id="ewsCatTotal">39</span></button>
+    </div>
+
+    <div class="panen-brand-grid" id="ewsCommodityAlertGrid" style="grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));">
+      <div class="panen-skeleton" style="height:122px;"></div>
+      <div class="panen-skeleton" style="height:122px;"></div>
+      <div class="panen-skeleton" style="height:122px;"></div>
+      <div class="panen-skeleton" style="height:122px;"></div>
+    </div>
+  </section>
+
   <!-- ── FULL EWS MATRIX TABLE ── -->
   <section class="panen-card panen-reveal">
     <div class="panen-panel-header">
@@ -389,6 +422,9 @@
     search: '',
     doughnutChart: null,
     spikeChart: null,
+    priceItems: [],
+    categories: [],
+    selectedCat: 'all',
   };
 
   // Read initial ?tier= param if linked from utama.html
@@ -747,6 +783,88 @@
     if (EWS_STATE.rows.length) renderSummaryCards();
   });
 
+  function renderCommodityAlertGrid() {
+    const grid = document.getElementById('ewsCommodityAlertGrid');
+    const tabsEl = document.getElementById('ewsCategoryTabs');
+    if (!grid) return;
+
+    if (tabsEl && EWS_STATE.categories.length && tabsEl.children.length <= 1) {
+      tabsEl.innerHTML = `<button type="button" class="panen-cat-tab ${EWS_STATE.selectedCat === 'all' ? 'active' : ''}" data-cat="all">Semua Kategori <span class="panen-cat-count">${EWS_STATE.priceItems.length}</span></button>` +
+        EWS_STATE.categories.map(c => `
+          <button type="button" class="panen-cat-tab ${EWS_STATE.selectedCat === c.id ? 'active' : ''}" data-cat="${c.id}">
+            <span>${c.label}</span>
+            <span class="panen-cat-count">${c.count}</span>
+          </button>`).join('');
+      tabsEl.querySelectorAll('.panen-cat-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          EWS_STATE.selectedCat = btn.dataset.cat;
+          tabsEl.querySelectorAll('.panen-cat-tab').forEach(b => b.classList.toggle('active', b === btn));
+          renderCommodityAlertGrid();
+        });
+      });
+    }
+
+    let list = EWS_STATE.selectedCat === 'all'
+      ? [...EWS_STATE.priceItems]
+      : EWS_STATE.priceItems.filter(it => it.category === EWS_STATE.selectedCat);
+
+    // Prioritize highest 3-month spike risk, while keeping Minyak Goreng visible in "all"
+    list.sort((a, b) => (b.forecast_3m_pct || 0) - (a.forecast_3m_pct || 0));
+    if (EWS_STATE.selectedCat === 'all') {
+      const minyak = list.find(x => x.commodity === 'Minyak Goreng');
+      const top = list.filter(x => x.commodity !== 'Minyak Goreng').slice(0, 7);
+      list = minyak ? [minyak, ...top] : list.slice(0, 8);
+    } else {
+      list = list.slice(0, 8);
+    }
+
+    if (!list.length) {
+      grid.innerHTML = `<div style="padding:18px;color:var(--panen-muted);font-size:12.5px;">Tidak ada data komoditas pada kategori ini.</div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(item => {
+      const f3 = Number(item.forecast_3m_pct || 0);
+      const brands = Array.isArray(item.brands) ? item.brands : [];
+      const lowBrand = brands.find(b => b.is_subsidi) || brands[0];
+      const highBrand = brands.find(b => b.is_premium) || brands[brands.length - 1];
+      const cardCls = f3 >= 7 ? 'is-premium' : (lowBrand && lowBrand.is_subsidi ? 'is-subsidi' : '');
+      const encC = encodeURIComponent(item.commodity);
+      const unitClean = (item.unit || 'kg').replace(/^Rp\//i, '');
+      return `
+        <a href="/prediksi?commodity=${encC}" class="panen-brand-card ${cardCls}" style="text-decoration:none;color:inherit;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span style="font-size:10px;font-weight:700;color:var(--panen-muted);text-transform:uppercase;letter-spacing:0.4px;">${item.category_label || item.category}</span>
+            <span class="panen-kpi-delta ${f3 >= 7 ? 'up' : (f3 >= 4 ? 'warn' : 'good')}" style="font-size:10px;">
+              3B ${PanenUI.formatPercent(f3)}
+            </span>
+          </div>
+          <div class="panen-brand-name">${item.commodity}</div>
+          <div class="panen-brand-range">
+            <strong style="color:var(--panen-ink);font-size:13px;">${item.price_range_text || PanenUI.formatRupiah(item.current_price)}</strong>
+            <span>/${unitClean}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;">
+            ${lowBrand ? PanenUI.brandPillHTML(`${lowBrand.brand.split('(')[0].trim()} ${PanenUI.formatRupiah(lowBrand.price)}`, lowBrand.is_subsidi ? 'subsidi' : 'lokal') : ''}
+            ${highBrand && highBrand !== lowBrand ? PanenUI.brandPillHTML(`${highBrand.brand.split('/')[0].trim()} ${PanenUI.formatRupiah(highBrand.price)}`, highBrand.is_premium ? 'premium' : '') : ''}
+          </div>
+        </a>`;
+    }).join('');
+  }
+
+  async function loadCommodityAlerts() {
+    try {
+      const res = await fetch('/api/staples/prices?province=Nasional');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      EWS_STATE.priceItems = Array.isArray(json.items) ? json.items : [];
+      EWS_STATE.categories = Array.isArray(json.categories_list) ? json.categories_list : [];
+      renderCommodityAlertGrid();
+    } catch (err) {
+      console.warn('Gagal memuat radar komoditas EWS:', err);
+    }
+  }
+
   // Boot shared shell + realtime telemetry
   PanenUI.initShell('ews', {
     fullBleed: false,
@@ -756,6 +874,7 @@
   });
 
   loadAllEWSData();
+  loadCommodityAlerts();
 })();
 </script>
 </body>

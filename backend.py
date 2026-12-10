@@ -1567,14 +1567,75 @@ if _HAS_FULL_ML_STACK:
             return jsonify({'status': 'error', 'message': str(e)}), 500
 
 
+    @app.route('/api/wilayah/tree', methods=['GET'])
+    def api_wilayah_tree():
+        try:
+            province = request.args.get('province') or request.args.get('region') or None
+            return jsonify(regional_staples.get_wilayah_tree_payload(province=province))
+        except Exception as e:
+            return jsonify({'status': 'error', 'message': str(e)}), 500
+
+
+    @app.route('/api/wilayah/children', methods=['GET'])
+    def api_wilayah_children():
+        try:
+            level = request.args.get('level', 'province')
+            province = request.args.get('province') or request.args.get('region') or ''
+            kabupaten = request.args.get('kabupaten', '')
+            kecamatan = request.args.get('kecamatan', '')
+            return jsonify(
+                regional_staples.get_wilayah_children_payload(
+                    level=level, province=province, kabupaten=kabupaten, kecamatan=kecamatan
+                )
+            )
+        except Exception as e:
+            return jsonify({'status': 'error', 'message': str(e)}), 500
+
+
     @app.route('/api/staples/prices', methods=['GET'])
     def api_staples_prices():
         try:
             province = request.args.get('province') or request.args.get('region') or 'Nasional'
             commodity = request.args.get('commodity') or None
-            return jsonify(regional_staples.get_prices_payload(province=province, commodity=commodity))
+            kabupaten = request.args.get('kabupaten', '')
+            kecamatan = request.args.get('kecamatan', '')
+            desa = request.args.get('desa', '')
+            market_tier = request.args.get('market_tier', 'pasar_kecamatan')
+            category = request.args.get('category') or None
+            return jsonify(
+                regional_staples.get_prices_payload(
+                    province=province,
+                    commodity=commodity,
+                    kabupaten=kabupaten,
+                    kecamatan=kecamatan,
+                    desa=desa,
+                    market_tier=market_tier,
+                    category=category,
+                )
+            )
         except Exception as e:
             return jsonify({'status': 'error', 'message': str(e)}), 500
+
+
+    @app.route('/api/staples/report-price', methods=['POST'])
+    def api_staples_report_price():
+        try:
+            body = request.get_json(silent=True) or {}
+            res = regional_staples.submit_desa_price_report(
+                province=body.get('province', 'Nasional'),
+                kabupaten=body.get('kabupaten', ''),
+                kecamatan=body.get('kecamatan', ''),
+                desa=body.get('desa', ''),
+                market_tier=body.get('market_tier', 'pasar_desa'),
+                commodity=body.get('commodity', 'Minyak Goreng'),
+                brand=body.get('brand', ''),
+                price=float(body.get('price', 0) or 0),
+                reporter_type=body.get('reporter_type', 'petugas_pasar'),
+            )
+            code = 200 if res.get('status') == 'success' else 400
+            return jsonify(res), code
+        except Exception as e:
+            return jsonify({'status': 'error', 'message': str(e)}), 400
 
 
     @app.route('/api/staples/forecast', methods=['GET'])
@@ -1606,6 +1667,11 @@ if _HAS_FULL_ML_STACK:
                 horizon_days=int(body.get('horizon_days', 90) or 90),
                 staple_mode=body.get('staple_mode', 'local_adaptive'),
                 budget_priority=body.get('budget_priority', 'balanced'),
+                kabupaten=body.get('kabupaten', ''),
+                kecamatan=body.get('kecamatan', ''),
+                desa=body.get('desa', ''),
+                market_tier=body.get('market_tier', 'pasar_kecamatan'),
+                brand_tier=body.get('brand_tier', 'subsidi_lokal'),
             )
             return jsonify(result)
         except Exception as e:
@@ -3003,12 +3069,32 @@ else:
                     )
                 )
 
+            if path == "/api/wilayah/tree":
+                prov = qs.get("province") or qs.get("region")
+                return self._send_json(regional_staples.get_wilayah_tree_payload(province=prov, base_dir=_BASE_DIR))
+
+            if path == "/api/wilayah/children":
+                return self._send_json(
+                    regional_staples.get_wilayah_children_payload(
+                        level=qs.get("level", "province"),
+                        province=qs.get("province") or qs.get("region") or "",
+                        kabupaten=qs.get("kabupaten", ""),
+                        kecamatan=qs.get("kecamatan", ""),
+                        base_dir=_BASE_DIR,
+                    )
+                )
+
             if path == "/api/staples/prices":
                 prov = qs.get("province") or qs.get("region") or "Nasional"
                 return self._send_json(
                     regional_staples.get_prices_payload(
                         province=prov,
                         commodity=qs.get("commodity"),
+                        kabupaten=qs.get("kabupaten", ""),
+                        kecamatan=qs.get("kecamatan", ""),
+                        desa=qs.get("desa", ""),
+                        market_tier=qs.get("market_tier", "pasar_kecamatan"),
+                        category=qs.get("category"),
                         base_dir=_BASE_DIR,
                     )
                 )
@@ -3140,6 +3226,24 @@ else:
             except Exception:
                 body = {}
 
+            if path == "/api/staples/report-price":
+                try:
+                    res = regional_staples.submit_desa_price_report(
+                        province=body.get("province", "Nasional"),
+                        kabupaten=body.get("kabupaten", ""),
+                        kecamatan=body.get("kecamatan", ""),
+                        desa=body.get("desa", ""),
+                        market_tier=body.get("market_tier", "pasar_desa"),
+                        commodity=body.get("commodity", "Minyak Goreng"),
+                        brand=body.get("brand", ""),
+                        price=float(body.get("price", 0) or 0),
+                        reporter_type=body.get("reporter_type", "petugas_pasar"),
+                        base_dir=_BASE_DIR,
+                    )
+                    return self._send_json(res, status=200 if res.get("status") == "success" else 400)
+                except Exception as e:
+                    return self._send_json({"status": "error", "message": str(e)}, 400)
+
             if path == "/api/supply-chain/optimize":
                 try:
                     res = supply_chain_ai.optimize_supply_chain(
@@ -3148,6 +3252,11 @@ else:
                         horizon_days=int(body.get("horizon_days", 90) or 90),
                         staple_mode=body.get("staple_mode", "local_adaptive"),
                         budget_priority=body.get("budget_priority", "balanced"),
+                        kabupaten=body.get("kabupaten", ""),
+                        kecamatan=body.get("kecamatan", ""),
+                        desa=body.get("desa", ""),
+                        market_tier=body.get("market_tier", "pasar_kecamatan"),
+                        brand_tier=body.get("brand_tier", "subsidi_lokal"),
                         base_dir=_BASE_DIR,
                     )
                     return self._send_json(res)

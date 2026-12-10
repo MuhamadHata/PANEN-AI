@@ -294,18 +294,22 @@ def build_admin_status():
 
 
 def build_extended_caches(save_root: bool = True):
-    """Hitung & simpan cache pangan lokal 38 provinsi, realtime telemetry, dan AI Supply Chain MBG."""
-    staples_bundle, realtime_base = regional_staples.build_all_caches(BASE_DIR, save_to_disk=save_root)
+    """Hitung & simpan cache pangan lokal 38 provinsi (39 komoditas), wilayah 4-level, realtime, dan AI Supply Chain MBG."""
+    staples_bundle, realtime_base, wilayah_tree = regional_staples.build_all_caches(BASE_DIR, save_to_disk=save_root)
     supply_chain_net = supply_chain_ai.build_cache(BASE_DIR, save_to_disk=save_root)
     print(
         f"  - regional_staples: {len(staples_bundle['provinces'])} provinsi, "
         f"{len(staples_bundle['kabupaten_map'])} kabupaten, {len(staples_bundle['commodities_list'])} komoditas"
     )
     print(
+        f"  - wilayah_hierarchy: {wilayah_tree['provinces_count']} provinsi, "
+        f"{wilayah_tree['kabupaten_count']} kabupaten/kota (4 level)"
+    )
+    print(
         f"  - supply_chain_ai:  {len(supply_chain_net['nodes'])} node, "
         f"{len(supply_chain_net['routes'])} rute, {len(supply_chain_net['recommendations'])} rekomendasi"
     )
-    return staples_bundle, realtime_base, supply_chain_net
+    return staples_bundle, realtime_base, wilayah_tree, supply_chain_net
 
 
 def main():
@@ -313,11 +317,12 @@ def main():
     t0 = time.time()
 
     if not getattr(backend, "_HAS_FULL_ML_STACK", False) or pd is None:
-        print("=== [Mode Ringan] Menghitung cache Regional Staples, Realtime & AI Supply Chain MBG ===")
-        staples_bundle, realtime_base, supply_chain_net = build_extended_caches(save_root=True)
+        print("=== [Mode Ringan] Menghitung cache Regional Staples, Wilayah 4-Level, Realtime & AI Supply Chain MBG ===")
+        staples_bundle, realtime_base, wilayah_tree, supply_chain_net = build_extended_caches(save_root=True)
         ext_payloads = {
             "cache/staple_prices_forecast.json": staples_bundle,
             "cache/realtime_data.json": realtime_base,
+            "cache/wilayah_hierarchy.json": wilayah_tree,
             "cache/supply_chain_mbg.json": supply_chain_net,
         }
         for remote_path, obj in ext_payloads.items():
@@ -418,8 +423,8 @@ def main():
         "version": int(time.time()),
     }
 
-    print("=== [7/8] Menghitung Regional Staples 3 Bln, Realtime & AI Supply Chain MBG ===")
-    staples_bundle, realtime_base, supply_chain_net = build_extended_caches(save_root=True)
+    print("=== [7/8] Menghitung Regional Staples 3 Bln, Wilayah 4-Level, Realtime & AI Supply Chain MBG ===")
+    staples_bundle, realtime_base, wilayah_tree, supply_chain_net = build_extended_caches(save_root=True)
 
     payloads = {
         "cache/model_info.json": model_info,
@@ -434,6 +439,7 @@ def main():
         "cache/version.json": version_info,
         "cache/staple_prices_forecast.json": staples_bundle,
         "cache/realtime_data.json": realtime_base,
+        "cache/wilayah_hierarchy.json": wilayah_tree,
         "cache/supply_chain_mbg.json": supply_chain_net,
     }
 

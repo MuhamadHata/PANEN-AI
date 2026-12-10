@@ -1182,6 +1182,316 @@ body.panen-body.panen-fullbleed-body {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
+   PHASE 2 COMPONENTS: 4-LEVEL WILAYAH PICKER, CATEGORY TABS,
+   BRAND COMPARISON CARDS & REALTIME DESA PRICE REPORT MODAL
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── 4-Level Cascading Location Picker / Breadcrumb Bar ── */
+.panen-loc-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: var(--panen-radius);
+  background: var(--panen-surface);
+  border: 1px solid var(--panen-border);
+  box-shadow: var(--panen-shadow-sm);
+}
+
+.panen-loc-step {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 155px;
+  min-width: 140px;
+}
+
+.panen-loc-step label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.65px;
+  color: var(--panen-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.panen-loc-step label i {
+  color: var(--panen-emerald-500);
+  font-size: 10px;
+}
+
+.panen-loc-step .panen-select,
+.panen-loc-step .panen-input {
+  height: 36px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+}
+
+.panen-loc-crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--panen-ink-2);
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--panen-surface-2);
+  border: 1px solid var(--panen-border);
+}
+
+.panen-loc-crumb-sep {
+  color: var(--panen-faint);
+  font-size: 10px;
+}
+
+.panen-loc-factor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: var(--panen-emerald-700);
+  font-family: var(--panen-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+[data-theme="dark"] .panen-loc-factor { color: #6ee7b7; }
+
+/* ── Category Filter Tab Strip ── */
+.panen-cat-tabs {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 4px 2px 6px;
+  scrollbar-width: thin;
+}
+
+.panen-cat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--panen-border);
+  background: var(--panen-surface);
+  color: var(--panen-ink-2);
+  font-family: var(--panen-font);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.18s var(--panen-ease);
+}
+
+.panen-cat-tab i {
+  font-size: 12px;
+  color: var(--panen-muted);
+  transition: color 0.18s ease;
+}
+
+.panen-cat-tab:hover {
+  border-color: var(--panen-emerald-500);
+  color: var(--panen-emerald-700);
+  transform: translateY(-1px);
+}
+[data-theme="dark"] .panen-cat-tab:hover { color: #6ee7b7; }
+
+.panen-cat-tab.active {
+  background: linear-gradient(135deg, #0b2619, #12452b);
+  color: #ffffff;
+  border-color: #10b981;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.24);
+}
+.panen-cat-tab.active i { color: #34d399; }
+
+.panen-cat-count {
+  font-family: var(--panen-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--panen-surface-3);
+  color: var(--panen-muted);
+}
+.panen-cat-tab.active .panen-cat-count {
+  background: rgba(52, 211, 153, 0.24);
+  color: #d1fae5;
+}
+
+/* ── Brand / Grade Price Comparison Cards & Pills ── */
+.panen-brand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.panen-brand-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: var(--panen-surface);
+  border: 1.5px solid var(--panen-border);
+  cursor: pointer;
+  transition: transform 0.2s var(--panen-ease), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.panen-brand-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--panen-emerald-500);
+  box-shadow: var(--panen-shadow);
+}
+
+.panen-brand-card.is-selected {
+  border-color: var(--panen-emerald-500);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18), var(--panen-shadow);
+}
+
+.panen-brand-card.is-subsidi {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), var(--panen-surface));
+}
+
+.panen-brand-card.is-premium {
+  border-color: rgba(245, 158, 11, 0.42);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), var(--panen-surface));
+}
+
+.panen-brand-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--panen-ink);
+  line-height: 1.25;
+}
+
+.panen-brand-price {
+  font-family: var(--panen-mono);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--panen-ink);
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.panen-brand-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--panen-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--panen-muted);
+}
+
+.panen-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  background: var(--panen-surface-3);
+  color: var(--panen-ink-2);
+  border: 1px solid var(--panen-border);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.panen-brand-pill.is-subsidi {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.34);
+}
+[data-theme="dark"] .panen-brand-pill.is-subsidi { color: #6ee7b7; }
+
+.panen-brand-pill.is-premium {
+  background: rgba(245, 158, 11, 0.15);
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.36);
+}
+[data-theme="dark"] .panen-brand-pill.is-premium { color: #fcd34d; }
+
+/* ── Realtime Desa Price Report Modal ── */
+.panen-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 16, 10, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.panen-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.panen-modal {
+  width: min(540px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--panen-surface);
+  border: 1px solid var(--panen-border-strong);
+  border-radius: var(--panen-radius-lg);
+  box-shadow: var(--panen-shadow-lg);
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.28s var(--panen-ease);
+}
+
+.panen-modal-backdrop.open .panen-modal {
+  transform: translateY(0) scale(1);
+}
+
+.panen-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--panen-border);
+}
+
+.panen-modal-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panen-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--panen-border);
+  background: var(--panen-surface-2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
    RESPONSIVE BREAKPOINTS
    ═══════════════════════════════════════════════════════════════════════ */
 @media (max-width: 1120px) {

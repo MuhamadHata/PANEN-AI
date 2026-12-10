@@ -452,13 +452,13 @@
     <div class="panen-reveal" style="--stagger:0;">
       <div class="hero-eyebrow">
         <span class="panen-beacon beacon-aman"></span>
-        <span>Geospatial Food Security · Realtime Telemetry</span>
+        <span>4 Tingkat Wilayah (Provinsi → Desa) · 39 Komoditas · Multi-Merk</span>
       </div>
       <h1 class="hero-title">
         Pusat Komando <span class="accent">Ketahanan Pangan</span> &amp; Supply Chain MBG
       </h1>
       <p class="hero-desc">
-        Pemantauan realtime status <strong>Krisis, Siaga, Waspada, dan Aman</strong> berbasis keragaman pangan pokok lokal (<strong>Sagu Papua &amp; Maluku</strong>, <strong>Jagung NTT</strong>, <strong>Beras</strong>), prediksi harga 3 bulan ke depan, serta optimasi AI stok pangan <strong>Petani Wilayah → SPPG (MBG)</strong>.
+        Pemantauan realtime status <strong>Krisis, Siaga, Waspada, dan Aman</strong> hingga tingkat <strong>Desa/Kelurahan</strong> berbasis pangan pokok lokal (<strong>Sagu Papua</strong>, <strong>Jagung NTT</strong>, <strong>Beras</strong>), perbandingan harga per merk (<strong>MinyakKita vs Bimoli</strong>, tepung, tahu, tempe, sayur, buah, merica &amp; ketumbar), serta optimasi AI stok <strong>Petani → SPPG (MBG)</strong>.
       </p>
 
       <div class="hero-actions">
@@ -627,17 +627,17 @@
       </div>
       <div class="panen-kpi-value" id="kpiResilienceScore">—</div>
       <div class="panen-kpi-label">Skor Ketahanan Nasional</div>
-      <div class="panen-kpi-sub">Berbasis pangan pokok lokal 38 provinsi</div>
+      <div class="panen-kpi-sub" id="kpiWilayahLevels">4 tingkat wilayah: Provinsi → Kab/Kota → Kec → Desa</div>
     </div>
 
     <div class="panen-kpi panen-reveal" style="--stagger:1;" id="kpiCardStaples">
       <div class="panen-kpi-top">
         <div class="panen-kpi-icon"><i class="fa-solid fa-wheat-awn"></i></div>
-        <span class="panen-kpi-delta neutral">Sagu · Jagung · Beras</span>
+        <span class="panen-kpi-delta neutral" id="kpiCatSummary">7 Kategori · Multi-Merk</span>
       </div>
       <div class="panen-kpi-value" id="kpiCommodities">—</div>
-      <div class="panen-kpi-label">Komoditas Pokok Terpantau</div>
-      <div class="panen-kpi-sub">Harga realtime + proyeksi 3 bulan</div>
+      <div class="panen-kpi-label">Komoditas Bahan Baku Terpantau</div>
+      <div class="panen-kpi-sub">Pokok, minyak/tepung, tahu/tempe, sayur, buah &amp; bumbu</div>
     </div>
 
     <div class="panen-kpi panen-reveal" style="--stagger:2;" id="kpiCardSupply">
@@ -661,19 +661,73 @@
     </div>
   </section>
 
+  <!-- ── PHASE 2: BRAND COMPARISON & 7-CATEGORY CATALOG SPOTLIGHT ── -->
+  <section class="panen-card panen-reveal" id="brandShowcasePanel">
+    <div class="panen-panel-header">
+      <div>
+        <div class="panen-panel-title">
+          <i class="fa-solid fa-tags"></i>
+          <span>Perbandingan Harga per Merk &amp; 39 Bahan Baku (7 Kategori)</span>
+        </div>
+        <div class="panen-panel-subtitle">Harga aktual terkalibrasi 4 tingkat wilayah (Provinsi → Kab/Kota → Kecamatan → Desa/Kelurahan) &amp; varian merk pasar</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="panen-loc-crumb" style="padding:5px 10px;font-size:11px;">
+          <span>38 Provinsi</span>
+          <span class="panen-loc-crumb-sep">›</span>
+          <span>514+ Kab/Kota</span>
+          <span class="panen-loc-crumb-sep">›</span>
+          <span>Kecamatan</span>
+          <span class="panen-loc-crumb-sep">›</span>
+          <strong style="color:var(--panen-emerald-600);">Desa / Kelurahan</strong>
+        </div>
+        <a href="/prediksi" id="brandExploreLink" class="panen-btn panen-btn-sm panen-btn-primary">
+          <i class="fa-solid fa-sliders"></i> Cek Harga Desa &amp; Merk
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Commodity Switcher for Brand Comparison -->
+    <div class="panen-cat-tabs" id="homeBrandCommodityTabs" style="margin-bottom:12px;">
+      <button type="button" class="panen-cat-tab active" data-commodity="Minyak Goreng"><i class="fa-solid fa-bottle-droplet"></i> Minyak Goreng (MinyakKita vs Bimoli)</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Tepung Terigu"><i class="fa-solid fa-wheat-awn"></i> Tepung Terigu</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Tahu Putih/Sutera"><i class="fa-solid fa-cubes"></i> Tahu</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Tempe Kedelai"><i class="fa-solid fa-layer-group"></i> Tempe</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Merica / Lada Putih"><i class="fa-solid fa-pepper-hot"></i> Merica</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Ketumbar"><i class="fa-solid fa-mortar-pestle"></i> Ketumbar</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Bayam"><i class="fa-solid fa-leaf"></i> Sayur (Bayam)</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Pisang"><i class="fa-solid fa-apple-whole"></i> Buah (Pisang)</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Sagu"><i class="fa-solid fa-seedling"></i> Sagu Papua</button>
+    </div>
+
+    <!-- Brand Comparison Cards -->
+    <div class="panen-brand-grid" id="homeBrandGrid">
+      <div class="panen-skeleton" style="height:110px;"></div>
+      <div class="panen-skeleton" style="height:110px;"></div>
+      <div class="panen-skeleton" style="height:110px;"></div>
+      <div class="panen-skeleton" style="height:110px;"></div>
+    </div>
+
+    <!-- 7 Categories Directory Strip -->
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--panen-border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <span style="font-size:11.5px;font-weight:700;color:var(--panen-muted);">Jelajahi 7 Kategori Bahan Baku:</span>
+      <div class="panen-pills" id="homeCategoryLinks"></div>
+    </div>
+  </section>
+
   <!-- ── FEATURE PORTAL CARDS ── -->
   <section>
     <div class="section-heading panen-reveal">
       <div>
         <h2>Modul Operasional PANEN-AI</h2>
-        <p>Navigasi langsung ke peta geospasial, peramalan harga 3 bulan, peringatan dini, dan optimasi AI rantai pasok MBG.</p>
+        <p>Navigasi langsung ke peta geospasial hingga Desa, peramalan harga 39 komoditas multi-merk, EWS, dan optimasi AI rantai pasok MBG.</p>
       </div>
     </div>
     <div class="panen-grid-4">
       <a href="/peta" class="panen-card panen-card-hover portal-card panen-reveal" style="--stagger:0;--portal-accent:#10b981;--portal-bg:rgba(16,185,129,0.12);">
         <div class="portal-icon"><i class="fa-solid fa-map-location-dot"></i></div>
         <h3 class="portal-title">Peta Ketahanan Interaktif</h3>
-        <p class="portal-desc">Visualisasi 4 status wilayah (Krisis, Siaga, Waspada, Aman) dengan perbandingan Mode Pangan Lokal (Sagu Papua, Jagung NTT) vs Beras Saja.</p>
+        <p class="portal-desc">Visualisasi 4 status wilayah (Krisis, Siaga, Waspada, Aman), Mode Pangan Lokal (Sagu Papua, Jagung NTT) vs Beras Saja, serta drill-down harga hingga Desa/Kelurahan.</p>
         <div class="portal-footer">
           <span>Buka Peta Geospasial</span>
           <i class="fa-solid fa-arrow-right"></i>
@@ -682,10 +736,10 @@
 
       <a href="/prediksi" class="panen-card panen-card-hover portal-card panen-reveal" style="--stagger:1;--portal-accent:#06b6d4;--portal-bg:rgba(6,182,212,0.12);">
         <div class="portal-icon"><i class="fa-solid fa-chart-line"></i></div>
-        <h3 class="portal-title">Harga &amp; Prediksi 3 Bulan</h3>
-        <p class="portal-desc">Pantau harga 13 komoditas pangan pokok seluruh provinsi lengkap dengan kurva prediksi 3 bulan ke depan dan sinyal hedging pengadaan.</p>
+        <h3 class="portal-title">Harga 4-Level &amp; Prediksi 3 Bln</h3>
+        <p class="portal-desc">Pantau 39 komoditas (tepung, tahu, tempe, sayur, buah, merica, ketumbar) hingga Desa/Kelurahan + perbandingan merk (MinyakKita vs Bimoli) &amp; lapor harga desa.</p>
         <div class="portal-footer">
-          <span>Lihat Prediksi 3 Bln</span>
+          <span>Lihat Prediksi &amp; Merk</span>
           <i class="fa-solid fa-arrow-right"></i>
         </div>
       </a>
@@ -693,7 +747,7 @@
       <a href="/ews" class="panen-card panen-card-hover portal-card panen-reveal" style="--stagger:2;--portal-accent:#f97316;--portal-bg:rgba(249,115,22,0.13);">
         <div class="portal-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
         <h3 class="portal-title">Early Warning System</h3>
-        <p class="portal-desc">Deteksi dini ancaman lonjakan harga 3 bulan, defisit pasokan pangan pokok daerah, dan timeline intervensi cepat H-7 hingga H-21.</p>
+        <p class="portal-desc">Deteksi dini lonjakan harga 3 bulan di 39 bahan baku, disparitas merk &amp; wilayah 4-tingkat, serta timeline intervensi cepat H-7 hingga H-21.</p>
         <div class="portal-footer">
           <span>Buka Panel EWS</span>
           <i class="fa-solid fa-arrow-right"></i>
@@ -703,7 +757,7 @@
       <a href="/supply-chain" class="panen-card panen-card-hover portal-card panen-reveal" style="--stagger:3;--portal-accent:#4f46e5;--portal-bg:rgba(79,70,229,0.12);">
         <div class="portal-icon"><i class="fa-solid fa-route"></i></div>
         <h3 class="portal-title">AI Supply Chain MBG</h3>
-        <p class="portal-desc">Optimasi alokasi stok AI dari Petani Wilayah (Gapoktan) ke dapur SPPG program Makan Bergizi Gratis dengan kontrak panen berbasis prediksi harga.</p>
+        <p class="portal-desc">Optimasi stok menu bergizi lengkap (Karbohidrat Lokal, Tahu/Tempe, Sayur, Buah, Tepung, Bumbu) dari Petani ke SPPG Desa + hemat anggaran MinyakKita vs Premium.</p>
         <div class="portal-footer">
           <span>Jalankan AI Optimizer</span>
           <i class="fa-solid fa-arrow-right"></i>
@@ -775,6 +829,9 @@
     provinces: [],
     selectedProvince: 'Papua',
     overview: null,
+    priceItems: [],
+    categories: [],
+    selectedBrandCommodity: 'Minyak Goreng',
   };
 
   // Projection matching stylized archipelago paths: lng 94.5..141.5, lat 6.5..-11.5
@@ -894,9 +951,16 @@
 
     // KPIs
     PanenUI.animateNumber('#kpiResilienceScore', sum.avg_resilience_score ?? 72.4, { decimals: 1, suffix: '/100' });
-    PanenUI.animateNumber('#kpiCommodities', sum.total_commodities ?? 13);
+    PanenUI.animateNumber('#kpiCommodities', sum.total_commodities ?? 39);
     PanenUI.animateNumber('#kpiSppgHubs', sum.active_sppg_hubs ?? 152);
     PanenUI.animateNumber('#kpiAlertsCount', sum.active_alerts_count ?? (data.alerts ? data.alerts.length : 0));
+
+    if (sum.total_categories !== undefined) {
+      document.getElementById('kpiCatSummary').textContent = `${sum.total_categories} Kategori · Multi-Merk`;
+    }
+    if (sum.wilayah_levels !== undefined) {
+      document.getElementById('kpiWilayahLevels').textContent = `${sum.wilayah_levels} tingkat wilayah: Provinsi → Kab/Kota → Kec → Desa`;
+    }
 
     if (sum.local_staple_coverage_pct !== undefined) {
       document.getElementById('kpiLocalCoverage').textContent = `${PanenUI.formatNumber(sum.local_staple_coverage_pct, 1)}% Lokal`;
@@ -1053,6 +1117,79 @@
     renderHeroMap();
   });
 
+  function renderBrandShowcase() {
+    const grid = document.getElementById('homeBrandGrid');
+    const link = document.getElementById('brandExploreLink');
+    if (!grid) return;
+
+    const item = HOME_STATE.priceItems.find(x => x.commodity === HOME_STATE.selectedBrandCommodity)
+      || HOME_STATE.priceItems[0];
+    if (!item) return;
+
+    if (link) {
+      link.href = `/prediksi?commodity=${encodeURIComponent(item.commodity)}`;
+    }
+
+    const brands = Array.isArray(item.brands) && item.brands.length
+      ? item.brands
+      : [{ brand: item.default_brand || item.commodity, grade: 'standar', badge: 'Standar', price: item.current_price, forecast_m3: item.forecast_3m_end_price, forecast_3m_pct: item.forecast_3m_pct, is_subsidi: false, is_premium: false }];
+
+    grid.innerHTML = brands.map(b => {
+      const cls = b.is_subsidi ? 'is-subsidi' : (b.is_premium ? 'is-premium' : '');
+      const f3 = Number(b.forecast_3m_pct ?? item.forecast_3m_pct ?? 0);
+      const pill = PanenUI.brandPillHTML(b.badge || b.grade || 'Standar', b.is_subsidi ? 'subsidi' : (b.is_premium ? 'premium' : b.grade));
+      return `
+        <a href="/prediksi?commodity=${encodeURIComponent(item.commodity)}" class="panen-brand-card ${cls}" style="text-decoration:none;color:inherit;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            ${pill}
+            <span class="panen-kpi-delta ${f3 >= 5 ? 'up' : (f3 >= 2.5 ? 'warn' : 'good')}" style="font-size:10px;">
+              3B ${PanenUI.formatPercent(f3)}
+            </span>
+          </div>
+          <div class="panen-brand-name">${b.brand}</div>
+          <div class="panen-brand-price">
+            ${PanenUI.formatRupiah(b.price)}<span style="font-size:11px;font-weight:500;color:var(--panen-muted);">/${(item.unit || 'kg').replace(/^Rp\//i, '')}</span>
+          </div>
+          <div class="panen-brand-range">
+            <span>Proyeksi Bln +3:</span>
+            <strong style="color:var(--panen-ink);">${PanenUI.formatRupiah(b.forecast_m3 || b.price)}</strong>
+          </div>
+        </a>`;
+    }).join('');
+
+    const catEl = document.getElementById('homeCategoryLinks');
+    if (catEl && HOME_STATE.categories.length) {
+      catEl.innerHTML = HOME_STATE.categories.map(c => `
+        <a href="/prediksi?category=${encodeURIComponent(c.id)}" class="panen-pill" style="text-decoration:none;font-size:11.5px;">
+          <span>${c.label}</span>
+          <span class="panen-cat-count">${c.count}</span>
+        </a>`).join('');
+    }
+  }
+
+  async function loadBrandShowcase() {
+    try {
+      const res = await fetch('/api/staples/prices?province=Nasional');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      HOME_STATE.priceItems = Array.isArray(json.items) ? json.items : [];
+      HOME_STATE.categories = Array.isArray(json.categories_list) ? json.categories_list : [];
+      renderBrandShowcase();
+    } catch (err) {
+      console.warn('Gagal memuat katalog merk nasional:', err);
+    }
+  }
+
+  document.querySelectorAll('#homeBrandCommodityTabs .panen-cat-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      HOME_STATE.selectedBrandCommodity = btn.dataset.commodity;
+      document.querySelectorAll('#homeBrandCommodityTabs .panen-cat-tab').forEach(b => {
+        b.classList.toggle('active', b === btn);
+      });
+      renderBrandShowcase();
+    });
+  });
+
   // Boot shell & data
   PanenUI.initShell('home', {
     fullBleed: false,
@@ -1062,6 +1199,7 @@
   });
 
   loadRegions();
+  loadBrandShowcase();
 })();
 </script>
 </body>

@@ -324,26 +324,30 @@
       summary: {
         total_provinces: 38,
         total_kabupaten: 514,
-        total_commodities: 13,
-        tier_counts: { Krisis: 3, Siaga: 7, Waspada: 10, Aman: 18 },
-        tier_counts_rice_only: { Krisis: 7, Siaga: 9, Waspada: 9, Aman: 13 },
+        total_commodities: 39,
+        total_categories: 7,
+        wilayah_levels: 4,
+        tier_counts: { Krisis: 1, Siaga: 4, Waspada: 10, Aman: 23 },
+        tier_counts_rice_only: { Krisis: 2, Siaga: 8, Waspada: 10, Aman: 18 },
         avg_resilience_score: 72.4,
-        active_alerts_count: 10,
+        active_alerts_count: 12,
         active_sppg_hubs: 152,
         active_farmer_clusters: 380,
         mbg_beneficiaries_covered: 4250000,
         local_staple_coverage_pct: 84.6,
       },
       ticker: [
-        { id: 't1', province: 'Papua', commodity: 'Sagu', is_primary_staple: true, price: 11200, unit: 'Rp/kg', delta_24h_pct: 0.8, forecast_3m_pct: 2.1, status: 'Aman', color: '#10b981', badge: 'Pangan Pokok Lokal' },
-        { id: 't2', province: 'Nusa Tenggara Timur', commodity: 'Jagung Pipilan', is_primary_staple: true, price: 7400, unit: 'Rp/kg', delta_24h_pct: 1.9, forecast_3m_pct: 5.4, status: 'Waspada', color: '#eab308', badge: 'Pangan Pokok Lokal' },
-        { id: 't3', province: 'DKI Jakarta', commodity: 'Beras Medium', is_primary_staple: true, price: 14100, unit: 'Rp/kg', delta_24h_pct: 0.6, forecast_3m_pct: 3.2, status: 'Aman', color: '#10b981', badge: 'Pangan Pokok' },
-        { id: 't4', province: 'Jawa Timur', commodity: 'Cabai Rawit Merah', is_primary_staple: false, price: 56400, unit: 'Rp/kg', delta_24h_pct: 4.2, forecast_3m_pct: 11.8, status: 'Siaga', color: '#f97316', badge: 'Volatil +3 Bln' },
-        { id: 't5', province: 'Maluku', commodity: 'Sagu', is_primary_staple: true, price: 10800, unit: 'Rp/kg', delta_24h_pct: 0.4, forecast_3m_pct: 1.7, status: 'Aman', color: '#10b981', badge: 'Pangan Pokok Lokal' },
+        { id: 't1', province: 'Nasional', commodity: 'Minyak Goreng', brand: 'MinyakKita (Subsidi 1L)', category_label: 'Minyak, Gula & Tepung', is_primary_staple: false, price: 19500, unit: 'Rp/L', delta_24h_pct: 0.4, forecast_3m_pct: 2.8, status: 'Aman', color: '#10b981' },
+        { id: 't2', province: 'Nasional', commodity: 'Minyak Goreng', brand: 'Bimoli / SunCo (Premium 1L)', category_label: 'Minyak, Gula & Tepung', is_primary_staple: false, price: 30800, unit: 'Rp/L', delta_24h_pct: 0.9, forecast_3m_pct: 4.1, status: 'Waspada', color: '#eab308' },
+        { id: 't3', province: 'Papua', commodity: 'Sagu', brand: 'Sagu Basah Pasar', category_label: 'Pangan Pokok & Karbohidrat', is_primary_staple: true, price: 11200, unit: 'Rp/kg', delta_24h_pct: 0.8, forecast_3m_pct: 2.1, status: 'Aman', color: '#10b981' },
+        { id: 't4', province: 'Nusa Tenggara Timur', commodity: 'Jagung Pipilan', brand: 'Jagung Pipilan Lokal', category_label: 'Pangan Pokok & Karbohidrat', is_primary_staple: true, price: 7400, unit: 'Rp/kg', delta_24h_pct: 1.9, forecast_3m_pct: 5.4, status: 'Waspada', color: '#eab308' },
+        { id: 't5', province: 'Jawa Timur', commodity: 'Tepung Terigu', brand: 'Segitiga Biru', category_label: 'Minyak, Gula & Tepung', is_primary_staple: false, price: 13500, unit: 'Rp/kg', delta_24h_pct: 0.5, forecast_3m_pct: 2.5, status: 'Aman', color: '#10b981' },
+        { id: 't6', province: 'DKI Jakarta', commodity: 'Tempe Kedelai', brand: 'Tempe Kedelai Lokal', category_label: 'Protein Nabati (Tahu & Tempe)', is_primary_staple: false, price: 16200, unit: 'Rp/kg', delta_24h_pct: 0.7, forecast_3m_pct: 3.0, status: 'Aman', color: '#10b981' },
+        { id: 't7', province: 'Jawa Tengah', commodity: 'Merica / Lada Putih', brand: 'Merica Curah', category_label: 'Bumbu Dapur & Rempah', is_primary_staple: false, price: 138000, unit: 'Rp/kg', delta_24h_pct: 1.4, forecast_3m_pct: 6.2, status: 'Siaga', color: '#f97316' },
       ],
       alerts: [],
       feeds: [
-        { source: 'PIHPS / Panel Harga Pangan', status: 'ONLINE', latency_ms: 42, last_sync_wib: wib },
+        { source: 'PIHPS / Panel Harga 4-Level Wilayah', status: 'ONLINE', latency_ms: 42, last_sync_wib: wib },
         { source: 'FSVA Nowcast + BMKG', status: 'ONLINE', latency_ms: 68, last_sync_wib: wib },
         { source: 'SPPG MBG Stock Telemetry', status: 'ONLINE', latency_ms: 35, last_sync_wib: wib },
       ],
@@ -381,6 +385,7 @@
       }
       const prov = item.province ? `${item.province} · ` : '';
       const name = item.commodity || item.label || 'Komoditas';
+      const brandTxt = item.brand ? ` <span style="color:#a7f3d0;font-weight:500;">(${item.brand})</span>` : '';
       const priceStr = typeof item.price === 'number' ? formatRupiah(item.price) : (item.value || '');
       const f3m = typeof item.forecast_3m_pct === 'number' ? `3B ${formatPercent(item.forecast_3m_pct)}` : (item.delta || '');
       const tier = normalizeStatus(item.status || item.tier || 'Aman');
@@ -390,7 +395,7 @@
       return `
         <span class="panen-ticker-item">
           <span style="width:6px;height:6px;border-radius:50%;background:${dotColor};display:inline-block;"></span>
-          <strong style="color:#fff;">${prov}${name}</strong>
+          <strong style="color:#fff;">${prov}${name}</strong>${brandTxt}
           <span>${priceStr}</span>
           ${f3m ? `<span style="color:${isUp ? '#fca5a5' : '#6ee7b7'};">${f3m}</span>` : ''}
           ${item.is_primary_staple ? `<span style="font-size:9.5px;padding:1px 5px;border-radius:4px;background:rgba(16,185,129,0.22);color:#6ee7b7;">POKOK</span>` : ''}
@@ -581,6 +586,41 @@
     return state;
   }
 
+  // ── Phase 2 Modal & Brand Helpers ──
+  function openModal(idOrEl) {
+    const el = typeof idOrEl === 'string' ? document.getElementById(idOrEl) : idOrEl;
+    if (!el) return;
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+    if (!el._panenBackdropWired) {
+      el._panenBackdropWired = true;
+      el.addEventListener('click', (e) => {
+        if (e.target === el) closeModal(el);
+      });
+    }
+  }
+
+  function closeModal(idOrEl) {
+    const el = typeof idOrEl === 'string' ? document.getElementById(idOrEl) : idOrEl;
+    if (!el) return;
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.panen-modal-backdrop.open').forEach(el => closeModal(el));
+    }
+  });
+
+  function brandPillHTML(label, tier) {
+    const t = String(tier || '').toLowerCase();
+    const cls = (t.includes('subsidi') || t.includes('ekonomis') || t.includes('lokal') || t.includes('curah'))
+      ? 'is-subsidi'
+      : ((t.includes('premium') || t.includes('super')) ? 'is-premium' : '');
+    return `<span class="panen-brand-pill ${cls}">${label}</span>`;
+  }
+
   global.PanenUI = {
     NAV_ITEMS,
     STATUS_META,
@@ -604,5 +644,8 @@
     setTheme,
     getTheme,
     toast,
+    openModal,
+    closeModal,
+    brandPillHTML,
   };
 })(window);

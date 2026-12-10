@@ -39,14 +39,46 @@ SHELF_LIFE_DAYS: Dict[str, int] = {
     "Sagu": 150,
     "Jagung Pipilan": 120,
     "Singkong/Ubi Kayu": 14,
+    "Ubi Jalar/Petatas": 21,
     "Gula Pasir": 365,
     "Minyak Goreng": 270,
+    "Tepung Terigu": 180,
+    "Tepung Tapioka": 240,
+    "Tepung Beras": 180,
+    "Tahu Putih/Sutera": 4,
+    "Tempe Kedelai": 4,
     "Daging Ayam Ras": 7,
     "Telur Ayam Ras": 14,
     "Daging Sapi Murni": 10,
+    "Ikan Segar (Kembung/Tongkol/Lele)": 5,
+    "Bayam": 3,
+    "Kangkung": 3,
+    "Wortel": 14,
+    "Tomat": 6,
+    "Kubis/Kol": 14,
+    "Kentang": 30,
+    "Buncis/Kacang Panjang": 5,
+    "Pisang": 6,
+    "Jeruk": 14,
+    "Pepaya": 5,
+    "Semangka": 10,
+    "Apel Malang": 21,
     "Cabai Rawit Merah": 5,
+    "Cabai Merah Keriting": 6,
     "Bawang Merah": 21,
     "Bawang Putih": 45,
+    "Merica / Lada Putih": 365,
+    "Ketumbar": 365,
+    "Kemiri": 180,
+    "Jahe & Kunyit": 30,
+    "Garam Beryodium": 365,
+    "Kecap Manis": 365,
+}
+
+BRAND_TIER_LABELS: Dict[str, str] = {
+    "subsidi_lokal": "Efisien Subsidi & Lokal (MinyakKita, SPHP, Tahu/Tempe Lokal, Rempah Curah)",
+    "standar_pasar": "Standar Pasar Tradisional",
+    "premium": "Grade Premium (Bimoli, Beras Premium, Tahu Sutera, Bumbu Kemasan)",
 }
 
 # Regional Farmer Cluster & SPPG Hub metadata per province
@@ -442,18 +474,44 @@ def build_supply_chain_network(base_dir: Optional[str] = None) -> Dict[str, Any]
 # INTERACTIVE AI OPTIMIZER (POST /api/supply-chain/optimize)
 # =========================================================
 
+def _pick_brand_for_tier(item: Dict[str, Any], brand_tier: str) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """Select (chosen_brand_obj, premium_brand_obj) for a commodity based on brand_tier."""
+    brands = item.get("brands") or []
+    if not brands:
+        fallback = {"brand": item["commodity"], "grade": "standar", "price": item["current_price"], "forecast_m3": item["forecast_3m_end_price"], "forecast_3m_pct": item["forecast_3m_pct"]}
+        return fallback, fallback
+
+    prem_b = next((b for b in reversed(brands) if b.get("is_premium")), brands[-1])
+    if brand_tier == "premium":
+        chosen = prem_b
+    elif brand_tier == "standar_pasar":
+        chosen = next((b for b in brands if b.get("grade") == "standar"), brands[1] if len(brands) > 1 else brands[0])
+    else:
+        # subsidi_lokal: prefer subsidi (MinyakKita, SPHP, Sapi Beku Bulog) first, then lokal/curah
+        chosen = next((b for b in brands if b.get("is_subsidi")), None)
+        if not chosen:
+            chosen = next((b for b in brands if b.get("grade") in ("lokal", "curah")), brands[0])
+    return chosen, prem_b
+
+
 def optimize_supply_chain(
     province: str = "Papua",
     beneficiaries: int = 25000,
     horizon_days: int = 90,
     staple_mode: str = "local_adaptive",
     budget_priority: str = "balanced",
+    kabupaten: str = "",
+    kecamatan: str = "",
+    desa: str = "",
+    market_tier: str = "pasar_kecamatan",
+    brand_tier: str = "subsidi_lokal",
     base_dir: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
-    AI Stock & Supply Chain Optimizer: Petani Wilayah -> SPPG MBG.
-    Computes exact commodity stock plan, local vs inter-regional farmer splits,
-    safety stock days, 3-month forecast hedging savings, and risk alerts.
+    Phase 2 AI Stock & Supply Chain Optimizer: Petani Wilayah -> SPPG MBG.
+    Supports 4-level location (Provinsi -> Kab -> Kec -> Desa + Tipe Pasar),
+    brand tier selection (MinyakKita/subsidi_lokal vs standar_pasar vs premium),
+    and the full nutritious MBG menu across all 7 categories.
     """
     bdir = base_dir or BASE_DIR
     staples = rs.load_or_build_staples_bundle(bdir)
@@ -472,60 +530,89 @@ def optimize_supply_chain(
     if b_prio not in ("balanced", "cost", "resilience"):
         b_prio = "balanced"
 
+    bt_raw = str(brand_tier or "subsidi_lokal").lower().strip()
+    b_tier = bt_raw if bt_raw in BRAND_TIER_LABELS else "subsidi_lokal"
+
+    # Fetch exact 4-level Desa-calibrated prices for all 39 commodities
+    prices_resp = rs.get_prices_payload(
+        province=prov,
+        kabupaten=kabupaten,
+        kecamatan=kecamatan,
+        desa=desa,
+        market_tier=market_tier,
+        base_dir=bdir,
+    )
+    loc_obj = prices_resp["location"]
+    loc_bd = prices_resp["location_breakdown"]
+    items = prices_resp["items"]
+    item_by_kom = {x["commodity"]: x for x in items}
+
     p_info = next(p for p in staples["provinces"] if p["province"] == prov)
     prof = rs.PROVINCE_PROFILES[prov]
     hub = PROVINCE_HUB_META[prov]
-    items = staples["prices_by_province"][prov]
-    item_by_kom = {x["commodity"]: x for x in items}
     surplus_set = set(prof.get("surplus_commodities", []))
 
-    # Build MBG daily ration basket (kg per beneficiary per day)
-    # Total ~340g raw ingredients per nutritious MBG meal
+    # Full MBG daily nutritional ration basket across all 7 categories (kg/beneficiary/day)
     basket: List[Tuple[str, str, float]] = []
     if s_mode == "local_adaptive":
         if prof["staple_group"] == "sagu":
             basket.extend([
-                ("Sagu", "Karbohidrat Utama (Pangan Lokal)", 0.110),
-                ("Singkong/Ubi Kayu", "Karbohidrat Pendamping Lokal", 0.045),
+                ("Sagu", "Karbohidrat Utama (Pangan Lokal)", 0.105),
+                ("Singkong/Ubi Kayu", "Karbohidrat Pendamping Lokal", 0.040),
                 ("Beras Medium", "Karbohidrat Variasi Menu", 0.025),
             ])
             primary_used = "Sagu"
         elif prof["staple_group"] == "jagung":
             basket.extend([
-                ("Jagung Pipilan", "Karbohidrat Utama (Pangan Lokal)", 0.095),
-                ("Singkong/Ubi Kayu", "Karbohidrat Pendamping Lokal", 0.040),
+                ("Jagung Pipilan", "Karbohidrat Utama (Pangan Lokal)", 0.090),
+                ("Singkong/Ubi Kayu", "Karbohidrat Pendamping Lokal", 0.038),
                 ("Beras Medium", "Karbohidrat Variasi Menu", 0.040),
             ])
             primary_used = "Jagung Pipilan"
         else:
             basket.extend([
-                ("Beras Medium", "Karbohidrat Utama", 0.140),
-                ("Singkong/Ubi Kayu", "Karbohidrat Variasi Lokal", 0.030),
+                ("Beras Medium", "Karbohidrat Utama", 0.135),
+                ("Singkong/Ubi Kayu", "Karbohidrat Variasi Lokal", 0.028),
             ])
             primary_used = "Beras Medium"
     else:
         basket.extend([
-            ("Beras Medium", "Karbohidrat Utama (Standar Beras)", 0.150),
+            ("Beras Medium", "Karbohidrat Utama (Standar Beras)", 0.145),
             ("Beras Premium", "Karbohidrat Cadangan", 0.020),
         ])
         primary_used = "Beras Medium"
 
-    # Protein, cooking essentials, and horticulture spices for complete MBG nutrition
+    # Complete MBG menu: Tepung, Tahu & Tempe, Protein Hewani (+Ikan), Sayur, Buah, Minyak/Gula, Bumbu (+Merica, Ketumbar, Garam)
     basket.extend([
-        ("Telur Ayam Ras", "Protein Hewani Harian", 0.055),
-        ("Daging Ayam Ras", "Protein Hewani Utama", 0.045),
-        ("Daging Sapi Murni", "Protein Rotasi Mingguan", 0.012),
-        ("Minyak Goreng", "Energi & Pengolahan", 0.016),
-        ("Gula Pasir", "Pelengkap Gizi", 0.010),
-        ("Bawang Merah", "Bumbu Segar Dapur", 0.008),
-        ("Bawang Putih", "Bumbu Segar Dapur", 0.006),
-        ("Cabai Rawit Merah", "Hortikultura & Bumbu", 0.005),
+        ("Tepung Terigu", "Olahan & Pelapis Lauk", 0.014),
+        ("Tahu Putih/Sutera", "Protein Nabati Harian", 0.035),
+        ("Tempe Kedelai", "Protein Nabati Harian", 0.035),
+        ("Telur Ayam Ras", "Protein Hewani Harian", 0.050),
+        ("Daging Ayam Ras", "Protein Hewani Utama", 0.040),
+        ("Ikan Segar (Kembung/Tongkol/Lele)", "Protein Ikan & Omega-3", 0.035),
+        ("Daging Sapi Murni", "Protein Rotasi Mingguan", 0.010),
+        ("Bayam", "Sayuran Hijau Zat Besi", 0.022),
+        ("Kangkung", "Sayuran Hijau Harian", 0.020),
+        ("Wortel", "Sayuran Vitamin A", 0.022),
+        ("Tomat", "Sayuran & Antioksidan", 0.016),
+        ("Pisang", "Buah Harian MBG", 0.045),
+        ("Jeruk", "Buah Vitamin C", 0.025),
+        ("Pepaya", "Buah Serat & Pencernaan", 0.025),
+        ("Minyak Goreng", "Minyak Masak Dapur SPPG", 0.016),
+        ("Gula Pasir", "Pelengkap Gizi", 0.009),
+        ("Bawang Merah", "Bumbu Dasar Segar", 0.007),
+        ("Bawang Putih", "Bumbu Dasar Segar", 0.005),
+        ("Cabai Rawit Merah", "Hortikultura & Bumbu", 0.004),
+        ("Merica / Lada Putih", "Rempah Bumbu Dapur", 0.0012),
+        ("Ketumbar", "Rempah Bumbu Dapur", 0.0015),
+        ("Garam Beryodium", "Mineral Yodium Wajib", 0.003),
     ])
 
-    # Priority tuning parameters
     safety_mult = 1.35 if b_prio == "resilience" else (0.85 if b_prio == "cost" else 1.05)
     hedge_aggr = 0.72 if b_prio == "cost" else (0.65 if b_prio == "resilience" else 0.58)
     local_bonus = 6.0 if b_prio == "resilience" else (2.0 if b_prio == "balanced" else 0.0)
+    if loc_bd.get("zone_type") in ("sentra_tani", "sentra_sagu"):
+        local_bonus += 5.0
 
     allocations: List[Dict[str, Any]] = []
     hedging_strategy: List[Dict[str, Any]] = []
@@ -534,82 +621,93 @@ def optimize_supply_chain(
     total_req_tons = 0.0
     total_local_tons = 0.0
     total_cost_idr = 0.0
+    total_premium_cost_idr = 0.0
     total_savings_idr = 0.0
+    total_brand_savings_idr = 0.0
     total_local_income_idr = 0.0
     weighted_safety_days = 0.0
     backup_src = BACKUP_SURPLUS_MAP.get(prof["island"], "Sentra Surplus Nasional")
 
     horizon_idx = 0 if horizon <= 30 else (1 if horizon <= 60 else 2)
+    desa_tag = loc_obj["desa"] or loc_obj["kecamatan"] or loc_obj["kabupaten"] or prov
 
     for kom, role, kg_per_day in basket:
-        item = item_by_kom[kom]
+        item = item_by_kom.get(kom)
+        if not item:
+            continue
+        chosen_b, prem_b = _pick_brand_for_tier(item, b_tier)
+
         daily_kg = round(ben * kg_per_day, 1)
         req_kg = round(daily_kg * horizon, 1)
         req_tons = round(req_kg / 1000.0, 2)
 
-        # Determine realistic local farmer sourcing %
         is_surplus = kom in surplus_set
+        cat = item["category"]
         if kom == prof["primary_staple"] and s_mode == "local_adaptive":
-            base_local = 94.0 if hub["surplus"] != "deficit" else 72.0
+            base_local = 94.0 if hub["surplus"] != "deficit" else 74.0
         elif is_surplus:
             base_local = 90.0
         elif kom in ("Beras Medium", "Beras Premium"):
             base_local = min(95.0, max(18.0, float(prof["rice_sufficiency"])))
+        elif cat in ("protein_nabati", "sayuran", "buah"):
+            # Tahu/Tempe, fresh greens & local fruits are heavily locally produced near SPPG villages!
+            base_local = 88.0 if cat == "protein_nabati" else (84.0 if kom in ("Bayam", "Kangkung", "Pisang", "Pepaya") else 68.0)
         elif kom in prof["secondary_staples"]:
             base_local = 82.0 if hub["surplus"] != "deficit" else 64.0
-        elif kom == "Bawang Putih":
-            base_local = 22.0  # mostly port/distributor supply in Indonesia
-        elif kom in ("Telur Ayam Ras", "Daging Ayam Ras"):
-            base_local = 86.0 if prof["island"] in ("Jawa", "Sumatera", "Sulawesi", "Bali & Nusa Tenggara") else 42.0
+        elif kom in ("Bawang Putih", "Tepung Terigu"):
+            base_local = 26.0
+        elif kom in ("Telur Ayam Ras", "Daging Ayam Ras", "Ikan Segar (Kembung/Tongkol/Lele)"):
+            if kom.startswith("Ikan") and prof["island"] in ("Papua", "Maluku", "Sulawesi", "Bali & Nusa Tenggara"):
+                base_local = 91.0
+            else:
+                base_local = 85.0 if prof["island"] in ("Jawa", "Sumatera", "Sulawesi", "Bali & Nusa Tenggara") else 44.0
         elif kom in ("Gula Pasir", "Minyak Goreng"):
-            base_local = 88.0 if is_surplus else (62.0 if prof["island"] in ("Jawa", "Sumatera", "Kalimantan") else 24.0)
-        elif kom in ("Daging Sapi Murni", "Bawang Merah", "Cabai Rawit Merah"):
-            base_local = 86.0 if is_surplus else (64.0 if prof["island"] in ("Jawa", "Sumatera", "Sulawesi", "Bali & Nusa Tenggara") else 34.0)
+            base_local = 86.0 if is_surplus else (60.0 if prof["island"] in ("Jawa", "Sumatera", "Kalimantan") else 26.0)
         else:
-            base_local = 68.0 if hub["surplus"] == "surplus" else (55.0 if hub["surplus"] == "balanced" else 38.0)
+            base_local = 64.0 if prof["island"] in ("Jawa", "Sumatera", "Sulawesi") else 38.0
 
         local_pct = round(min(97.0, max(15.0, base_local + local_bonus)), 1)
         local_tons = round(req_tons * (local_pct / 100.0), 2)
         inter_tons = round(max(0.0, req_tons - local_tons), 2)
 
         sl_days = SHELF_LIFE_DAYS.get(kom, 30)
-        # Safety stock days bounded by shelf life!
-        base_safety = 14 if sl_days >= 90 else (7 if sl_days >= 14 else 3)
+        base_safety = 14 if sl_days >= 90 else (7 if sl_days >= 14 else 2)
         if p_info["status"] in ("Krisis", "Siaga"):
             base_safety += 3 if sl_days >= 30 else 1
-        safety_days = max(2, min(int(sl_days * 0.45), int(round(base_safety * safety_mult))))
+        safety_days = max(1, min(max(2, int(sl_days * 0.45)), int(round(base_safety * safety_mult))))
 
-        cur_price = int(item["current_price"])
-        fc_point = item["forecast_3m"][horizon_idx]
-        fc_price = int(fc_point["price"])
-        fc_pct = float(fc_point["pct_change"])
+        cur_price = int(chosen_b["price"])
+        prem_price = int(prem_b["price"])
+        fc_pct = float(chosen_b.get("forecast_3m_pct", item["forecast_3m_pct"]))
+        fc_horizon_key = ("forecast_m1", "forecast_m2", "forecast_m3")[horizon_idx]
+        fc_price = int(chosen_b.get(fc_horizon_key, item["forecast_3m"][horizon_idx]["price"]))
+        fc_h_pct = round(((fc_price - cur_price) / cur_price) * 100.0, 2) if cur_price else fc_pct
 
-        # Freight penalty if forced to import inter-regionally
-        inter_freight_mult = 1.0 + (prof["logistics_mult"] - 0.92) * 0.35
+        inter_freight_mult = 1.0 + (prof["logistics_mult"] - 0.92) * 0.30
         unhedged_unit_price = (cur_price * 0.4 + fc_price * 0.6) * (
             (local_pct / 100.0) * 0.96 + (1.0 - local_pct / 100.0) * inter_freight_mult
         )
 
-        # AI Price-Hedging logic using 3-month forecast
-        if fc_pct >= 9.0:
+        if fc_h_pct >= 9.0:
             urgency = "high"
-            if sl_days >= 45:
-                hedge_sig = f"Pre-Buy Buffer {min(horizon, 60)} Hari + Kontrak Harga Tetap"
-            else:
-                hedge_sig = "Kontrak Panen Bertahap (Forward Offtake Gapoktan)"
-            locked_price = cur_price * (1.0 + (fc_pct / 100.0) * (1.0 - hedge_aggr))
-        elif fc_pct >= 4.0:
+            hedge_sig = (
+                f"Pre-Buy Buffer {min(horizon, 60)} Hari + Kontrak Harga Tetap"
+                if sl_days >= 45 else
+                "Kontrak Panen Bertahap (Forward Offtake Gapoktan)"
+            )
+            locked_price = cur_price * (1.0 + (fc_h_pct / 100.0) * (1.0 - hedge_aggr))
+        elif fc_h_pct >= 4.0:
             urgency = "medium"
             hedge_sig = "Kunci Harga 30 Hari & Buffer Stok Awal"
-            locked_price = cur_price * (1.0 + (fc_pct / 100.0) * (1.0 - hedge_aggr * 0.75))
-        elif fc_pct <= -2.0:
+            locked_price = cur_price * (1.0 + (fc_h_pct / 100.0) * (1.0 - hedge_aggr * 0.75))
+        elif fc_h_pct <= -2.0:
             urgency = "low"
             hedge_sig = "Serap Spot Panen Lokal (Harga Turun)"
             locked_price = min(cur_price, fc_price) * 0.98
         else:
             urgency = "low"
             hedge_sig = "Kontrak Panen Reguler (Just-in-Time)"
-            locked_price = cur_price * (1.0 + max(0.0, fc_pct / 100.0) * 0.35)
+            locked_price = cur_price * (1.0 + max(0.0, fc_h_pct / 100.0) * 0.35)
 
         effective_price = locked_price * (
             (local_pct / 100.0) * 0.95 + (1.0 - local_pct / 100.0) * inter_freight_mult
@@ -618,17 +716,33 @@ def optimize_supply_chain(
         baseline_cost = int(round(req_kg * max(effective_price, unhedged_unit_price)))
         saving = max(0, baseline_cost - est_cost)
 
-        # Extra local-staple procurement advantage when using local Sagu/Jagung vs beras_standard
+        prem_cost = int(round(req_kg * prem_price * ((local_pct / 100.0) * 0.96 + (1.0 - local_pct / 100.0) * inter_freight_mult)))
+        brand_saving = max(0, prem_cost - est_cost)
+
         if s_mode == "local_adaptive" and kom in ("Sagu", "Jagung Pipilan", "Singkong/Ubi Kayu") and prof["staple_group"] in ("sagu", "jagung"):
             rice_price = item_by_kom["Beras Medium"]["current_price"]
             if rice_price > cur_price:
                 saving += int(round(req_kg * (rice_price - cur_price) * 0.45))
 
-        farmer_src = f"{hub['farmer_hub']} (Lokal)" if local_pct >= 50 else f"Mitra Petani {prov} ({local_pct:.0f}%)"
+        if cat == "protein_nabati":
+            farmer_src = f"Koperasi Perajin Tahu/Tempe {desa_tag} (Lokal)"
+        elif cat in ("sayuran", "buah") and local_pct >= 60:
+            farmer_src = f"Kelompok Tani Horti {desa_tag} (Lokal)"
+        elif local_pct >= 50:
+            farmer_src = f"{hub['farmer_hub']} (Lokal)"
+        else:
+            farmer_src = f"Mitra Petani {prov} ({local_pct:.0f}%)"
 
         allocations.append({
             "commodity": kom,
+            "category": cat,
+            "category_label": item["category_label"],
             "role": role,
+            "selected_brand": chosen_b["brand"],
+            "selected_grade": chosen_b["grade"],
+            "premium_brand": prem_b["brand"],
+            "premium_price": prem_price,
+            "brand_saving_idr": brand_saving,
             "required_kg": int(round(req_kg)),
             "required_tons": req_tons,
             "daily_kg": daily_kg,
@@ -640,8 +754,8 @@ def optimize_supply_chain(
             "safety_stock_days": safety_days,
             "shelf_life_days": sl_days,
             "current_price": cur_price,
-            "forecast_3m_price": int(item["forecast_3m_end_price"]),
-            "forecast_3m_pct": item["forecast_3m_pct"],
+            "forecast_3m_price": int(chosen_b.get("forecast_m3", item["forecast_3m_end_price"])),
+            "forecast_3m_pct": fc_pct,
             "hedge_signal": hedge_sig,
             "hedge_urgency": urgency,
             "estimated_cost_idr": est_cost,
@@ -651,35 +765,38 @@ def optimize_supply_chain(
         if urgency in ("high", "medium"):
             hedging_strategy.append({
                 "commodity": kom,
-                "forecast_3m_pct": item["forecast_3m_pct"],
+                "brand": chosen_b["brand"],
+                "forecast_3m_pct": fc_pct,
                 "action": hedge_sig,
-                "reason": f"Prediksi {horizon} hari menunjukkan tren {fc_pct:+.1f}% (3 bln {item['forecast_3m_pct']:+.1f}%); {item['driver_reason']}",
+                "reason": f"Prediksi {horizon} hari ({chosen_b['brand']}) menunjukkan tren {fc_h_pct:+.1f}%; {item['driver_reason']}",
                 "estimated_saving_idr": saving,
                 "urgency": urgency,
             })
 
-        if sl_days <= 7 and req_tons >= 15:
+        if sl_days <= 5 and req_tons >= 10:
             risk_alerts.append({
                 "severity": "Siaga" if urgency == "high" else "Waspada",
                 "color": rs.TIER_META["Siaga" if urgency == "high" else "Waspada"]["color"],
-                "title": f"Risiko Susut & Masa Simpan Pendek: {kom}",
-                "detail": f"Kebutuhan {req_tons:,.1f} ton dengan masa simpan hanya {sl_days} hari.",
-                "mitigation": f"Terapkan pengiriman FIFO 2-3x/minggu dengan rantai dingin dari {farmer_src}.",
+                "title": f"FIFO Ketat ({sl_days} Hari): {kom}",
+                "detail": f"Kebutuhan {req_tons:,.1f} ton ({chosen_b['brand']}) di {loc_obj['display_label']} sangat mudah rusak.",
+                "mitigation": f"Jadwalkan pasokan harian/2 hari sekali langsung dari {farmer_src}.",
             })
 
         total_req_tons += req_tons
         total_local_tons += local_tons
         total_cost_idr += est_cost
+        total_premium_cost_idr += prem_cost
         total_savings_idr += saving
+        total_brand_savings_idr += brand_saving
         total_local_income_idr += int(round((local_tons * 1000.0) * cur_price * 0.82))
         weighted_safety_days += safety_days * req_tons
 
     overall_local_pct = round((total_local_tons / total_req_tons) * 100.0, 1) if total_req_tons else 0.0
     overall_inter_pct = round(100.0 - overall_local_pct, 1)
-    avg_safety_days = int(round(weighted_safety_days / total_req_tons)) if total_req_tons else 10
+    avg_safety_days = int(round(weighted_safety_days / total_req_tons)) if total_req_tons else 8
     savings_pct = round((total_savings_idr / (total_cost_idr + total_savings_idr)) * 100.0, 1) if total_cost_idr else 0.0
+    brand_sav_pct = round((total_brand_savings_idr / total_premium_cost_idr) * 100.0, 1) if total_premium_cost_idr else 0.0
 
-    # Supply chain resilience score (0..100)
     sc_resilience = round(
         min(
             98.0,
@@ -693,8 +810,6 @@ def optimize_supply_chain(
         ),
         1,
     )
-
-    # Logistics CO2 saved by sourcing locally instead of shipping inter-regionally (~0.18 kg CO2 / ton-km * ~1,200 km)
     co2_saved = round(total_local_tons * 0.21, 1)
 
     if s_mode == "beras_standard" and prof["staple_group"] in ("sagu", "jagung"):
@@ -718,27 +833,37 @@ def optimize_supply_chain(
             "mitigation": f"Siapkan perjanjian pasokan cadangan dengan {backup_src} sebesar {overall_inter_pct:.1f}% kuota.",
         })
 
+    # Highlight MinyakKita vs Bimoli saving explicitly in recommendations!
+    mg_alloc = next((a for a in allocations if a["commodity"] == "Minyak Goreng"), None)
+    mg_note = (
+        f"Memilih {mg_alloc['selected_brand']} ({rs._fmt_rp(mg_alloc['current_price'])}/L) dibanding "
+        f"{mg_alloc['premium_brand']} ({rs._fmt_rp(mg_alloc['premium_price'])}/L) bersama bahan lokal "
+        f"menghemat total Rp {int(total_brand_savings_idr):,} ({brand_sav_pct:.1f}%)."
+        if mg_alloc and total_brand_savings_idr > 0 else
+        f"Kebijakan merk {BRAND_TIER_LABELS[b_tier]} diterapkan pada seluruh {len(allocations)} bahan baku MBG."
+    )
+
     recommendations = [
         {
             "priority": "Tinggi",
+            "category": "Efisiensi Merk & Subsidi (MinyakKita / SPHP / Lokal)",
+            "title": f"Hemat Rp {int(total_brand_savings_idr):,} ({brand_sav_pct:.1f}%) vs Merek Premium",
+            "impact": mg_note,
+            "action": f"Prioritaskan MinyakKita, Tahu/Tempe perajin desa, dan rempah curah di SPPG {desa_tag}.",
+        },
+        {
+            "priority": "Tinggi",
             "category": "Kedaulatan Petani Wilayah",
-            "title": f"Serap {total_local_tons:,.1f} Ton Langsung dari {hub['farmer_hub']}",
+            "title": f"Serap {total_local_tons:,.1f} Ton Langsung dari Petani & Perajin {desa_tag}",
             "impact": f"Perputaran ekonomi petani lokal mencapai Rp {int(total_local_income_idr):,} ({overall_local_pct:.1f}% pasokan).",
-            "action": f"Terbitkan kontrak offtake {horizon} hari untuk {primary_used} & komoditas lokal utama.",
+            "action": f"Terbitkan kontrak offtake {horizon} hari untuk {primary_used}, sayur segar, buah, tahu & tempe lokal.",
         },
         {
             "priority": "Tinggi" if hedging_strategy else "Sedang",
             "category": "Mitigasi Inflasi 3 Bulan",
             "title": f"Aktifkan Hedging Harga pada {len(hedging_strategy)} Komoditas Berisiko",
-            "impact": f"Potensi penghematan anggaran SPPG MBG Rp {int(total_savings_idr):,} ({savings_pct:.1f}%).",
+            "impact": f"Potensi penghematan hedging harga SPPG MBG Rp {int(total_savings_idr):,} ({savings_pct:.1f}%).",
             "action": "Kunci harga kontrak panen sebelum puncak kenaikan Bulan +2 dan +3.",
-        },
-        {
-            "priority": "Sedang",
-            "category": "Manajemen Stok & FIFO Dapur SPPG",
-            "title": f"Pertahankan Buffer Stok Rata-Rata {avg_safety_days} Hari",
-            "impact": f"Skor ketahanan pasokan SPPG mencapai {sc_resilience:.1f}/100 dengan reduksi emisi {co2_saved:,.1f} ton CO2.",
-            "action": f"Pisahkan gudang kering ({primary_used}, gula, minyak) dan rantai dingin (telur, ayam, cabai).",
         },
     ]
 
@@ -748,11 +873,18 @@ def optimize_supply_chain(
         "status": "success",
         "inputs": {
             "province": prov,
+            "kabupaten": loc_obj["kabupaten"],
+            "kecamatan": loc_obj["kecamatan"],
+            "desa": loc_obj["desa"],
+            "market_tier": loc_obj["market_tier"],
+            "location_label": loc_obj["display_label"],
             "beneficiaries": ben,
             "horizon_days": horizon,
             "staple_mode": s_mode,
             "budget_priority": b_prio,
+            "brand_tier": b_tier,
         },
+        "location_breakdown": loc_bd,
         "summary": {
             "total_required_tons": round(total_req_tons, 1),
             "local_farmer_pct": overall_local_pct,
@@ -760,6 +892,12 @@ def optimize_supply_chain(
             "estimated_total_cost_idr": int(round(total_cost_idr)),
             "estimated_savings_idr": int(round(total_savings_idr)),
             "savings_pct": savings_pct,
+            "brand_tier": b_tier,
+            "brand_tier_label": BRAND_TIER_LABELS[b_tier],
+            "brand_savings_vs_premium_idr": int(round(total_brand_savings_idr)),
+            "brand_savings_vs_premium_pct": brand_sav_pct,
+            "location_label": loc_obj["display_label"],
+            "location_multiplier": loc_bd["total_multiplier"],
             "resilience_score": sc_resilience,
             "safety_stock_days": avg_safety_days,
             "primary_staple_used": primary_used,
@@ -768,7 +906,7 @@ def optimize_supply_chain(
         },
         "allocations": allocations,
         "hedging_strategy": hedging_strategy,
-        "risk_alerts": risk_alerts,
+        "risk_alerts": risk_alerts[:12],
         "recommendations": recommendations,
     }
 
