@@ -3,643 +3,760 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Early Warning System — PANEN-AI</title>
+<title>Early Warning System Pangan — PANEN-AI</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/assets/panen-ui.css">
+<script src="/assets/panen-ui.js"></script>
 
 <style>
-/* ═══════════════════════════════════════
-   TOKENS
-═══════════════════════════════════════ */
-:root {
-  --bg:        #f4f6f3;
-  --surface:   #ffffff;
-  --surface-2: #f8faf7;
-  --border:    #e3e8e1;
-  --border-2:  #d0d9ce;
-
-  --nav-bg:    #0d2818;
-
-  --green-900: #0d2818;
-  --green-800: #14532d;
-  --green-700: #166534;
-  --green-600: #16a34a;
-  --green-500: #22c55e;
-  --green-400: #4ade80;
-  --green-300: #86efac;
-  --green-100: #dcfce7;
-  --green-50:  #f0fdf4;
-
-  --ink:       #111c13;
-  --ink-2:     #344a2f;
-  --muted:     #6b7f66;
-  --faint:     #a8b9a3;
-
-  --red:       #dc2626;
-  --amber:     #d97706;
-  --blue:      #2563eb;
-  --orange:    #ea580c;
-
-  --radius:    14px;
-  --radius-sm: 9px;
-
-  --font:      'Plus Jakarta Sans', sans-serif;
-  --mono:      'JetBrains Mono', monospace;
-
-  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
-  --shadow:    0 4px 16px rgba(0,0,0,0.08);
-  --sidebar-w: 220px;
+/* ═══════════════════════════════════════════════════════════════════════
+   EWS.HTML · Interactive Geospatial Early Warning System
+   ═══════════════════════════════════════════════════════════════════════ */
+.ews-hero {
+  padding: 22px 24px 26px;
+  border-bottom: 1px solid rgba(52, 211, 153, 0.20);
 }
 
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html, body { height:100%; overflow:hidden; }
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--ink);
+.ews-hero-inner {
+  max-width: 1440px;
+  margin: 0 auto;
   display: flex;
-}
-
-::-webkit-scrollbar { width:5px; height:5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border-2); border-radius:10px; }
-
-/* ═══════════════════════════════════════
-   SIDEBAR
-═══════════════════════════════════════ */
-.sidebar {
-  width: var(--sidebar-w);
-  background: var(--nav-bg);
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  height: 100vh;
-  overflow-y: auto;
-  position: fixed;
-  top: 0; left: 0; bottom: 0;
-  z-index: 100;
-}
-
-.sidebar-section {
-  padding: 22px 16px 0;
-}
-.sidebar-section-title {
-  font-size: 9.5px;
-  font-weight: 700;
-  color: var(--green-600);
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-  padding: 0 4px;
-}
-
-/* Filter pills */
-.filter-label {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--green-300);
-  margin-bottom: 10px;
-  padding: 0 4px;
-  display: block;
-}
-
-.form-group select {
-  width: 100%;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 8px;
-  color: #fff;
-  padding: 9px 32px 9px 12px;
-  font-family: var(--font);
-  font-size: 12.5px;
-  cursor: pointer;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2386efac' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  transition: border-color .2s;
-}
-.form-group select:focus { outline: none; border-color: var(--green-500); }
-.form-group select option { background: var(--green-900); }
-
-/* ═══════════════════════════════════════
-   MAIN
-═══════════════════════════════════════ */
-.main {
-  margin-left: var(--sidebar-w);
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  overflow-y: auto;
-  padding: 24px 28px;
-  gap: 20px;
-  min-width: 0;
-}
-
-/* Page header */
-.page-header {
-  display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
+  gap: 18px;
   flex-wrap: wrap;
-  gap: 10px;
-}
-.page-header h2 {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--ink);
-  letter-spacing: -0.4px;
-}
-.page-header p {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 3px;
-}
-
-/* Status banner */
-#statusBanner {
-  border-radius: var(--radius-sm);
-  padding: 10px 16px;
-  font-size: 12.5px;
-  font-weight: 500;
-  display: none;
-}
-
-/* ── 4 KARTU COUNT ── */
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-}
-
-.count-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  transition: box-shadow .2s;
-}
-.count-card:hover { box-shadow: var(--shadow); }
-
-.count-icon {
-  width: 42px; height: 42px;
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-  flex-shrink: 0;
-}
-.count-icon.kritis  { background: #fee2e2; }
-.count-icon.siaga   { background: #ffedd5; }
-.count-icon.waspada { background: #fef9c3; }
-.count-icon.aman    { background: #dcfce7; }
-
-.count-info { min-width: 0; }
-.count-num {
-  font-family: var(--mono);
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--ink);
-}
-.count-label {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--muted);
-  margin-top: 3px;
-}
-.count-sub {
-  font-size: 10.5px;
-  color: var(--faint);
-  margin-top: 2px;
-}
-
-/* ── TABEL EWS ── */
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px 20px;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.panel-hd {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  flex-shrink: 0;
-}
-.panel-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.panel-title i { color: var(--green-600); font-size: 13px; }
-.panel-count {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--muted);
-  font-family: var(--mono);
-}
-
-.table-wrap {
-  overflow-y: auto;
-  flex: 1;
-}
-
-.ews-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-.ews-table thead {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 2;
 }
-.ews-table th {
-  padding: 10px 14px;
-  text-align: left;
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: var(--muted);
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-.ews-table td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-}
-.ews-table tbody tr:last-child td { border-bottom: none; }
-.ews-table tbody tr:hover { background: var(--surface-2); }
 
-/* Kolom provinsi */
-.prov-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.prov-rank {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  color: var(--faint);
-  margin-right: 8px;
+.ews-hero h1 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #ffffff;
+  margin: 6px 0 6px;
 }
 
-/* Badge status */
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 11.5px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.status-badge .dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.badge-kritis  { background: #fee2e2; color: #991b1b; }
-.badge-kritis .dot  { background: #dc2626; }
-.badge-siaga   { background: #ffedd5; color: #9a3412; }
-.badge-siaga .dot   { background: #ea580c; }
-.badge-waspada { background: #fef9c3; color: #854d0e; }
-.badge-waspada .dot { background: #ca8a04; }
-.badge-aman    { background: #dcfce7; color: #166534; }
-.badge-aman .dot    { background: #16a34a; }
-
-/* Indikator */
-.indikator-text {
-  font-size: 12px;
-  color: var(--ink-2);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.indikator-text i {
-  color: var(--muted);
-  font-size: 11px;
-  flex-shrink: 0;
+.ews-hero p {
+  font-size: 13.5px;
+  color: rgba(209, 250, 229, 0.78);
+  margin: 0;
+  max-width: 680px;
 }
 
-/* Deadline */
-.deadline-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 700;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--ink);
-  white-space: nowrap;
+/* 4-Tier Interactive Summary Cards */
+.ews-tier-card {
+  cursor: pointer;
+  border-width: 1.5px;
+  position: relative;
+  overflow: hidden;
 }
-.deadline-h7  { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
-.deadline-h14 { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
-.deadline-h21 { background: #fef9c3; border-color: #fde047; color: #854d0e; }
 
-/* Loading */
-.loading-placeholder {
+.ews-tier-card::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--tier-color, #10b981);
+}
+
+.ews-tier-card.active-filter {
+  border-color: var(--tier-color, #10b981);
+  box-shadow: 0 0 0 3px var(--tier-ring, rgba(16, 185, 129, 0.22)), var(--panen-shadow);
+  transform: translateY(-2px);
+}
+
+/* Charts + Timeline Grid */
+.ews-analytics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1.25fr);
+  gap: 18px;
+}
+
+.chart-box {
+  position: relative;
+  height: 235px;
+  width: 100%;
+}
+
+/* Realtime Incident Timeline */
+.timeline-list {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 20px;
-  color: var(--faint);
-  font-size: 13px;
-  gap: 10px;
+  gap: 12px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
-.loading-placeholder i { font-size: 24px; }
 
-/* Empty state */
-.empty-state {
+.timeline-item {
+  position: relative;
+  padding: 11px 13px 11px 16px;
+  border-radius: 11px;
+  background: var(--panen-surface-2);
+  border: 1px solid var(--panen-border);
+  border-left: 3px solid var(--item-color, #ef4444);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.timeline-item:hover {
+  transform: translateX(3px);
+  border-color: var(--panen-emerald-500);
+}
+
+.timeline-top {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 60px 20px;
-  color: var(--faint);
-  font-size: 13px;
+  justify-content: space-between;
   gap: 8px;
+  margin-bottom: 4px;
+}
+
+.timeline-time {
+  font-family: var(--panen-mono);
+  font-size: 10.5px;
+  color: var(--panen-muted);
+}
+
+/* Filter Toolbar */
+.ews-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ews-search-wrap {
+  position: relative;
+  min-width: 240px;
+  flex: 0 1 300px;
+}
+
+.ews-search-wrap i {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--panen-muted);
+  font-size: 12px;
+}
+
+.ews-search-wrap .panen-input {
+  padding-left: 32px;
+  height: 36px;
+  font-size: 12.5px;
+}
+
+/* Resilience mini progress bar */
+.resilience-bar-track {
+  width: 78px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--panen-surface-3);
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+.resilience-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s var(--panen-ease);
+}
+
+.deadline-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-family: var(--panen-mono);
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--panen-border);
+  background: var(--panen-surface-2);
+  color: var(--panen-ink);
+}
+.deadline-h7  { background: var(--status-krisis-bg); border-color: var(--status-krisis-border); color: var(--status-krisis-text); }
+.deadline-h14 { background: var(--status-siaga-bg); border-color: var(--status-siaga-border); color: var(--status-siaga-text); }
+.deadline-h21 { background: var(--status-waspada-bg); border-color: var(--status-waspada-border); color: var(--status-waspada-text); }
+
+@media (max-width: 1160px) {
+  .ews-analytics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 780px) {
+  .ews-analytics-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════
-     SIDEBAR
-═══════════════════════════════════════ -->
-<aside class="sidebar">
-  <div class="sidebar-section">
-    <div class="sidebar-section-title">Filter Status</div>
-    <span class="filter-label">Tampilkan</span>
-    <div class="form-group">
-      <select id="filterSelect" onchange="setFilterDropdown(this.value)">
-        <option value="semua">Semua Provinsi</option>
-        <option value="Kritis">Kritis</option>
-        <option value="Siaga">Siaga</option>
-        <option value="Waspada">Waspada</option>
-        <option value="Aman">Aman</option>
-      </select>
-    </div>
-  </div>
-</aside>
-
-<!-- ═══════════════════════════════════════
-     MAIN
-═══════════════════════════════════════ -->
-<main class="main">
-
-  <!-- Header -->
-  <div class="page-header">
+<!-- ═══════════════════════════════════════════════════════════════════
+     COMMAND HEADER BANNER
+     ═══════════════════════════════════════════════════════════════════ -->
+<section class="panen-command-hero ews-hero">
+  <div class="ews-hero-inner">
     <div>
-      <h2>Early Warning System Pangan</h2>
-      <p>Proyeksi kerentanan pangan per provinsi · H-7, H-14, H-21</p>
+      <div style="display:inline-flex;align-items:center;gap:8px;font-family:var(--panen-mono);font-size:11px;font-weight:700;color:#fca5a5;text-transform:uppercase;letter-spacing:0.6px;">
+        <span class="panen-beacon beacon-krisis"></span>
+        <span>Early Warning System · Deteksi Dini 4-Tier + Proyeksi 3 Bulan</span>
+      </div>
+      <h1>Sistem Peringatan Dini Ketahanan &amp; Harga Pangan</h1>
+      <p>
+        Sinkronisasi realtime status <strong>Krisis, Siaga, Waspada, dan Aman</strong> dengan memperhitungkan pangan pokok lokal tiap wilayah (<strong>Sagu Papua/Maluku</strong>, <strong>Jagung NTT</strong>, <strong>Beras</strong>), tekanan inflasi 3 bulan, dan horizon intervensi H-7 hingga H-21.
+      </p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="/peta" class="panen-btn panen-btn-ghost">
+        <i class="fa-solid fa-map-location-dot"></i> Lihat di Peta
+      </a>
+      <a href="/supply-chain" class="panen-btn panen-btn-primary">
+        <i class="fa-solid fa-route"></i> Mitigasi AI Supply Chain MBG
+      </a>
     </div>
   </div>
+</section>
 
-  <!-- Status banner -->
-  <div id="statusBanner"></div>
+<!-- ═══════════════════════════════════════════════════════════════════
+     MAIN EWS DASHBOARD
+     ═══════════════════════════════════════════════════════════════════ -->
+<main class="panen-container" style="display:flex;flex-direction:column;gap:22px;">
 
-  <!-- ── 4 KARTU COUNT ── -->
-  <div class="cards-grid">
-    <div class="count-card">
-      <div class="count-icon kritis">🔴</div>
-      <div class="count-info">
-        <div class="count-num" id="numKritis">—</div>
-        <div class="count-label">Kritis</div>
-        <div class="count-sub">DVI ≥ 0.7</div>
+  <!-- ── 4-TIER INTERACTIVE SUMMARY CARDS ── -->
+  <section class="panen-grid-4">
+    <div class="panen-kpi ews-tier-card panen-reveal" style="--stagger:0;--tier-color:#ef4444;--tier-ring:rgba(239,68,68,0.22);" data-tier-card="Krisis">
+      <div class="panen-kpi-top">
+        <span class="panen-badge panen-badge-krisis"><span class="panen-beacon beacon-krisis"></span> Krisis</span>
+        <span class="panen-mono" style="font-size:11px;color:var(--panen-muted);">H-7 Prioritas</span>
       </div>
-    </div>
-    <div class="count-card">
-      <div class="count-icon siaga">🟠</div>
-      <div class="count-info">
-        <div class="count-num" id="numSiaga">—</div>
-        <div class="count-label">Siaga</div>
-        <div class="count-sub">0.5 ≤ DVI < 0.7</div>
-      </div>
-    </div>
-    <div class="count-card">
-      <div class="count-icon waspada">🟡</div>
-      <div class="count-info">
-        <div class="count-num" id="numWaspada">—</div>
-        <div class="count-label">Waspada</div>
-        <div class="count-sub">0.3 ≤ DVI < 0.5</div>
-      </div>
-    </div>
-    <div class="count-card">
-      <div class="count-icon aman">🟢</div>
-      <div class="count-info">
-        <div class="count-num" id="numAman">—</div>
-        <div class="count-label">Aman</div>
-        <div class="count-sub">DVI < 0.3</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── TABEL ALERT ── -->
-  <div class="panel">
-    <div class="panel-hd">
-      <div class="panel-title">
-        <i class="fa fa-triangle-exclamation"></i>
-        Alert Summary
-      </div>
-      <span class="panel-count" id="tabelCount">Memuat...</span>
+      <div class="panen-kpi-value" id="cntKrisis">—</div>
+      <div class="panen-kpi-label">Provinsi Status Krisis</div>
+      <div class="panen-kpi-sub">Klik untuk filter · Intervensi segera</div>
     </div>
 
-    <div class="table-wrap" id="tableWrap">
-      <div class="loading-placeholder">
-        <i class="fa fa-circle-notch fa-spin" style="color:var(--green-600);"></i>
-        <span>Memuat...</span>
+    <div class="panen-kpi ews-tier-card panen-reveal" style="--stagger:1;--tier-color:#f97316;--tier-ring:rgba(249,115,22,0.22);" data-tier-card="Siaga">
+      <div class="panen-kpi-top">
+        <span class="panen-badge panen-badge-siaga"><span class="panen-beacon beacon-siaga"></span> Siaga</span>
+        <span class="panen-mono" style="font-size:11px;color:var(--panen-muted);">H-14 Buffer</span>
+      </div>
+      <div class="panen-kpi-value" id="cntSiaga">—</div>
+      <div class="panen-kpi-label">Provinsi Status Siaga</div>
+      <div class="panen-kpi-sub">Klik untuk filter · Pre-buy &amp; stok SPPG</div>
+    </div>
+
+    <div class="panen-kpi ews-tier-card panen-reveal" style="--stagger:2;--tier-color:#eab308;--tier-ring:rgba(234,179,8,0.22);" data-tier-card="Waspada">
+      <div class="panen-kpi-top">
+        <span class="panen-badge panen-badge-waspada"><span class="panen-beacon beacon-waspada"></span> Waspada</span>
+        <span class="panen-mono" style="font-size:11px;color:var(--panen-muted);">H-21 Pantau</span>
+      </div>
+      <div class="panen-kpi-value" id="cntWaspada">—</div>
+      <div class="panen-kpi-label">Provinsi Status Waspada</div>
+      <div class="panen-kpi-sub">Klik untuk filter · Monitor lonjakan 3 bln</div>
+    </div>
+
+    <div class="panen-kpi ews-tier-card panen-reveal" style="--stagger:3;--tier-color:#10b981;--tier-ring:rgba(16,185,129,0.22);" data-tier-card="Aman">
+      <div class="panen-kpi-top">
+        <span class="panen-badge panen-badge-aman"><span class="panen-beacon beacon-aman"></span> Aman</span>
+        <span class="panen-mono" style="font-size:11px;color:var(--panen-muted);">Surplus / Stabil</span>
+      </div>
+      <div class="panen-kpi-value" id="cntAman">—</div>
+      <div class="panen-kpi-label">Provinsi Status Aman</div>
+      <div class="panen-kpi-sub">Klik untuk filter · Potensi pemasok MBG</div>
+    </div>
+  </section>
+
+  <!-- ── ANIMATED SEVERITY CHARTS + REALTIME INCIDENT TIMELINE ── -->
+  <section class="ews-analytics-grid">
+    <!-- Severity Doughnut -->
+    <div class="panen-card panen-reveal" style="--stagger:0;">
+      <div class="panen-panel-header">
+        <div>
+          <div class="panen-panel-title"><i class="fa-solid fa-chart-pie"></i> Distribusi Status 4-Tier</div>
+          <div class="panen-panel-subtitle">Evaluasi berbasis pangan pokok lokal</div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="severityDoughnutChart"></canvas>
       </div>
     </div>
-  </div>
+
+    <!-- Top 3-Month Price Spike Warnings Bar Chart -->
+    <div class="panen-card panen-reveal" style="--stagger:1;">
+      <div class="panen-panel-header">
+        <div>
+          <div class="panen-panel-title"><i class="fa-solid fa-arrow-trend-up"></i> Peringatan Lonjakan Harga 3 Bulan</div>
+          <div class="panen-panel-subtitle">Top provinsi dengan proyeksi kenaikan harga tertinggi</div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="spikeBarChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Realtime Incident Timeline -->
+    <div class="panen-card panen-reveal" style="--stagger:2;">
+      <div class="panen-panel-header">
+        <div>
+          <div class="panen-panel-title"><i class="fa-solid fa-wave-square"></i> Timeline Insiden Realtime</div>
+          <div class="panen-panel-subtitle" id="timelineSubtitle">Menunggu telemetry...</div>
+        </div>
+      </div>
+      <div class="timeline-list" id="incidentTimeline">
+        <div class="panen-skeleton panen-skeleton-line" style="height:66px;"></div>
+        <div class="panen-skeleton panen-skeleton-line" style="height:66px;"></div>
+        <div class="panen-skeleton panen-skeleton-line" style="height:66px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FULL EWS MATRIX TABLE ── -->
+  <section class="panen-card panen-reveal">
+    <div class="panen-panel-header">
+      <div>
+        <div class="panen-panel-title">
+          <i class="fa-solid fa-table-list"></i>
+          <span>Matriks Peringatan Dini 38 Provinsi</span>
+        </div>
+        <div class="panen-panel-subtitle">Menggabungkan ketahanan pangan lokal, lonjakan harga 3 bulan, dan proyeksi horizon EWS</div>
+      </div>
+      <span class="panen-mono" id="tableCountBadge" style="font-size:12px;font-weight:700;color:var(--panen-muted);">Memuat...</span>
+    </div>
+
+    <!-- Filter Pills & Search -->
+    <div class="ews-toolbar">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div class="panen-pills" id="tierFilterPills">
+          <button type="button" class="panen-pill active" data-tier="all">Semua</button>
+          <button type="button" class="panen-pill" data-tier="Krisis"><span class="panen-beacon beacon-krisis"></span> Krisis</button>
+          <button type="button" class="panen-pill" data-tier="Siaga"><span class="panen-beacon beacon-siaga"></span> Siaga</button>
+          <button type="button" class="panen-pill" data-tier="Waspada"><span class="panen-beacon beacon-waspada"></span> Waspada</button>
+          <button type="button" class="panen-pill" data-tier="Aman"><span class="panen-beacon beacon-aman"></span> Aman</button>
+        </div>
+        <div class="panen-pills" id="stapleFilterPills">
+          <button type="button" class="panen-pill active" data-staple="all">Semua Pangan</button>
+          <button type="button" class="panen-pill" data-staple="sagu">Sagu (Papua/Maluku)</button>
+          <button type="button" class="panen-pill" data-staple="jagung">Jagung (NTT/Gorontalo)</button>
+          <button type="button" class="panen-pill" data-staple="beras">Beras</button>
+        </div>
+      </div>
+      <div class="ews-search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="ewsSearchInput" class="panen-input" placeholder="Cari provinsi atau komoditas...">
+      </div>
+    </div>
+
+    <div class="panen-table-wrap" style="max-height:540px;overflow-y:auto;">
+      <table class="panen-table">
+        <thead>
+          <tr>
+            <th>Provinsi</th>
+            <th>Status 4-Tier</th>
+            <th>Pangan Pokok Lokal</th>
+            <th>Skor Ketahanan</th>
+            <th>Peringatan Harga 3 Bln &amp; Indikator</th>
+            <th>Deadline</th>
+            <th style="text-align:right;">Aksi Cepat</th>
+          </tr>
+        </thead>
+        <tbody id="ewsTableBody">
+          <tr>
+            <td colspan="7" style="padding:36px;text-align:center;color:var(--panen-muted);">
+              <i class="fa-solid fa-circle-notch fa-spin" style="margin-right:8px;color:var(--panen-emerald-500);"></i>
+              Memuat data Early Warning System...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
 </main>
 
 <script>
-const API = '';
+(function () {
+  'use strict';
 
-let allData   = [];
-let activeFilter = 'semua';
-
-const STATUS_ORDER = ['Kritis', 'Siaga', 'Waspada', 'Aman'];
-
-function badgeClass(level) {
-  const map = { 'Kritis': 'kritis', 'Siaga': 'siaga', 'Waspada': 'waspada', 'Aman': 'aman' };
-  return map[level] || 'aman';
-}
-
-function deadlineClass(dl) {
-  if (dl === 'H-7')  return 'deadline-h7';
-  if (dl === 'H-14') return 'deadline-h14';
-  return 'deadline-h21';
-}
-
-function indikatorIcon(indikator) {
-  if (!indikator) return 'fa fa-circle-info';
-  // Handle array atau string
-  const s = (Array.isArray(indikator) ? indikator[0] : indikator).toLowerCase();
-  if (s.includes('harga') || s.includes('cabai') || s.includes('ayam') || s.includes('sapi') || s.includes('telur'))
-    return 'fa fa-tag';
-  if (s.includes('curah') || s.includes('hujan'))
-    return 'fa fa-cloud-rain';
-  if (s.includes('ncpr') || s.includes('stok') || s.includes('supply'))
-    return 'fa fa-box';
-  return 'fa fa-circle-info';
-}
-
-function showBanner(msg, type='info') {
-  const b = document.getElementById('statusBanner');
-  const styles = {
-    info:    'background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;',
-    error:   'background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;',
-    success: 'background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;',
+  const EWS_STATE = {
+    rows: [],
+    tierFilter: 'all',
+    stapleFilter: 'all',
+    search: '',
+    doughnutChart: null,
+    spikeChart: null,
   };
-  b.style.cssText = (styles[type]||styles.info) + 'display:block;border-radius:9px;padding:10px 16px;font-size:12.5px;font-weight:500;';
-  b.innerHTML = msg;
-  if (type === 'success') setTimeout(() => { b.style.display='none'; }, 3000);
-}
 
-function updateCounts(data) {
-  const counts = { Kritis: 0, Siaga: 0, Waspada: 0, Aman: 0 };
-  data.forEach(d => { if (counts[d.level] !== undefined) counts[d.level]++; });
-
-  document.getElementById('numKritis').textContent  = counts.Kritis;
-  document.getElementById('numSiaga').textContent   = counts.Siaga;
-  document.getElementById('numWaspada').textContent = counts.Waspada;
-  document.getElementById('numAman').textContent    = counts.Aman;
-
-
-}
-
-function renderTable(data) {
-  const filtered = activeFilter === 'semua'
-    ? data
-    : data.filter(d => d.level === activeFilter);
-
-  const filterLabel = activeFilter === 'semua' ? '' : ' · ' + activeFilter;
-  document.getElementById('tabelCount').textContent = `${filtered.length} provinsi${filterLabel}`;
-
-  if (filtered.length === 0) {
-    document.getElementById('tableWrap').innerHTML = `
-      <div class="empty-state">
-        <i class="fa fa-circle-check" style="font-size:28px;color:var(--green-500);"></i>
-        <span>Tidak ada provinsi dengan status <strong>${activeFilter}</strong></span>
-      </div>`;
-    return;
+  // Read initial ?tier= param if linked from utama.html
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialTier = urlParams.get('tier');
+  if (initialTier && ['Krisis', 'Siaga', 'Waspada', 'Aman'].includes(initialTier)) {
+    EWS_STATE.tierFilter = initialTier;
   }
 
-  const rows = filtered.map((d, i) => {
-    const bc  = badgeClass(d.level);
-    const dc  = deadlineClass(d.deadline);
-    const ic  = indikatorIcon(d.indikator);
-    return `
-      <tr>
-        <td>
-          <span class="prov-rank">${String(i+1).padStart(2,'0')}</span>
-          <span class="prov-name">${d.provinsi}</span>
-        </td>
-        <td>
-          <span class="status-badge badge-${bc}">
-            <span class="dot"></span>
-            ${d.level}
-          </span>
-        </td>
-        <td>
-          ${Array.isArray(d.indikator)
-            ? d.indikator.map((ind, idx) => `
-              <div class="indikator-text" style="${idx > 0 ? 'margin-top:4px;opacity:' + (idx === 1 ? '0.75' : '0.5') : ''}">
-                <i class="${indikatorIcon(ind)}"></i>
-                ${ind}
-              </div>`).join('')
-            : `<div class="indikator-text"><i class="${ic}"></i>${d.indikator || '—'}</div>`
-          }
-        </td>
-        <td>
-          <span class="deadline-badge ${dc}">
-            <i class="fa fa-clock" style="font-size:10px;"></i>
-            ${d.deadline}
-          </span>
-        </td>
-      </tr>`;
-  }).join('');
+  function normKey(str) {
+    return String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
 
-  document.getElementById('tableWrap').innerHTML = `
-    <table class="ews-table">
-      <thead>
+  function getDeadlineForRow(row) {
+    if (row.horizonDeadline) return row.horizonDeadline;
+    if (row.status === 'Krisis') return 'H-7';
+    if (row.status === 'Siaga') return 'H-14';
+    if (row.status === 'Waspada') return 'H-21';
+    return 'Stabil';
+  }
+
+  function deadlineClass(dl) {
+    if (dl === 'H-7') return 'deadline-h7';
+    if (dl === 'H-14') return 'deadline-h14';
+    if (dl === 'H-21') return 'deadline-h21';
+    return '';
+  }
+
+  function syncFilterUI() {
+    document.querySelectorAll('#tierFilterPills .panen-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tier === EWS_STATE.tierFilter);
+    });
+    document.querySelectorAll('[data-tier-card]').forEach(card => {
+      card.classList.toggle('active-filter', card.dataset.tierCard === EWS_STATE.tierFilter);
+    });
+    document.querySelectorAll('#stapleFilterPills .panen-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.staple === EWS_STATE.stapleFilter);
+    });
+  }
+
+  function renderSummaryCards() {
+    const counts = { Krisis: 0, Siaga: 0, Waspada: 0, Aman: 0 };
+    EWS_STATE.rows.forEach(r => { counts[r.status] = (counts[r.status] || 0) + 1; });
+    PanenUI.animateNumber('#cntKrisis', counts.Krisis);
+    PanenUI.animateNumber('#cntSiaga', counts.Siaga);
+    PanenUI.animateNumber('#cntWaspada', counts.Waspada);
+    PanenUI.animateNumber('#cntAman', counts.Aman);
+    renderCharts(counts);
+  }
+
+  function getChartColors() {
+    const isDark = PanenUI.getTheme() === 'dark';
+    return {
+      text: isDark ? '#bae6d0' : '#294234',
+      muted: isDark ? '#7da792' : '#597364',
+      grid: isDark ? 'rgba(52, 211, 153, 0.12)' : 'rgba(12, 29, 20, 0.08)',
+    };
+  }
+
+  function renderCharts(counts) {
+    const colors = getChartColors();
+
+    // 1. Severity Doughnut Chart
+    const dCtx = document.getElementById('severityDoughnutChart')?.getContext('2d');
+    if (dCtx) {
+      if (EWS_STATE.doughnutChart) EWS_STATE.doughnutChart.destroy();
+      EWS_STATE.doughnutChart = new Chart(dCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Krisis', 'Siaga', 'Waspada', 'Aman'],
+          datasets: [{
+            data: [counts.Krisis, counts.Siaga, counts.Waspada, counts.Aman],
+            backgroundColor: ['#ef4444', '#f97316', '#eab308', '#10b981'],
+            borderWidth: 2,
+            borderColor: PanenUI.getTheme() === 'dark' ? '#0a1b14' : '#ffffff',
+            hoverOffset: 6,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: colors.text, font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' }, boxWidth: 10, padding: 12 },
+            },
+          },
+        },
+      });
+    }
+
+    // 2. Top 7 Provinces by 3-Month Price Spike Warning
+    const bCtx = document.getElementById('spikeBarChart')?.getContext('2d');
+    if (bCtx && EWS_STATE.rows.length) {
+      const topSpike = [...EWS_STATE.rows]
+        .sort((a, b) => (b.top_volatile_pct || 0) - (a.top_volatile_pct || 0))
+        .slice(0, 7);
+
+      if (EWS_STATE.spikeChart) EWS_STATE.spikeChart.destroy();
+      EWS_STATE.spikeChart = new Chart(bCtx, {
+        type: 'bar',
+        data: {
+          labels: topSpike.map(r => r.province.length > 16 ? r.province.slice(0, 15) + '…' : r.province),
+          datasets: [{
+            label: 'Proyeksi Lonjakan 3 Bln (%)',
+            data: topSpike.map(r => Number((r.top_volatile_pct || 0).toFixed(1))),
+            backgroundColor: topSpike.map(r => PanenUI.getStatusMeta(r.status).color),
+            borderRadius: 6,
+            maxBarThickness: 20,
+          }],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const row = topSpike[ctx.dataIndex];
+                  return ` ${row.top_volatile_commodity || 'Komoditas'}: +${ctx.raw}% (3 Bln)`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: {
+              grid: { color: colors.grid },
+              ticks: { color: colors.muted, font: { family: 'JetBrains Mono', size: 10 }, callback: v => `+${v}%` },
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: colors.text, font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' } },
+            },
+          },
+        },
+      });
+    }
+  }
+
+  function renderTimeline(overview) {
+    const el = document.getElementById('incidentTimeline');
+    const sub = document.getElementById('timelineSubtitle');
+    if (!el || !overview) return;
+
+    if (sub) sub.textContent = `Live sync ${overview.server_time_wib || PanenUI.formatClockWIB()}`;
+
+    const alerts = Array.isArray(overview.alerts) ? overview.alerts : [];
+    if (!alerts.length) {
+      el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--panen-muted);font-size:12.5px;">Belum ada insiden baru yang tercatat.</div>`;
+      return;
+    }
+
+    el.innerHTML = alerts.map(a => {
+      const m = PanenUI.getStatusMeta(a.tier || a.status);
+      const enc = encodeURIComponent(a.province || '');
+      return `
+        <div class="timeline-item" style="--item-color:${m.color};">
+          <div class="timeline-top">
+            <strong style="font-size:12.5px;color:var(--panen-ink);">${a.province}</strong>
+            <span class="timeline-time">${a.timestamp_wib || overview.server_time_wib || ''}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+            ${PanenUI.statusBadgeHTML(m.key, { pulse: false })}
+            <span class="panen-badge panen-badge-staple" style="font-size:10px;">${a.primary_staple || 'Beras'}</span>
+            ${typeof a.forecast_3m_pct === 'number'
+              ? `<span class="panen-kpi-delta up" style="font-size:10px;">${a.price_spike_commodity || 'Harga'} ${PanenUI.formatPercent(a.forecast_3m_pct)}</span>`
+              : ''}
+          </div>
+          <div style="font-size:11.5px;color:var(--panen-muted);line-height:1.45;margin-bottom:7px;">${a.reason || a.title || ''}</div>
+          <div style="display:flex;gap:6px;">
+            <a href="/peta?province=${enc}" class="panen-btn panen-btn-sm panen-btn-outline" style="padding:3px 8px;font-size:10.5px;">Buka Peta</a>
+            <a href="/supply-chain?province=${enc}" class="panen-btn panen-btn-sm panen-btn-primary" style="padding:3px 8px;font-size:10.5px;">Mitigasi MBG</a>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('ewsTableBody');
+    const badge = document.getElementById('tableCountBadge');
+    if (!tbody) return;
+
+    const q = EWS_STATE.search.trim().toLowerCase();
+    const filtered = EWS_STATE.rows.filter(r => {
+      if (EWS_STATE.tierFilter !== 'all' && r.status !== EWS_STATE.tierFilter) return false;
+      if (EWS_STATE.stapleFilter !== 'all' && r.staple_group !== EWS_STATE.stapleFilter) return false;
+      if (q) {
+        const hay = `${r.province} ${r.primary_staple} ${r.top_volatile_commodity} ${r.explanation}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (badge) badge.textContent = `${filtered.length} dari ${EWS_STATE.rows.length} provinsi`;
+
+    if (!filtered.length) {
+      tbody.innerHTML = `
         <tr>
-          <th>Provinsi</th>
-          <th>Level</th>
-          <th>Indikator</th>
-          <th>Deadline Intervensi</th>
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>`;
-}
+          <td colspan="7" style="padding:40px;text-align:center;color:var(--panen-muted);">
+            <i class="fa-solid fa-circle-check" style="font-size:22px;color:var(--panen-emerald-500);display:block;margin-bottom:8px;"></i>
+            Tidak ada provinsi yang cocok dengan filter saat ini.
+          </td>
+        </tr>`;
+      return;
+    }
 
-function setFilterDropdown(status) {
-  activeFilter = status;
-  renderTable(allData);
-}
+    tbody.innerHTML = filtered.map((r, idx) => {
+      const m = PanenUI.getStatusMeta(r.status);
+      const dl = getDeadlineForRow(r);
+      const score = Math.round(r.resilience_score || 0);
+      const enc = encodeURIComponent(r.province);
+      const spikePct = Number(r.top_volatile_pct || 0);
+      const horizonNote = r.horizonIndicators && r.horizonIndicators.length
+        ? `<div style="font-size:11px;color:var(--panen-faint);margin-top:3px;"><i class="fa-solid fa-satellite" style="margin-right:4px;"></i>${r.horizonIndicators[0]}</div>`
+        : '';
 
-async function loadEWS() {
-  try {
-    const res = await fetch(`${API}/api/ews-horizon`);
-    if (!res.ok) throw new Error('Gagal mengambil data EWS');
-    const json = await res.json();
-    if (json.status !== 'success') throw new Error(json.message);
-
-    // Konversi object ke array, sort by level
-    allData = Object.entries(json.data).map(([prov, val]) => ({
-      provinsi:  prov,
-      level:     val.level,
-      indikator: val.indikator,
-      deadline:  val.deadline,
-      dvi_h7:    val.h7?.dvi,
-      dvi_h14:   val.h14?.dvi,
-      dvi_h21:   val.h21?.dvi,
-    })).sort((a, b) =>
-      STATUS_ORDER.indexOf(a.level) - STATUS_ORDER.indexOf(b.level)
-    );
-
-    updateCounts(allData);
-    renderTable(allData);
-    showBanner(`✅ Data EWS berhasil dimuat · ${allData.length} provinsi`, 'success');
-
-  } catch(e) {
-    document.getElementById('tableWrap').innerHTML = `
-      <div class="loading-placeholder">
-        <i class="fa fa-circle-exclamation" style="color:var(--red);"></i>
-        <span>Gagal memuat data: ${e.message}</span>
-      </div>`;
-    showBanner(`Gagal memuat EWS: ${e.message}`, 'error');
+      return `
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="panen-mono" style="font-size:11px;color:var(--panen-faint);">${String(idx + 1).padStart(2, '0')}</span>
+              <div>
+                <div style="font-weight:800;color:var(--panen-ink);">${r.province}</div>
+                <div style="font-size:11px;color:var(--panen-muted);">${r.island || 'Indonesia'} · ${r.kabupaten_count || '—'} kab/kota</div>
+              </div>
+            </div>
+          </td>
+          <td>${PanenUI.statusBadgeHTML(r.status)}</td>
+          <td>
+            <span class="panen-badge panen-badge-staple">${r.primary_staple}</span>
+            <div class="panen-mono" style="font-size:11px;color:var(--panen-muted);margin-top:4px;">
+              ${r.primary_staple_price ? PanenUI.formatRupiah(r.primary_staple_price) + '/kg' : '—'}
+              <span style="color:${(r.primary_staple_forecast_3m_pct || 0) >= 5 ? 'var(--status-krisis)' : 'var(--panen-emerald-600)'};">
+                (${PanenUI.formatPercent(r.primary_staple_forecast_3m_pct || 0)})
+              </span>
+            </div>
+          </td>
+          <td>
+            <span class="panen-mono" style="font-weight:800;font-size:13px;">${score}</span><span style="font-size:11px;color:var(--panen-muted);">/100</span>
+            <div class="resilience-bar-track">
+              <div class="resilience-bar-fill" style="width:${score}%;background:${m.color};"></div>
+            </div>
+          </td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="panen-kpi-delta ${spikePct >= 8 ? 'up' : (spikePct >= 4 ? 'warn' : 'neutral')}">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+                ${r.top_volatile_commodity || r.primary_staple} ${PanenUI.formatPercent(spikePct)} (3B)
+              </span>
+            </div>
+            <div style="font-size:11.5px;color:var(--panen-muted);margin-top:4px;max-width:340px;line-height:1.4;">
+              ${r.explanation || 'Pemantauan rutin ketersediaan pangan lokal &amp; harga pasar.'}
+            </div>
+            ${horizonNote}
+          </td>
+          <td>
+            <span class="deadline-chip ${deadlineClass(dl)}">
+              <i class="fa-regular fa-clock"></i> ${dl}
+            </span>
+          </td>
+          <td style="text-align:right;white-space:nowrap;">
+            <a href="/peta?province=${enc}" class="panen-btn panen-btn-sm panen-btn-outline" title="Fokus di Peta Ketahanan">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </a>
+            <a href="/prediksi?region=${enc}" class="panen-btn panen-btn-sm panen-btn-outline" title="Lihat Prediksi 3 Bulan">
+              <i class="fa-solid fa-chart-line"></i>
+            </a>
+            <a href="/supply-chain?province=${enc}" class="panen-btn panen-btn-sm panen-btn-primary" title="Mitigasi via AI Supply Chain MBG">
+              <i class="fa-solid fa-route"></i> MBG
+            </a>
+          </td>
+        </tr>`;
+    }).join('');
   }
-}
 
-// Auto-load saat halaman dibuka
-loadEWS();
+  async function loadAllEWSData() {
+    try {
+      const [regRes, horRes] = await Promise.all([
+        fetch('/api/staples/regions?include_kabupaten=0'),
+        fetch('/api/ews-horizon').catch(() => null),
+      ]);
+
+      const regJson = regRes.ok ? await regRes.json() : { provinces: [] };
+      const horJson = (horRes && horRes.ok) ? await horRes.json() : { data: {} };
+
+      // Build lookup for legacy /api/ews-horizon details
+      const horMap = new Map();
+      if (horJson && horJson.data) {
+        Object.entries(horJson.data).forEach(([prov, val]) => {
+          horMap.set(normKey(prov), val);
+        });
+      }
+
+      const provinces = Array.isArray(regJson.provinces) ? regJson.provinces : [];
+      EWS_STATE.rows = provinces.map(p => {
+        const h = horMap.get(normKey(p.province)) || null;
+        const st = PanenUI.normalizeStatus(p.status);
+        const inds = h && h.indikator
+          ? (Array.isArray(h.indikator) ? h.indikator : [h.indikator])
+          : [];
+        return Object.assign({}, p, {
+          status: st,
+          horizonDeadline: h ? h.deadline : null,
+          horizonIndicators: inds,
+        });
+      }).sort((a, b) => {
+        const rDiff = PanenUI.getStatusMeta(a.status).rank - PanenUI.getStatusMeta(b.status).rank;
+        if (rDiff !== 0) return rDiff;
+        return (a.resilience_score || 0) - (b.resilience_score || 0);
+      });
+
+      syncFilterUI();
+      renderSummaryCards();
+      renderTable();
+    } catch (err) {
+      console.error('Gagal memuat EWS:', err);
+      PanenUI.toast('Gagal memuat data EWS: ' + err.message, 'error');
+    }
+  }
+
+  // Wire filter pills, cards, search, and theme refresh
+  document.querySelectorAll('#tierFilterPills .panen-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      EWS_STATE.tierFilter = btn.dataset.tier;
+      syncFilterUI();
+      renderTable();
+    });
+  });
+
+  document.querySelectorAll('[data-tier-card]').forEach(card => {
+    card.addEventListener('click', () => {
+      const target = card.dataset.tierCard;
+      EWS_STATE.tierFilter = EWS_STATE.tierFilter === target ? 'all' : target;
+      syncFilterUI();
+      renderTable();
+    });
+  });
+
+  document.querySelectorAll('#stapleFilterPills .panen-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      EWS_STATE.stapleFilter = btn.dataset.staple;
+      syncFilterUI();
+      renderTable();
+    });
+  });
+
+  document.getElementById('ewsSearchInput')?.addEventListener('input', (e) => {
+    EWS_STATE.search = e.target.value;
+    renderTable();
+  });
+
+  window.addEventListener('panen:theme', () => {
+    if (EWS_STATE.rows.length) renderSummaryCards();
+  });
+
+  // Boot shared shell + realtime telemetry
+  PanenUI.initShell('ews', {
+    fullBleed: false,
+    showTicker: true,
+    pollIntervalMs: 15000,
+    onRealtimeUpdate: (data) => renderTimeline(data),
+  });
+
+  loadAllEWSData();
+})();
 </script>
 </body>
 </html>

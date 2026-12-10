@@ -6,6 +6,12 @@
     "directory": "./cf-public",
     "binding": "ASSETS",
     "run_worker_first": [
+      "/",
+      "/peta",
+      "/prediksi",
+      "/ews",
+      "/supply-chain",
+      "/supply_chain.html",
       "/api/*",
       "/admin",
       "/admin/*",

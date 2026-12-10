@@ -11,6 +11,7 @@ kali ada push atau upload/hapus CSV dari panel admin, atau bisa dijalankan manua
     python build_supabase_cache.py
 """
 
+import importlib.util
 import json
 import os
 import re
@@ -20,7 +21,6 @@ import time
 from datetime import datetime, timezone
 
 import numpy as np
-import pandas as pd
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -28,6 +28,15 @@ load_dotenv()
 # Pastikan working directory = folder script ini
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 os.chdir(BASE_DIR)
+
+_HAS_PANDAS = importlib.util.find_spec("pandas") is not None
+if _HAS_PANDAS:
+    import pandas as pd
+else:
+    pd = None
+
+import regional_staples  # noqa: E402
+import supply_chain_ai  # noqa: E402
 
 # Cegah background thread precompute_all() milik backend.py berjalan paralel saat import
 _orig_thread_start = threading.Thread.start
@@ -48,7 +57,7 @@ def _json_bytes(obj) -> bytes:
         if isinstance(v, (np.floating, float)):
             f = float(v)
             return None if (np.isnan(f) or np.isinf(f)) else round(f, 4)
-        if pd.isna(v):
+        if pd is not None and pd.isna(v):
             return None
         return v
 
@@ -284,9 +293,42 @@ def build_admin_status():
     }
 
 
+def build_extended_caches(save_root: bool = True):
+    """Hitung & simpan cache pangan lokal 38 provinsi, realtime telemetry, dan AI Supply Chain MBG."""
+    staples_bundle, realtime_base = regional_staples.build_all_caches(BASE_DIR, save_to_disk=save_root)
+    supply_chain_net = supply_chain_ai.build_cache(BASE_DIR, save_to_disk=save_root)
+    print(
+        f"  - regional_staples: {len(staples_bundle['provinces'])} provinsi, "
+        f"{len(staples_bundle['kabupaten_map'])} kabupaten, {len(staples_bundle['commodities_list'])} komoditas"
+    )
+    print(
+        f"  - supply_chain_ai:  {len(supply_chain_net['nodes'])} node, "
+        f"{len(supply_chain_net['routes'])} rute, {len(supply_chain_net['recommendations'])} rekomendasi"
+    )
+    return staples_bundle, realtime_base, supply_chain_net
+
+
 def main():
     local_only = "--local-only" in sys.argv
     t0 = time.time()
+
+    if not getattr(backend, "_HAS_FULL_ML_STACK", False) or pd is None:
+        print("=== [Mode Ringan] Menghitung cache Regional Staples, Realtime & AI Supply Chain MBG ===")
+        staples_bundle, realtime_base, supply_chain_net = build_extended_caches(save_root=True)
+        ext_payloads = {
+            "cache/staple_prices_forecast.json": staples_bundle,
+            "cache/realtime_data.json": realtime_base,
+            "cache/supply_chain_mbg.json": supply_chain_net,
+        }
+        for remote_path, obj in ext_payloads.items():
+            raw = _json_bytes(obj)
+            out_path = os.path.join(BASE_DIR, "local_cache_preview", remote_path)
+            os.makedirs(os.path.dirname(out_path), exist_ok=True)
+            with open(out_path, "wb") as f_out:
+                f_out.write(raw)
+            print(f"  [local] {remote_path} ({len(raw)/1024:.1f} KB)")
+        print(f"SELESAI (mode ringan) dalam {time.time() - t0:.1f} detik!")
+        return
 
     if not local_only and not backend.get_supabase():
         print("ERROR: SUPABASE_URL dan SUPABASE_KEY wajib diisi di environment / .env!")
@@ -376,6 +418,9 @@ def main():
         "version": int(time.time()),
     }
 
+    print("=== [7/8] Menghitung Regional Staples 3 Bln, Realtime & AI Supply Chain MBG ===")
+    staples_bundle, realtime_base, supply_chain_net = build_extended_caches(save_root=True)
+
     payloads = {
         "cache/model_info.json": model_info,
         "cache/metrics.json": metrics,
@@ -387,9 +432,12 @@ def main():
         "cache/fsva_data.json": fsva_data,
         "cache/admin_status.json": admin_status,
         "cache/version.json": version_info,
+        "cache/staple_prices_forecast.json": staples_bundle,
+        "cache/realtime_data.json": realtime_base,
+        "cache/supply_chain_mbg.json": supply_chain_net,
     }
 
-    print("=== [7/7] Mengunggah cache JSON ke Supabase Storage ===")
+    print("=== [8/8] Mengunggah cache JSON ke Supabase Storage ===")
     for remote_path, obj in payloads.items():
         raw = _json_bytes(obj)
         size_kb = len(raw) / 1024

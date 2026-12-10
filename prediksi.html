@@ -3,404 +3,772 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prediksi Harga Pangan — PANEN-AI</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<title>Harga Pangan Pokok &amp; Prediksi 3 Bulan — PANEN-AI</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/assets/panen-ui.css">
+<script src="/assets/panen-ui.js"></script>
 
 <style>
-/* ═══════════════════════════════════════
-   TOKENS — sama dengan utama.html
-═══════════════════════════════════════ */
-:root {
-  --bg:        #f4f6f3;
-  --surface:   #ffffff;
-  --surface-2: #f8faf7;
-  --border:    #e3e8e1;
-  --border-2:  #d0d9ce;
+/* ═══════════════════════════════════════════════════════════════════════
+   PREDIKSI.HTML — Regional Staple Food Prices & 3-Month Forecast Styles
+   Aligned 100% with /assets/panen-ui.css design tokens (Light & Dark)
+   ═══════════════════════════════════════════════════════════════════════ */
 
-  --nav-bg:    #0d2818;
-
-  --green-900: #0d2818;
-  --green-800: #14532d;
-  --green-700: #166534;
-  --green-600: #16a34a;
-  --green-500: #22c55e;
-  --green-400: #4ade80;
-  --green-300: #86efac;
-  --green-100: #dcfce7;
-  --green-50:  #f0fdf4;
-
-  --ink:       #111c13;
-  --ink-2:     #344a2f;
-  --muted:     #6b7f66;
-  --faint:     #a8b9a3;
-
-  --red:       #dc2626;
-  --amber:     #d97706;
-  --blue:      #2563eb;
-  --orange:    #ea580c;
-
-  --radius:    14px;
-  --radius-sm: 9px;
-
-  --font:      'Plus Jakarta Sans', sans-serif;
-  --mono:      'JetBrains Mono', monospace;
-
-  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
-  --shadow:    0 4px 16px rgba(0,0,0,0.08);
-  --sidebar-w: 260px;
+.forecast-hero {
+  border-radius: var(--panen-radius-lg);
+  padding: 26px 28px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  box-shadow: var(--panen-shadow-lg);
+  position: relative;
 }
 
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html, body { height:100%; overflow:hidden; }
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--ink);
-  display: flex;
+.forecast-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+  gap: 22px;
+  align-items: start;
 }
 
-::-webkit-scrollbar { width:5px; height:5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border-2); border-radius:10px; }
-
-/* ═══════════════════════════════════════
-   SIDEBAR
-═══════════════════════════════════════ */
-.sidebar {
-  width: var(--sidebar-w);
-  background: var(--nav-bg);
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  height: 100vh;
-  overflow-y: auto;
-  position: fixed;
-  top: 0; left: 0; bottom: 0;
-  z-index: 100;
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  color: #6ee7b7;
+  font-family: var(--panen-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
 }
 
-.sidebar-logo {
-  padding: 22px 20px 18px;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+.forecast-hero h1 {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 31px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.6px;
+  color: #ffffff;
+}
+
+.forecast-hero h1 span {
+  color: #34d399;
+}
+
+.hero-desc {
+  margin: 10px 0 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(236, 253, 245, 0.78);
+  max-width: 680px;
+}
+
+.region-staple-banner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-}
-.logo-mark {
-  width: 34px; height: 34px;
-  background: var(--green-600);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px;
-  flex-shrink: 0;
-}
-.logo-text .logo-name {
-  font-size: 14px;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.3px;
-}
-.logo-text .logo-sub {
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: var(--green-400);
-  text-transform: uppercase;
-  margin-top: 1px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  margin-bottom: 14px;
 }
 
-.sidebar-section {
-  padding: 18px 16px 0;
-}
-.sidebar-section-title {
-  font-size: 9.5px;
-  font-weight: 700;
-  color: var(--green-600);
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-  padding: 0 4px;
-}
-
-/* Form controls */
-.form-group { margin-bottom: 14px; }
-.form-group label {
-  display: block;
+.region-staple-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
   font-size: 11.5px;
-  font-weight: 600;
-  color: var(--green-300);
-  margin-bottom: 6px;
-  padding: 0 4px;
+  font-weight: 800;
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.32);
 }
-.form-group select {
-  width: 100%;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 8px;
-  color: #fff;
-  padding: 9px 32px 9px 12px;
-  font-family: var(--font);
-  font-size: 12.5px;
-  cursor: pointer;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2386efac' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  transition: border-color .2s;
-}
-.form-group select:focus { outline: none; border-color: var(--green-500); }
-.form-group select option { background: var(--green-900); }
 
-/* Horizon slider */
-.horizon-row {
+.region-staple-note {
+  font-size: 12.5px;
+  color: #d1fae5;
+  line-height: 1.45;
+  flex: 1;
+  min-width: 220px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Regional Control Box inside Hero */
+.hero-control-box {
+  background: rgba(6, 24, 16, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  border-radius: var(--panen-radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.control-label {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #6ee7b7;
   margin-bottom: 6px;
 }
-.horizon-val {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--green-400);
-}
-input[type=range] {
+
+.hero-select {
   width: 100%;
-  -webkit-appearance: none;
-  height: 4px;
-  border-radius: 4px;
-  background: rgba(255,255,255,0.12);
-  cursor: pointer;
-}
-input[type=range]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 16px; height: 16px;
-  border-radius: 50%;
-  background: var(--green-500);
-  border: 2px solid var(--green-900);
-  box-shadow: 0 0 0 3px rgba(34,197,94,0.25);
-}
-.range-hints {
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  color: rgba(255,255,255,0.25);
-  margin-top: 4px;
-  padding: 0 2px;
-}
-
-/* Top N pills */
-.topn-row {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.topn-pill {
-  padding: 5px 12px;
-  border-radius: 20px;
-  border: 1px solid rgba(255,255,255,0.15);
-  background: transparent;
-  color: rgba(255,255,255,0.5);
-  font-family: var(--font);
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all .2s;
-}
-.topn-pill:hover { border-color: var(--green-400); color: var(--green-400); }
-.topn-pill.active { background: var(--green-600); border-color: var(--green-600); color: #fff; }
-
-/* Btn predict */
-.btn-predict {
-  margin: 16px 16px 0;
-  width: calc(100% - 32px);
-  background: var(--green-600);
-  color: #fff;
-  border: none;
-  padding: 12px;
+  padding: 10px 34px 10px 13px;
   border-radius: 10px;
-  font-family: var(--font);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  background: rgba(11, 38, 25, 0.92);
+  color: #ffffff;
+  font-family: var(--panen-font);
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2334d399' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-select:focus {
+  outline: none;
+  border-color: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.24);
+}
+
+.hero-select option {
+  background: #061810;
+  color: #ecfdf5;
+}
+
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #d1fae5;
+  font-family: var(--panen-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s var(--panen-ease);
+}
+
+.preset-chip:hover {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: #34d399;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.preset-chip.active {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-color: #34d399;
+  color: #ffffff;
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.35);
+}
+
+.preset-chip .chip-tag {
+  font-family: var(--panen-mono);
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.24);
+  color: #a7f3d0;
+}
+
+.weight-strip {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: background .2s, transform .15s;
-}
-.btn-predict:hover { background: var(--green-500); transform: translateY(-1px); }
-.btn-predict:active { transform: translateY(0); }
-.btn-predict:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-
-.sidebar-footer {
-  margin-top: auto;
-  padding: 16px;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  font-size: 10.5px;
-  color: rgba(255,255,255,0.18);
-  text-align: center;
-  font-family: var(--mono);
-}
-
-/* ═══════════════════════════════════════
-   MAIN CONTENT
-═══════════════════════════════════════ */
-.main {
-  margin-left: var(--sidebar-w);
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  overflow-y: auto;
-  padding: 24px 28px;
-  gap: 20px;
-  min-width: 0;
-}
-
-/* Page header */
-.page-header {
-  display: flex;
-  align-items: flex-start;
   justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
   flex-wrap: wrap;
-  gap: 10px;
 }
-.page-header h2 {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--ink);
-  letter-spacing: -0.4px;
+
+.weight-strip-label {
+  font-size: 11.5px;
+  color: rgba(209, 250, 229, 0.8);
+  font-weight: 600;
 }
-.page-header p {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 3px;
+
+.weight-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
 }
-.header-badge {
+
+.weight-btn {
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  background: rgba(255, 255, 255, 0.05);
+  color: #a7f3d0;
+  font-family: var(--panen-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.weight-btn:hover { border-color: #34d399; color: #fff; }
+.weight-btn.active { background: #10b981; border-color: #34d399; color: #05140d; }
+
+/* ── KPI ROW ── */
+.kpi-strip {
+  margin-bottom: 20px;
+}
+
+.kpi-clickable {
+  cursor: pointer;
+}
+
+.kpi-primary-border {
+  border-color: rgba(16, 185, 129, 0.38);
+  background: linear-gradient(180deg, var(--panen-emerald-50) 0%, var(--panen-surface) 58%);
+}
+[data-theme="dark"] .kpi-primary-border {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, var(--panen-surface) 64%);
+}
+
+/* ── COMMODITY SELECTOR RAIL ── */
+.commodity-rail {
   display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  margin-bottom: 14px;
+  scrollbar-width: thin;
+}
+
+.commodity-chip {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--green-50);
-  border: 1px solid var(--green-100);
-  border-radius: 8px;
-  padding: 6px 14px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--panen-border);
+  background: var(--panen-surface-2);
+  color: var(--panen-ink-2);
+  font-family: var(--panen-font);
   font-size: 12px;
-  font-weight: 600;
-  color: var(--green-700);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.18s var(--panen-ease);
+  flex-shrink: 0;
 }
 
-/* Panel */
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px 20px;
+.commodity-chip:hover {
+  border-color: var(--panen-emerald-500);
+  transform: translateY(-1px);
 }
-.panel-hd {
+
+.commodity-chip.is-primary {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.09);
+}
+
+.commodity-chip.active {
+  background: var(--panen-emerald-900);
+  color: #ffffff;
+  border-color: var(--panen-emerald-500);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.24);
+}
+
+.commodity-chip .star-badge {
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #10b981;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.commodity-chip .pct-mini {
+  font-family: var(--panen-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.pct-up   { background: var(--status-krisis-bg); color: var(--status-krisis-text); }
+.pct-warn { background: var(--status-siaga-bg);  color: var(--status-siaga-text); }
+.pct-down { background: var(--status-aman-bg);   color: var(--status-aman-text); }
+.pct-flat { background: var(--panen-surface-3);  color: var(--panen-muted); }
+
+/* ── MAIN FORECAST CHART + INSIGHT LAYOUT ── */
+.forecast-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.95fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.chart-canvas-wrap {
+  position: relative;
+  height: 330px;
+  width: 100%;
+}
+
+.chart-mode-toggle {
+  display: inline-flex;
+  background: var(--panen-surface-2);
+  border: 1px solid var(--panen-border);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.chart-mode-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--panen-muted);
+  font-family: var(--panen-font);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.chart-mode-btn.active {
+  background: var(--panen-emerald-600);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+}
+
+/* 3-Month Milestone Sidebar */
+.milestone-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.milestone-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--panen-border);
+  background: var(--panen-surface-2);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  gap: 10px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
-.panel-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
+
+.milestone-card:hover {
+  border-color: var(--panen-emerald-500);
+  transform: translateX(2px);
+}
+
+.milestone-card.is-current {
+  border-color: rgba(16, 185, 129, 0.42);
+  background: var(--panen-emerald-50);
+}
+[data-theme="dark"] .milestone-card.is-current {
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.milestone-meta {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.milestone-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--panen-muted);
+}
+
+.milestone-month {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--panen-ink);
+}
+
+.milestone-ci {
+  font-family: var(--panen-mono);
+  font-size: 10.5px;
+  color: var(--panen-muted);
+}
+
+.milestone-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.milestone-price {
+  font-family: var(--panen-mono);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--panen-ink);
+}
+
+.driver-box {
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--panen-border);
+  background: var(--panen-surface-2);
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
-.panel-title i { color: var(--green-600); font-size: 13px; }
-.panel-sub { font-size: 11px; color: var(--faint); }
 
-/* Status banner */
-#statusBanner {
-  border-radius: var(--radius-sm);
-  padding: 10px 16px;
+.driver-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--panen-emerald-700);
+}
+[data-theme="dark"] .driver-title { color: #34d399; }
+
+.driver-text {
   font-size: 12.5px;
-  font-weight: 500;
-  display: none;
+  line-height: 1.55;
+  color: var(--panen-ink-2);
 }
 
-/* ── GRAFIK PREDIKSI ── */
-.chart-wrap {
+.hedge-callout {
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(6, 182, 212, 0.08));
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hedge-callout.is-urgent {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.11), rgba(249, 115, 22, 0.09));
+  border-color: rgba(239, 68, 68, 0.34);
+}
+
+.hedge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--panen-ink);
+}
+
+/* ── FULL TABLE SECTION ── */
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.search-wrap {
   position: relative;
-  height: 260px;
+  min-width: 230px;
+  flex: 1;
+  max-width: 320px;
 }
 
-/* ── GRID BAWAH: HEATMAP + TOP N ── */
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 16px;
+.search-wrap i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--panen-faint);
+  font-size: 13px;
+  pointer-events: none;
 }
 
-/* HEATMAP */
-.heatmap-filter {
+.search-wrap .panen-input {
+  padding-left: 34px;
+}
+
+.panen-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.panen-table th.sortable:hover {
+  color: var(--panen-emerald-600);
+}
+
+.panen-table th.sort-active {
+  color: var(--panen-emerald-700);
+}
+[data-theme="dark"] .panen-table th.sort-active { color: #34d399; }
+
+.panen-table tbody tr.row-primary-staple {
+  background: rgba(16, 185, 129, 0.07);
+}
+
+.panen-table tbody tr.row-selected {
+  box-shadow: inset 3px 0 0 var(--panen-emerald-500);
+  background: rgba(16, 185, 129, 0.11);
+}
+
+.panen-table tbody tr.row-clickable {
+  cursor: pointer;
+}
+
+.comm-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.comm-name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  color: var(--panen-ink);
+}
+
+.staple-primer-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.staple-secondary-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--panen-cyan-bg);
+  color: #0e7490;
+  border: 1px solid rgba(6, 182, 212, 0.28);
+  font-size: 10px;
+  font-weight: 700;
+}
+[data-theme="dark"] .staple-secondary-tag { color: #67e8f9; }
+
+.comm-cat {
+  font-size: 11px;
+  color: var(--panen-muted);
+}
+
+.price-cell-main {
+  font-family: var(--panen-mono);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--panen-ink);
+}
+
+.price-cell-sub {
+  font-family: var(--panen-mono);
+  font-size: 10.5px;
+  color: var(--panen-muted);
+  margin-top: 2px;
+}
+
+.spark-cell {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 14px;
-  flex-wrap: wrap;
 }
-.heatmap-filter label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-}
-.heatmap-filter select {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 6px 28px 6px 10px;
-  font-family: var(--font);
-  font-size: 12px;
-  color: var(--ink);
-  cursor: pointer;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7f66' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 10px center;
-}
-.heatmap-filter select:focus { outline: none; border-color: var(--green-500); }
 
-.heatmap-table-wrap { overflow-x: auto; overflow-y: auto; max-height: 320px; }
-.heatmap-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-}
-.heatmap-table th {
-  padding: 7px 10px;
-  text-align: center;
-  font-size: 10.5px;
+.delta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--panen-mono);
+  font-size: 11px;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+.delta-up   { background: var(--status-krisis-bg); color: var(--status-krisis-text); }
+.delta-warn { background: var(--status-siaga-bg);  color: var(--status-siaga-text); }
+.delta-down { background: var(--status-aman-bg);   color: var(--status-aman-text); }
+.delta-flat { background: var(--panen-surface-3);  color: var(--panen-muted); }
+
+/* ── REGIONAL COMPARISON SECTION ── */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(270px, 0.85fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.comparison-chart-wrap {
+  position: relative;
+  height: 360px;
+  width: 100%;
+}
+
+.hotspot-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hotspot-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--panen-border);
+  background: var(--panen-surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.18s var(--panen-ease);
+}
+
+.hotspot-card:hover {
+  border-color: var(--panen-emerald-500);
+  transform: translateY(-2px);
+  box-shadow: var(--panen-shadow-sm);
+}
+
+.hotspot-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--panen-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hotspot-prov {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--panen-ink);
+}
+
+.hotspot-val {
+  font-family: var(--panen-mono);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--panen-emerald-700);
+}
+[data-theme="dark"] .hotspot-val { color: #34d399; }
+
+.hotspot-sub {
+  font-size: 11px;
+  color: var(--panen-muted);
+}
+
+/* ── XGBOOST DAILY SIMULATOR & 4-WEEK HEATMAP SECTION ── */
+.xgb-controls-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--panen-surface-2);
+  border: 1px solid var(--panen-border);
+  margin-bottom: 16px;
+}
+
+.xgb-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--panen-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--muted);
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--border);
+  margin-bottom: 5px;
 }
-.heatmap-table th:first-child { text-align: left; }
-.heatmap-table td {
-  padding: 6px 10px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
+
+.xgb-month-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
 }
-.heatmap-table td:first-child {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-  max-width: 140px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+
+.xgb-month-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--panen-border);
+  background: var(--panen-surface-2);
 }
-.heatmap-table tbody tr:last-child td { border-bottom: none; }
-.heatmap-table tbody tr:hover { background: var(--surface-2); }
+
+.xgb-month-card.current {
+  border-color: var(--panen-emerald-500);
+  background: var(--panen-emerald-50);
+}
+[data-theme="dark"] .xgb-month-card.current {
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.xgb-chart-wrap {
+  position: relative;
+  height: 250px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.heatmap-scroll {
+  max-height: 310px;
+  overflow: auto;
+}
 
 .heat-cell {
   display: inline-flex;
@@ -408,1069 +776,2265 @@ input[type=range]::-webkit-slider-thumb {
   justify-content: center;
   width: 100%;
   padding: 4px 6px;
-  border-radius: 5px;
-  font-family: var(--mono);
+  border-radius: 6px;
+  font-family: var(--panen-mono);
   font-size: 11px;
   font-weight: 700;
-  white-space: nowrap;
 }
-.heat-tinggi  { background: #fee2e2; color: #991b1b; }
-.heat-sedang  { background: #ffedd5; color: #9a3412; }
-.heat-waspada { background: #fef9c3; color: #854d0e; }
-.heat-stabil  { background: #dcfce7; color: #166534; }
-
-/* Legenda heatmap */
-.heatmap-legend {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  color: var(--muted);
-}
-.legend-dot {
-  width: 10px; height: 10px;
-  border-radius: 3px;
-  flex-shrink: 0;
-}
-
-/* TOP N */
-.topn-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-.topn-pills-sm {
-  display: flex;
-  gap: 4px;
-}
-.topn-pill-sm {
-  padding: 3px 9px;
-  border-radius: 20px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--font);
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all .15s;
-}
-.topn-pill-sm:hover { border-color: var(--green-400); color: var(--green-700); }
-.topn-pill-sm.active { background: var(--green-600); border-color: var(--green-600); color: #fff; }
+.heat-krisis  { background: var(--status-krisis-bg);  color: var(--status-krisis-text); }
+.heat-siaga   { background: var(--status-siaga-bg);   color: var(--status-siaga-text); }
+.heat-waspada { background: var(--status-waspada-bg); color: var(--status-waspada-text); }
+.heat-aman    { background: var(--status-aman-bg);    color: var(--status-aman-text); }
 
 .topn-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  max-height: 320px;
+  gap: 7px;
+  max-height: 310px;
   overflow-y: auto;
 }
-.topn-item {
+
+.topn-row-item {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 9px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  transition: all .15s;
-}
-.topn-item:hover { border-color: var(--border-2); box-shadow: var(--shadow-sm); }
-.topn-rank {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--faint);
-  width: 18px;
-  flex-shrink: 0;
-}
-.topn-name {
-  flex: 1;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink);
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.topn-pct {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-.topn-badge {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 20px;
-  flex-shrink: 0;
-}
-.badge-tinggi  { background: #fee2e2; color: #991b1b; }
-.badge-sedang  { background: #ffedd5; color: #9a3412; }
-.badge-waspada { background: #fef9c3; color: #854d0e; }
-.badge-stabil  { background: #dcfce7; color: #166534; }
-
-/* Loading spinner */
-.loading-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px;
-  color: var(--faint);
-  font-size: 13px;
-  gap: 10px;
-}
-.loading-placeholder i { font-size: 22px; }
-
-/* Weight / kg selector in sidebar */
-.weight-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.weight-input {
-  width: 100%;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  color: #fff;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 600;
-}
-.weight-input:focus { outline: none; border-color: var(--green-500); }
-.weight-unit {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--green-400);
-  white-space: nowrap;
-}
-.weight-pills {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-  margin-top: 7px;
-}
-.weight-pill {
-  padding: 3px 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.14);
-  background: transparent;
-  color: rgba(255,255,255,0.55);
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 600;
+  border-radius: 10px;
+  background: var(--panen-surface-2);
+  border: 1px solid var(--panen-border);
   cursor: pointer;
-  transition: all .15s;
-}
-.weight-pill:hover { border-color: var(--green-400); color: var(--green-400); }
-.weight-pill.active { background: var(--green-600); border-color: var(--green-600); color: #fff; }
-.unit-note {
-  font-size: 10.5px;
-  color: rgba(255,255,255,0.42);
-  margin-top: 5px;
-  line-height: 1.4;
+  transition: border-color 0.16s ease, transform 0.16s ease;
 }
 
-/* ── PERBANDINGAN 3 BULAN (Bulan Lalu / Saat Ini / Depan) ── */
-.month-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+.topn-row-item:hover {
+  border-color: var(--panen-emerald-500);
+  transform: translateX(2px);
 }
-@media (max-width: 980px) {
-  .month-cards { grid-template-columns: 1fr; }
-}
-.month-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 15px 17px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.month-card.current {
-  border-color: var(--green-500);
-  background: linear-gradient(180deg, #f6fef9 0%, #ffffff 100%);
-}
-.month-card-top {
+
+/* ── BOTTOM AI SUPPLY CHAIN CTA BANNER ── */
+.mbg-cta-banner {
+  border-radius: var(--panen-radius-lg);
+  padding: 24px 28px;
+  margin-top: 22px;
+  border: 1px solid rgba(52, 211, 153, 0.32);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 20px;
+  flex-wrap: wrap;
 }
-.month-kicker {
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
-  color: var(--muted);
-}
-.month-tag {
-  font-size: 10px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--muted);
-  border: 1px solid var(--border);
-}
-.month-card.current .month-tag {
-  background: var(--green-50);
-  color: var(--green-700);
-  border-color: var(--green-100);
-}
-.month-name {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.month-price {
-  font-family: var(--mono);
-  font-size: 21px;
-  font-weight: 800;
-  color: var(--ink);
-  letter-spacing: -0.5px;
-  margin-top: 2px;
-}
-.month-price small {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-}
-.month-sub {
-  font-size: 11px;
-  color: var(--muted);
-}
-.diff-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  width: fit-content;
-  margin-top: 3px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-}
-.diff-up   { background: #fee2e2; color: #b91c1c; }
-.diff-down { background: #dcfce7; color: #166534; }
-.diff-flat { background: #f1f5f9; color: #475569; }
 
-.diff-summary-box {
-  margin-top: 12px;
-  padding: 11px 15px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  font-size: 12.5px;
-  color: var(--ink);
-  line-height: 1.55;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+.mbg-cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
 }
-.diff-summary-box i {
-  color: var(--green-600);
-  margin-top: 3px;
-  flex-shrink: 0;
+
+.mbg-cta-content h3 {
+  margin: 6px 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.mbg-cta-content p {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(236, 253, 245, 0.8);
+  line-height: 1.55;
+}
+
+.mbg-cta-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.section-gap {
+  margin-bottom: 20px;
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .forecast-hero-grid,
+  .forecast-main-grid,
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+  .xgb-controls-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .forecast-hero { padding: 18px 16px; }
+  .xgb-controls-bar,
+  .xgb-month-cards {
+    grid-template-columns: 1fr;
+  }
+  .mbg-cta-banner { padding: 18px 16px; }
 }
 </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════
-     SIDEBAR
-═══════════════════════════════════════ -->
-<aside class="sidebar">
+<main class="panen-container">
 
-
-  <!-- Filter Grafik Prediksi -->
-  <div class="sidebar-section">
-    <div class="sidebar-section-title">Grafik Prediksi</div>
-
-    <div class="form-group">
-      <label>Provinsi</label>
-      <select id="selProvinsi">
-        <option value="">Memuat...</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>Komoditas <span style="color:var(--green-400);font-weight:600;text-transform:none;">(per 1 kg)</span></label>
-      <select id="selKomoditas">
-        <option value="">Memuat...</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>Estimasi Berat</label>
-      <div class="weight-box">
-        <input type="number" id="inputBerat" class="weight-input" min="0.5" max="10000" step="0.5" value="1">
-        <span class="weight-unit">kg</span>
-      </div>
-      <div class="weight-pills" id="weightPills">
-        <button type="button" class="weight-pill active" onclick="setWeight(1, this)">1 kg</button>
-        <button type="button" class="weight-pill" onclick="setWeight(5, this)">5 kg</button>
-        <button type="button" class="weight-pill" onclick="setWeight(10, this)">10 kg</button>
-        <button type="button" class="weight-pill" onclick="setWeight(50, this)">50 kg</button>
-      </div>
-      <div class="unit-note">Harga dasar seluruh komoditas (Cabai, Ayam, Sapi, Telur) adalah <strong>per 1 kg</strong>.</div>
-    </div>
-
-    <div class="form-group">
-      <div class="horizon-row">
-        <label style="margin:0;">Horizon Prediksi</label>
-        <span class="horizon-val" id="horizonVal">30 hari</span>
-      </div>
-      <input type="range" id="horizonSlider" min="7" max="90" step="1" value="30">
-      <div class="range-hints"><span>7h</span><span>30h</span><span>60h</span><span>90h</span></div>
-    </div>
-
-    <button class="btn-predict" id="btnPredict" onclick="loadGrafik()">
-      <i class="fa fa-chart-line" id="btnPredictIcon"></i>
-      Tampilkan Prediksi
-    </button>
-  </div>
-
-  <!-- Filter Heatmap + Top N -->
-  <div class="sidebar-section" style="margin-top:20px;">
-    <div class="sidebar-section-title">Heatmap & Top N</div>
-
-    <div class="form-group">
-      <label>Komoditas</label>
-      <select id="selKomoditasHeatmap">
-        <option value="">Memuat...</option>
-      </select>
-    </div>
-
-    <button class="btn-predict" id="btnHeatmap" onclick="loadHeatmap()">
-      <i class="fa fa-table-cells" id="btnHeatmapIcon"></i>
-      Tampilkan Heatmap
-    </button>
-  </div>
-
-
-</aside>
-
-<!-- ═══════════════════════════════════════
-     MAIN
-═══════════════════════════════════════ -->
-<main class="main">
-
-  <!-- Header -->
-  <div class="page-header">
-    <div>
-      <h2>Prediksi Harga Pangan</h2>
-      <p id="pageSubtitle">Perbandingan &amp; proyeksi harga bulanan · Satuan dasar: per 1 kg</p>
-    </div>
-    <div class="header-badge" id="unitBadge">
-      <i class="fa fa-scale-balanced"></i>
-      <span>Satuan Dasar: Rp / 1 kg</span>
-    </div>
-  </div>
-
-  <!-- Status banner -->
-  <div id="statusBanner"></div>
-
-  <!-- ── PERBANDINGAN 3 BULAN: BULAN LALU · BULAN SAAT INI · BULAN DEPAN ── -->
-  <div id="monthlyComparisonWrap" style="display:none;">
-    <div class="month-cards" id="monthCards"></div>
-    <div class="diff-summary-box" id="diffSummaryBox"></div>
-  </div>
-
-  <!-- ── GRAFIK PREDIKSI ── -->
-  <div class="panel">
-    <div class="panel-hd">
-      <div class="panel-title">
-        <i class="fa fa-chart-line"></i>
-        <span id="grafikTitle">Grafik Prediksi Harga</span>
-      </div>
-      <span class="panel-sub" id="grafikSub">Satuan: Rp / 1 kg</span>
-    </div>
-    <div class="chart-wrap">
-      <canvas id="chartPrediksi"></canvas>
-      <div class="loading-placeholder" id="grafikPlaceholder">
-        <i class="fa fa-chart-line" style="color:var(--faint);"></i>
-        <span>Pilih provinsi & komoditas untuk melihat prediksi harga</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── BAWAH: HEATMAP + TOP N ── -->
-  <div class="grid-2">
-
-    <!-- HEATMAP -->
-    <div class="panel">
-      <div class="panel-hd">
-        <div class="panel-title">
-          <i class="fa fa-table-cells"></i>
-          Heatmap Risiko Kenaikan Harga
+  <!-- ═══════════════════════════════════════════════════════════════════
+       1. GEOSPATIAL COMMAND HERO + REGIONAL SELECTOR
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="panen-command-hero forecast-hero panen-reveal" style="--stagger:0;">
+    <div class="forecast-hero-grid">
+      <div>
+        <div class="hero-kicker">
+          <i class="fa-solid fa-satellite-dish"></i>
+          <span>Proyeksi Harga Pangan 3 Bulan · 38 Provinsi · 13 Komoditas Pokok</span>
         </div>
-        <span class="panel-sub">Harga konsumen per 1 kg · 4 minggu ke depan</span>
-      </div>
+        <h1>Harga Pangan Pokok · <span id="heroRegionTitle">Nasional</span></h1>
+        <p class="hero-desc" id="heroRegionDesc">
+          Pantau harga pasar realtime seluruh bahan pangan pokok (Beras, Sagu, Jagung, Singkong, Protein &amp; Bumbu) beserta prediksi 3 bulan ke depan dengan pita kepercayaan AI dan deteksi pangan pokok primer lokal.
+        </p>
 
-      <div id="heatmapContent">
-        <div class="loading-placeholder">
-          <i class="fa fa-table-cells" style="color:var(--faint);"></i>
-          <span>Pilih komoditas & klik Tampilkan Heatmap</span>
+        <div class="region-staple-banner" id="regionStapleBanner">
+          <span class="region-staple-pill" id="heroPrimaryStaplePill">
+            <i class="fa-solid fa-wheat-awn"></i> Pangan Pokok Primer: Beras Medium
+          </span>
+          <span class="region-staple-note" id="heroRegionExplanation">
+            Menyinkronkan profil pangan pokok lokal dan tren harga 3 bulan...
+          </span>
         </div>
-      </div>
-    </div>
 
-    <!-- TOP N -->
-    <div class="panel">
-      <div class="topn-header">
-        <div class="panel-title">
-          <i class="fa fa-ranking-star"></i>
-          Daerah Risiko Tertinggi
-        </div>
-        <div class="topn-pills-sm" id="topnPillsSm">
-          <button class="topn-pill-sm" onclick="setTopNSm(5, this)">5</button>
-          <button class="topn-pill-sm active" onclick="setTopNSm(10, this)">10</button>
-          <button class="topn-pill-sm" onclick="setTopNSm(15, this)">15</button>
-          <button class="topn-pill-sm" onclick="setTopNSm(999, this)">Semua</button>
+        <div class="hero-actions">
+          <a href="/supply-chain" id="heroSupplyChainCta" class="panen-btn panen-btn-primary">
+            <i class="fa-solid fa-route"></i>
+            <span>Optimasi Stok AI Supply Chain MBG</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="/peta" class="panen-btn panen-btn-ghost">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Lihat Peta Ketahanan</span>
+          </a>
+          <button type="button" class="panen-btn panen-btn-ghost" id="btnExportCsvTop">
+            <i class="fa-solid fa-file-csv"></i>
+            <span>Unduh CSV 3 Bulan</span>
+          </button>
         </div>
       </div>
 
-      <div id="topnContent">
-        <div class="loading-placeholder">
-          <i class="fa fa-ranking-star" style="color:var(--faint);"></i>
-          <span>Muncul setelah heatmap dimuat</span>
+      <!-- Regional Selector + Quick Presets + Weight Scaling -->
+      <div class="hero-control-box">
+        <div>
+          <div class="control-label">
+            <span><i class="fa-solid fa-location-dot"></i> Pilih Provinsi / Wilayah</span>
+            <span class="panen-mono" id="heroSyncTag">38 Wilayah</span>
+          </div>
+          <select id="regionSelect" class="hero-select" aria-label="Pilih Provinsi atau Wilayah">
+            <option value="Nasional">Nasional (Rata-rata 38 Provinsi)</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="control-label">
+            <span><i class="fa-solid fa-bolt"></i> Preset Wilayah &amp; Pangan Lokal</span>
+          </div>
+          <div class="preset-chips" id="presetChips">
+            <button type="button" class="preset-chip active" data-region="Nasional">Nasional</button>
+            <button type="button" class="preset-chip" data-region="Papua">Papua <span class="chip-tag">Sagu</span></button>
+            <button type="button" class="preset-chip" data-region="Nusa Tenggara Timur">NTT <span class="chip-tag">Jagung</span></button>
+            <button type="button" class="preset-chip" data-region="Maluku">Maluku <span class="chip-tag">Sagu</span></button>
+            <button type="button" class="preset-chip" data-region="DKI Jakarta">DKI Jakarta</button>
+            <button type="button" class="preset-chip" data-region="Jawa Timur">Jawa Timur</button>
+            <button type="button" class="preset-chip" data-region="Sumatera Utara">Sumatera Utara</button>
+            <button type="button" class="preset-chip" data-region="Sulawesi Selatan">Sulawesi Selatan</button>
+          </div>
+        </div>
+
+        <div class="weight-strip">
+          <span class="weight-strip-label"><i class="fa-solid fa-scale-balanced"></i> Skala Volume Harga:</span>
+          <div class="weight-btn-group" id="globalWeightBtns">
+            <button type="button" class="weight-btn active" data-kg="1">1 kg</button>
+            <button type="button" class="weight-btn" data-kg="5">5 kg</button>
+            <button type="button" class="weight-btn" data-kg="10">10 kg</button>
+            <button type="button" class="weight-btn" data-kg="50">50 kg</button>
+            <button type="button" class="weight-btn" data-kg="100">100 kg</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       2. ANIMATED KPI SUMMARY CARDS
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="panen-grid-4 kpi-strip" id="kpiStrip">
+    <!-- KPI 1: Pangan Pokok Utama Wilayah -->
+    <article class="panen-kpi kpi-primary-border kpi-clickable panen-reveal" style="--stagger:1;" id="kpiPrimaryCard" title="Klik untuk fokus ke grafik pangan pokok primer">
+      <div class="panen-kpi-top">
+        <div class="panen-kpi-icon"><i class="fa-solid fa-seedling"></i></div>
+        <span class="panen-kpi-delta good" id="kpiPrimaryDelta">—</span>
+      </div>
+      <div class="panen-kpi-value" id="kpiPrimaryPrice">—</div>
+      <div class="panen-kpi-label" id="kpiPrimaryLabel">Pangan Pokok Utama Wilayah</div>
+      <div class="panen-kpi-sub" id="kpiPrimarySub">Memuat komoditas primer...</div>
+    </article>
+
+    <!-- KPI 2: Rata-rata Tren 3 Bulan -->
+    <article class="panen-kpi panen-reveal" style="--stagger:2;" id="kpiAvgTrendCard">
+      <div class="panen-kpi-top">
+        <div class="panen-kpi-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <span class="panen-kpi-delta neutral" id="kpiAvgTrendPill">3 Bulan</span>
+      </div>
+      <div class="panen-kpi-value" id="kpiAvgTrendVal">—</div>
+      <div class="panen-kpi-label">Rata-rata Tren 3 Bulan</div>
+      <div class="panen-kpi-sub" id="kpiAvgTrendSub">Akumulasi proyeksi 13 komoditas pokok</div>
+    </article>
+
+    <!-- KPI 3: Komoditas Paling Volatil -->
+    <article class="panen-kpi kpi-clickable panen-reveal" style="--stagger:3;" id="kpiVolatileCard" title="Klik untuk melihat grafik komoditas paling volatil">
+      <div class="panen-kpi-top">
+        <div class="panen-kpi-icon" style="background:var(--status-krisis-bg);color:var(--status-krisis-text);">
+          <i class="fa-solid fa-fire-flame-curved"></i>
+        </div>
+        <span class="panen-kpi-delta up" id="kpiVolatileDelta">—</span>
+      </div>
+      <div class="panen-kpi-value" id="kpiVolatileName" style="font-size:19px;line-height:1.25;">—</div>
+      <div class="panen-kpi-label">Komoditas Paling Volatil (3 Bln)</div>
+      <div class="panen-kpi-sub" id="kpiVolatileSub">Klik untuk inspeksi lonjakan</div>
+    </article>
+
+    <!-- KPI 4: Status Harga & Ketahanan Wilayah -->
+    <article class="panen-kpi panen-reveal" style="--stagger:4;" id="kpiStatusCard">
+      <div class="panen-kpi-top">
+        <div class="panen-kpi-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div id="kpiStatusBadge"></div>
+      </div>
+      <div class="panen-kpi-value" id="kpiResilienceScore">—</div>
+      <div class="panen-kpi-label">Status Harga &amp; Ketahanan Wilayah</div>
+      <div class="panen-kpi-sub" id="kpiStatusSub">Indeks ketahanan pangan lokal (0–100)</div>
+    </article>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       3. MULTI-SERIES 3-MONTH FORECAST CHART + CONFIDENCE INTERVAL BAND
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="forecast-main-grid panen-reveal" style="--stagger:5;">
+    <div class="panen-card" id="forecastChartPanel">
+      <div class="panen-panel-header">
+        <div>
+          <div class="panen-panel-title">
+            <i class="fa-solid fa-wave-square"></i>
+            <span id="mainChartTitle">Kurva Proyeksi 3 Bulan &amp; Pita Kepercayaan AI</span>
+          </div>
+          <div class="panen-panel-subtitle" id="mainChartSubtitle">
+            Garis solid = historis &amp; realtime · Garis putus-putus = proyeksi Bulan +1 s/d +3 · Area arsir = interval kepercayaan (Lower–Upper)
+          </div>
+        </div>
+        <div class="chart-mode-toggle" id="chartModeToggle" role="tablist" aria-label="Mode Grafik">
+          <button type="button" class="chart-mode-btn active" data-mode="detail">
+            <i class="fa-solid fa-chart-area"></i> Detail + Pita CI
+          </button>
+          <button type="button" class="chart-mode-btn" data-mode="multi">
+            <i class="fa-solid fa-layer-group"></i> Multi-Komoditas
+          </button>
+        </div>
+      </div>
+
+      <!-- Commodity Quick Selector Rail -->
+      <div class="commodity-rail" id="commodityRail" aria-label="Pilih Komoditas Pangan Pokok">
+        <div class="panen-skeleton" style="height:34px;width:100%;"></div>
+      </div>
+
+      <div class="chart-canvas-wrap">
+        <canvas id="chartForecast3M"></canvas>
+      </div>
+    </div>
+
+    <!-- Right Insight Column: Current + Bulan +1/+2/+3 Milestones & Hedge Signal -->
+    <aside class="panen-card" id="milestonePanel">
+      <div class="panen-panel-header" style="margin-bottom:12px;">
+        <div>
+          <div class="panen-panel-title">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span id="milestonePanelTitle">Ringkasan 3 Bulan</span>
+          </div>
+          <div class="panen-panel-subtitle" id="milestonePanelSub">Pilih komoditas untuk detail proyeksi</div>
+        </div>
+        <div id="milestoneRiskBadge"></div>
+      </div>
+
+      <div class="milestone-stack" id="milestoneStack">
+        <div class="panen-skeleton panen-skeleton-line" style="height:64px;"></div>
+        <div class="panen-skeleton panen-skeleton-line" style="height:64px;"></div>
+        <div class="panen-skeleton panen-skeleton-line" style="height:64px;"></div>
+      </div>
+
+      <div class="driver-box" style="margin-top:12px;" id="driverBox">
+        <div class="driver-title"><i class="fa-solid fa-microchip"></i> Faktor Penggerak &amp; Analisis AI</div>
+        <div class="driver-text" id="driverText">Memuat analisis pendorong harga komoditas...</div>
+      </div>
+
+      <div class="hedge-callout" style="margin-top:12px;" id="hedgeCallout">
+        <div class="hedge-head">
+          <span><i class="fa-solid fa-shield-virus"></i> Sinyal Hedging Stok MBG</span>
+          <span class="panen-mono" id="hedgeSignalTag">—</span>
+        </div>
+        <div class="driver-text" id="hedgeAdviceText">Analisis rekomendasi pengadaan dini untuk SPPG wilayah.</div>
+        <a href="/supply-chain" id="hedgeCtaLink" class="panen-btn panen-btn-primary panen-btn-sm" style="width:100%;">
+          <i class="fa-solid fa-truck-fast"></i>
+          <span>Simulasikan Pre-Buy di AI Supply Chain</span>
+        </a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       4. FULL SORTABLE / SEARCHABLE 13-STAPLE PRICE & 3-MONTH FORECAST TABLE
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="panen-card section-gap panen-reveal" style="--stagger:6;" id="staplesTableSection">
+    <div class="panen-panel-header">
+      <div>
+        <div class="panen-panel-title">
+          <i class="fa-solid fa-table-list"></i>
+          <span id="tablePanelTitle">Daftar Lengkap Harga &amp; Prediksi 3 Bulan Semua Bahan Pangan Pokok</span>
+        </div>
+        <div class="panen-panel-subtitle">
+          Klik baris komoditas untuk memfokuskan grafik 3 bulan &amp; perbandingan antar-provinsi · Klik judul kolom untuk mengurutkan
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="panen-btn panen-btn-outline panen-btn-sm" id="btnExportCsvTable">
+          <i class="fa-solid fa-download"></i> Ekspor CSV
+        </button>
+      </div>
+    </div>
+
+    <div class="table-toolbar">
+      <div class="search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="tableSearchInput" class="panen-input" placeholder="Cari komoditas (Sagu, Beras, Cabai, Telur...)">
+      </div>
+      <div class="panen-pills" id="categoryFilterPills">
+        <button type="button" class="panen-pill active" data-cat="all">Semua (13)</button>
+        <button type="button" class="panen-pill" data-cat="pokok"><i class="fa-solid fa-wheat-awn"></i> Karbohidrat Pokok</button>
+        <button type="button" class="panen-pill" data-cat="protein"><i class="fa-solid fa-egg"></i> Protein Hewani</button>
+        <button type="button" class="panen-pill" data-cat="bumbu"><i class="fa-solid fa-pepper-hot"></i> Hortikultura &amp; Bumbu</button>
+        <button type="button" class="panen-pill" data-cat="lainnya"><i class="fa-solid fa-droplet"></i> Gula &amp; Minyak</button>
+      </div>
+    </div>
+
+    <div class="panen-table-wrap">
+      <table class="panen-table" id="staplesTable">
+        <thead>
+          <tr>
+            <th class="sortable" data-sort="commodity">Komoditas &amp; Status Lokal <i class="fa-solid fa-sort"></i></th>
+            <th class="sortable" data-sort="current_price">Harga Saat Ini <i class="fa-solid fa-sort"></i></th>
+            <th class="sortable" data-sort="month_1">Bulan +1 <i class="fa-solid fa-sort"></i></th>
+            <th class="sortable" data-sort="month_2">Bulan +2 <i class="fa-solid fa-sort"></i></th>
+            <th class="sortable" data-sort="month_3">Bulan +3 <i class="fa-solid fa-sort"></i></th>
+            <th class="sortable sort-active" data-sort="forecast_3m_pct">Sparkline &amp; Tren 3 Bln <i class="fa-solid fa-sort-down"></i></th>
+            <th class="sortable" data-sort="risk_rank">Risiko <i class="fa-solid fa-sort"></i></th>
+            <th>Sinyal Pengadaan</th>
+          </tr>
+        </thead>
+        <tbody id="staplesTableBody">
+          <tr>
+            <td colspan="8" style="text-align:center;padding:34px;color:var(--panen-muted);">
+              <i class="fa-solid fa-circle-notch fa-spin"></i> Memuat data harga &amp; proyeksi 3 bulan...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       5. REGIONAL COMPARISON MATRIX & BAR CHART (DISPARITY & HOTSPOTS)
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="panen-card section-gap panen-reveal" style="--stagger:7;" id="comparisonSection">
+    <div class="panen-panel-header">
+      <div>
+        <div class="panen-panel-title">
+          <i class="fa-solid fa-earth-asia"></i>
+          <span id="comparisonTitle">Komparasi Harga Antar-Provinsi &amp; Hotspot Inflasi 3 Bulan</span>
+        </div>
+        <div class="panen-panel-subtitle" id="comparisonSubtitle">
+          Bandingkan harga saat ini vs proyeksi Bulan +3 lintas provinsi · Klik batang provinsi untuk berpindah wilayah
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <select id="comparisonCommoditySelect" class="panen-select" style="width:auto;min-width:190px;" aria-label="Pilih Komoditas Komparasi"></select>
+        <div class="panen-pills" id="comparisonViewPills">
+          <button type="button" class="panen-pill active" data-view="spike">Top 15 Lonjakan</button>
+          <button type="button" class="panen-pill" data-view="expensive">Top 15 Termahal</button>
+          <button type="button" class="panen-pill" data-view="local">Wilayah Sagu &amp; Jagung</button>
+          <button type="button" class="panen-pill" data-view="all">Semua 38 Prov</button>
         </div>
       </div>
     </div>
 
-  </div><!-- /grid-2 -->
+    <div class="comparison-grid">
+      <div class="comparison-chart-wrap">
+        <canvas id="chartRegionalCompare"></canvas>
+      </div>
+
+      <div class="hotspot-stack" id="hotspotStack">
+        <div class="panen-skeleton" style="height:82px;"></div>
+        <div class="panen-skeleton" style="height:82px;"></div>
+        <div class="panen-skeleton" style="height:82px;"></div>
+        <div class="panen-skeleton" style="height:82px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       6. PRESERVED XGBOOST DAILY MODEL SIMULATOR & 4-WEEK RISK HEATMAP
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="panen-card section-gap panen-reveal" style="--stagger:8;" id="xgbSection">
+    <div class="panen-panel-header">
+      <div>
+        <div class="panen-panel-title">
+          <i class="fa-solid fa-robot"></i>
+          <span>Model Harian XGBoost &amp; Heatmap Risiko 4 Minggu</span>
+          <span class="panen-badge panen-badge-info">ML Engine</span>
+        </div>
+        <div class="panen-panel-subtitle">
+          Simulasi proyeksi harian berbasis XGBoost historis (7–90 hari), perbandingan Bulan Lalu vs Bulan Depan, serta matriks risiko mingguan nasional
+        </div>
+      </div>
+      <span class="panen-mono" style="font-size:11.5px;color:var(--panen-muted);" id="xgbBasisDate">Menghubungkan ke /api/model-info...</span>
+    </div>
+
+    <div class="xgb-controls-bar">
+      <div class="xgb-field">
+        <label for="selProvinsi">Provinsi (XGBoost)</label>
+        <select id="selProvinsi" class="panen-select"><option value="">Memuat...</option></select>
+      </div>
+      <div class="xgb-field">
+        <label for="selKomoditas">Komoditas Harian</label>
+        <select id="selKomoditas" class="panen-select"><option value="">Memuat...</option></select>
+      </div>
+      <div class="xgb-field">
+        <label for="horizonSlider">Horizon Harian: <strong id="horizonVal" class="panen-mono" style="color:var(--panen-emerald-600);">60 hari</strong></label>
+        <input type="range" id="horizonSlider" class="panen-range" min="7" max="90" step="1" value="60">
+      </div>
+      <div class="xgb-field">
+        <label for="selKomoditasHeatmap">Komoditas Heatmap</label>
+        <select id="selKomoditasHeatmap" class="panen-select"><option value="">Memuat...</option></select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="panen-btn panen-btn-primary panen-btn-sm" id="btnPredict">
+          <i class="fa-solid fa-play" id="btnPredictIcon"></i> Jalankan XGBoost
+        </button>
+        <button type="button" class="panen-btn panen-btn-outline panen-btn-sm" id="btnHeatmap">
+          <i class="fa-solid fa-table-cells" id="btnHeatmapIcon"></i> Muat Heatmap
+        </button>
+      </div>
+    </div>
+
+    <!-- 3-Month XGBoost Comparison Strip -->
+    <div id="xgbMonthlyWrap" style="display:none;">
+      <div class="xgb-month-cards" id="xgbMonthCards"></div>
+      <div class="driver-box" id="xgbSummaryBox" style="margin-bottom:14px;"></div>
+    </div>
+
+    <!-- Daily XGBoost Chart -->
+    <div class="xgb-chart-wrap" id="xgbChartBox">
+      <canvas id="chartXgbDaily"></canvas>
+    </div>
+
+    <!-- Heatmap + Top-N Risk Grid -->
+    <div class="panen-grid-2" style="margin-top:8px;">
+      <div>
+        <div class="panen-panel-header" style="margin-bottom:10px;">
+          <div class="panen-panel-title" style="font-size:13.5px;">
+            <i class="fa-solid fa-table-cells"></i> Heatmap Risiko Kenaikan 4 Minggu
+          </div>
+          <span class="panen-panel-subtitle" id="heatmapSubtitle">Perbandingan per 1 kg</span>
+        </div>
+        <div id="heatmapContent" class="heatmap-scroll">
+          <div style="padding:28px;text-align:center;color:var(--panen-muted);font-size:12.5px;">
+            <i class="fa-solid fa-circle-notch fa-spin"></i> Memuat heatmap risiko mingguan...
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panen-panel-header" style="margin-bottom:10px;">
+          <div class="panen-panel-title" style="font-size:13.5px;">
+            <i class="fa-solid fa-ranking-star"></i> Daerah Risiko Tertinggi (4 Minggu)
+          </div>
+          <div class="panen-pills" id="topnPills">
+            <button type="button" class="panen-pill" data-topn="5" style="padding:3px 9px;font-size:11px;">5</button>
+            <button type="button" class="panen-pill active" data-topn="10" style="padding:3px 9px;font-size:11px;">10</button>
+            <button type="button" class="panen-pill" data-topn="15" style="padding:3px 9px;font-size:11px;">15</button>
+            <button type="button" class="panen-pill" data-topn="999" style="padding:3px 9px;font-size:11px;">Semua</button>
+          </div>
+        </div>
+        <div id="topnContent">
+          <div style="padding:28px;text-align:center;color:var(--panen-muted);font-size:12.5px;">
+            <i class="fa-solid fa-circle-notch fa-spin"></i> Menunggu hasil heatmap...
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       7. DIRECT CTA TO AI SUPPLY CHAIN MBG (HEDGING 3-MONTH SPIKES)
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section class="panen-command-hero mbg-cta-banner panen-reveal" style="--stagger:9;">
+    <div class="mbg-cta-content">
+      <div class="hero-kicker" style="margin-bottom:6px;">
+        <i class="fa-solid fa-shield-halved"></i> Mitigasi Lonjakan Harga 3 Bulan · Program MBG
+      </div>
+      <h3 id="ctaBannerTitle">Amankan Pasokan SPPG &amp; Kontrak Panen Petani di Wilayah Terpilih</h3>
+      <p id="ctaBannerDesc">
+        Gunakan proyeksi harga 3 bulan di atas untuk menyusun strategi Pre-Buy, mengalokasikan stok pangan pokok lokal (Sagu/Jagung/Beras) langsung dari Gapoktan ke dapur SPPG MBG, dan menekan biaya lonjakan harga.
+      </p>
+    </div>
+    <div class="mbg-cta-actions">
+      <a href="/supply-chain" id="bottomSupplyChainCta" class="panen-btn panen-btn-primary">
+        <i class="fa-solid fa-route"></i>
+        <span>Buka AI Supply Chain MBG</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <a href="/ews" class="panen-btn panen-btn-ghost">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Pantau Early Warning</span>
+      </a>
+    </div>
+  </section>
 
 </main>
 
 <script>
-/* ═══════════════════════════════════════
-   CONFIG
-═══════════════════════════════════════ */
-const API = '';
+(function () {
+  'use strict';
 
-const RISK_LABEL = {
-  'Krisis':   'tinggi',
-  'Siaga':    'sedang',
-  'Waspada':  'waspada',
-  'Aman':     'stabil',
-};
-const RISK_DISPLAY = {
-  'tinggi':  'Krisis',
-  'sedang':  'Siaga',
-  'waspada': 'Waspada',
-  'stabil':  'Aman',
-};
-const RISK_COLOR = {
-  tinggi:  '#ef4444',
-  sedang:  '#f97316',
-  waspada: '#eab308',
-  stabil:  '#22c55e',
-};
+  const API = '';
+  const BULAN_ID = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  ];
+  const BULAN_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
-let chartInstance = null;
-let allHeatmapData = null;
-let topNValue = 10;
-let topNSmValue = 10;
-let currentWeightKg = 1;
-let lastGrafikState = null;
-
-const BULAN_ID = [
-  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-];
-const BULAN_SHORT = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-  'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
-];
-
-function getThreeMonthsInfo() {
-  const now = new Date();
-  const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-  const curr = new Date(now.getFullYear(), now.getMonth(), 1);
-  const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-  return {
-    now,
-    prevLabel: `${BULAN_ID[prev.getMonth()]} ${prev.getFullYear()}`,
-    currLabel: `${BULAN_ID[curr.getMonth()]} ${curr.getFullYear()}`,
-    nextLabel: `${BULAN_ID[next.getMonth()]} ${next.getFullYear()}`,
+  const REGION_ALIASES = {
+    'ntt': 'Nusa Tenggara Timur',
+    'ntb': 'Nusa Tenggara Barat',
+    'jakarta': 'DKI Jakarta',
+    'dki': 'DKI Jakarta',
+    'yogya': 'DI Yogyakarta',
+    'diy': 'DI Yogyakarta',
+    'jatim': 'Jawa Timur',
+    'jateng': 'Jawa Tengah',
+    'jabar': 'Jawa Barat',
+    'sumut': 'Sumatera Utara',
+    'sumbar': 'Sumatera Barat',
+    'sumsel': 'Sumatera Selatan',
+    'sulsel': 'Sulawesi Selatan',
+    'sulut': 'Sulawesi Utara',
+    'sultra': 'Sulawesi Tenggara',
+    'kalbar': 'Kalimantan Barat',
+    'kaltim': 'Kalimantan Timur',
+    'kalsel': 'Kalimantan Selatan',
+    'malut': 'Maluku Utara',
+    'kepri': 'Kepulauan Riau',
+    'babel': 'Kepulauan Bangka Belitung',
   };
-}
 
-function fmtRp(val) {
-  return 'Rp ' + Math.round(Number(val) || 0).toLocaleString('id-ID');
-}
-
-function fmtKg(kg) {
-  return Number.isInteger(kg) ? `${kg} kg` : `${kg.toLocaleString('id-ID')} kg`;
-}
-
-function updateHeaderPeriod(lastDataDate) {
-  const m = getThreeMonthsInfo();
-  const basis = lastDataDate ? ` · Basis historis s/d ${lastDataDate}` : '';
-  document.getElementById('pageSubtitle').textContent =
-    `Perbandingan & proyeksi ${m.prevLabel} – ${m.nextLabel} · Satuan dasar: per 1 kg${basis}`;
-  const badge = document.getElementById('unitBadge');
-  if (badge) {
-    badge.innerHTML = currentWeightKg === 1
-      ? '<i class="fa fa-scale-balanced"></i><span>Satuan Komoditas: per 1 kg</span>'
-      : `<i class="fa fa-scale-balanced"></i><span>Estimasi ${fmtKg(currentWeightKg)} (Dasar per 1 kg)</span>`;
-  }
-}
-
-function setWeight(kg, el) {
-  currentWeightKg = Math.max(0.5, Number(kg) || 1);
-  const inp = document.getElementById('inputBerat');
-  if (inp) inp.value = currentWeightKg;
-  document.querySelectorAll('.weight-pill').forEach(p => p.classList.remove('active'));
-  if (el) el.classList.add('active');
-  updateHeaderPeriod(lastGrafikState ? lastGrafikState.lastDataDate : null);
-  if (lastGrafikState) renderAllPredictionViews();
-}
-
-document.getElementById('inputBerat').addEventListener('input', function() {
-  const val = parseFloat(this.value);
-  if (!val || val <= 0) return;
-  currentWeightKg = val;
-  document.querySelectorAll('.weight-pill').forEach(p => {
-    const pillVal = parseFloat(p.textContent);
-    p.classList.toggle('active', pillVal === val);
-  });
-  updateHeaderPeriod(lastGrafikState ? lastGrafikState.lastDataDate : null);
-  if (lastGrafikState) renderAllPredictionViews();
-});
-
-updateHeaderPeriod(null);
-
-/* ═══════════════════════════════════════
-   INIT: LOAD MODEL INFO
-═══════════════════════════════════════ */
-async function init() {
-  try {
-    const res  = await fetch(`${API}/api/model-info`, { signal: AbortSignal.timeout(10000) });
-    if (!res.ok) throw new Error('Backend tidak merespons');
-    const info = await res.json();
-
-    const provList  = info.provinsi_list  || [];
-    const komList   = info.komoditas_list || [];
-
-    // Populate sidebar selects
-    const selProv = document.getElementById('selProvinsi');
-    selProv.innerHTML = provList.map(p => `<option value="${p}">${p}</option>`).join('');
-
-    const selKomo = document.getElementById('selKomoditas');
-    selKomo.innerHTML = komList.map(k => `<option value="${k}">${k} (per 1 kg)</option>`).join('');
-
-    const selKomoHeatmap = document.getElementById('selKomoditasHeatmap');
-    selKomoHeatmap.innerHTML = komList.map(k => `<option value="${k}">${k} (per 1 kg)</option>`).join('');
-
-  } catch(e) {
-    showBanner(`Backend tidak terhubung: ${e.message}.`, 'error');
-  }
-}
-
-/* ═══════════════════════════════════════
-   UTILS
-═══════════════════════════════════════ */
-function showBanner(msg, type='info') {
-  const b = document.getElementById('statusBanner');
-  const styles = {
-    info:    'background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;',
-    error:   'background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;',
-    success: 'background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;',
-    warn:    'background:#fffbeb;border:1px solid #fde68a;color:#92400e;',
+  // Application State
+  const state = {
+    selectedProvince: 'Nasional',
+    selectedCommodity: null,
+    weightKg: 1,
+    chartMode: 'detail', // 'detail' | 'multi'
+    categoryFilter: 'all',
+    searchQuery: '',
+    sortKey: 'forecast_3m_pct',
+    sortDir: 'desc',
+    comparisonView: 'spike',
+    pricesPayload: null,
+    forecastPayload: null,
+    provincesList: [],
+    commoditiesList: [],
+    // Charts
+    mainChart: null,
+    compareChart: null,
+    xgbChart: null,
+    // XGBoost state
+    xgbInitialized: false,
+    xgbLastState: null,
+    heatmapData: null,
+    topNLimit: 10,
   };
-  b.style.cssText = (styles[type]||styles.info) + 'display:block;border-radius:9px;padding:10px 16px;font-size:12.5px;font-weight:500;';
-  b.innerHTML = msg;
-  if (type === 'success') setTimeout(() => { b.style.display='none'; }, 4000);
-}
 
-function riskClass(label) {
-  return RISK_LABEL[label] || 'stabil';
-}
-
-/* ═══════════════════════════════════════
-   HORIZON SLIDER
-═══════════════════════════════════════ */
-document.getElementById('horizonSlider').addEventListener('input', function() {
-  document.getElementById('horizonVal').textContent = `${this.value} hari`;
-});
-
-/* ═══════════════════════════════════════
-   TOP N SIDEBAR
-═══════════════════════════════════════ */
-function setTopN(n, el) {
-  topNValue = n;
-  document.querySelectorAll('.topn-pill').forEach(p => p.classList.remove('active'));
-  el.classList.add('active');
-}
-
-/* ═══════════════════════════════════════
-   TOP N PANEL (kecil, sinkron dengan heatmap)
-═══════════════════════════════════════ */
-function setTopNSm(n, el) {
-  topNSmValue = n;
-  document.querySelectorAll('.topn-pill-sm').forEach(p => p.classList.remove('active'));
-  el.classList.add('active');
-  if (allHeatmapData) renderTopN(allHeatmapData);
-}
-
-/* ═══════════════════════════════════════
-   GRAFIK PREDIKSI + PERBANDINGAN 3 BULAN
-═══════════════════════════════════════ */
-async function loadGrafik() {
-  const provinsi  = document.getElementById('selProvinsi').value;
-  const komoditas = document.getElementById('selKomoditas').value;
-  const horizon   = parseInt(document.getElementById('horizonSlider').value);
-
-  if (!provinsi || !komoditas) {
-    showBanner('Pilih provinsi dan komoditas terlebih dahulu.', 'warn');
-    return;
+  /* ═══════════════════════════════════════════════════════════════════
+     HELPERS
+     ═══════════════════════════════════════════════════════════════════ */
+  function escHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
-  const btn  = document.getElementById('btnPredict');
-  const icon = document.getElementById('btnPredictIcon');
-  btn.disabled = true;
-  icon.className = 'fa fa-circle-notch fa-spin';
+  function fmtRp(val) {
+    return PanenUI.formatRupiah(Math.round((Number(val) || 0) * state.weightKg));
+  }
 
-  const placeholder = document.getElementById('grafikPlaceholder');
-  placeholder.style.display = 'none';
+  function fmtRpBase(val) {
+    return PanenUI.formatRupiah(Math.round(Number(val) || 0));
+  }
 
-  try {
-    // Selalu ambil minimal 60 hari proyeksi agar Bulan Saat Ini (H+1..30) & Bulan Depan (H+31..60) terhitung penuh
-    const fetchHorizon = Math.max(horizon, 60);
-    const [predRes, latestRes] = await Promise.all([
-      fetch(`${API}/api/predict-week`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ provinsi, komoditas, horizon: fetchHorizon })
-      }),
-      fetch(`${API}/api/get-latest-data?provinsi=${encodeURIComponent(provinsi)}&komoditas=${encodeURIComponent(komoditas)}&days=30`)
-    ]);
+  function unitSuffix() {
+    return state.weightKg === 1 ? '/kg' : `/${state.weightKg} kg`;
+  }
 
-    if (!predRes.ok) throw new Error('Gagal mengambil data prediksi');
-    const predData = await predRes.json();
-    if (predData.status !== 'success') throw new Error(predData.message || 'Error dari backend');
+  function getChartColors() {
+    const isDark = PanenUI.getTheme() === 'dark';
+    return {
+      text: isDark ? '#bae6d0' : '#344a2f',
+      muted: isDark ? '#7da792' : '#6b7f66',
+      grid: isDark ? 'rgba(52, 211, 153, 0.12)' : 'rgba(12, 29, 20, 0.08)',
+      tooltipBg: isDark ? 'rgba(5, 20, 13, 0.96)' : 'rgba(11, 38, 25, 0.95)',
+      tooltipBorder: isDark ? 'rgba(52, 211, 153, 0.4)' : 'rgba(16, 185, 129, 0.35)',
+    };
+  }
 
-    let histPrices = [];
-    if (latestRes.ok) {
-      const latestData = await latestRes.json();
-      if (latestData.status === 'success' && latestData.data && Array.isArray(latestData.data.prices)) {
-        histPrices = latestData.data.prices.filter(v => typeof v === 'number' && !Number.isNaN(v));
+  function classifyCategory(item) {
+    const c = (item.category || '').toLowerCase();
+    const n = (item.commodity || '').toLowerCase();
+    if (c.includes('pokok') || c.includes('karbo') || n.includes('beras') || n.includes('sagu') || n.includes('jagung') || n.includes('singkong') || n.includes('ubi')) return 'pokok';
+    if (c.includes('protein') || n.includes('ayam') || n.includes('telur') || n.includes('sapi') || n.includes('ikan')) return 'protein';
+    if (c.includes('bumbu') || c.includes('horti') || n.includes('cabai') || n.includes('bawang')) return 'bumbu';
+    return 'lainnya';
+  }
+
+  function riskRank(tier) {
+    const norm = PanenUI.normalizeStatus(tier);
+    return (PanenUI.STATUS_META[norm] || PanenUI.STATUS_META.Aman).rank;
+  }
+
+  function pctPillClass(pct) {
+    const n = Number(pct) || 0;
+    if (n >= 8) return 'delta-up';
+    if (n >= 3.5) return 'delta-warn';
+    if (n <= -1) return 'delta-down';
+    return 'delta-flat';
+  }
+
+  function resolveProvinceParam(raw, list) {
+    if (!raw) return 'Nasional';
+    const clean = decodeURIComponent(String(raw)).trim();
+    const low = clean.toLowerCase();
+    if (low === 'nasional' || low === 'indonesia' || low === 'all') return 'Nasional';
+    const aliased = REGION_ALIASES[low] || clean;
+    if (Array.isArray(list) && list.length) {
+      const exact = list.find(p => p.toLowerCase() === aliased.toLowerCase());
+      if (exact) return exact;
+      const partial = list.find(p => p.toLowerCase().includes(aliased.toLowerCase()) || aliased.toLowerCase().includes(p.toLowerCase()));
+      if (partial) return partial;
+    }
+    return aliased;
+  }
+
+  function updateSupplyChainLinks(province) {
+    const targetProv = province && province !== 'Nasional' ? province : 'Papua';
+    const url = `/supply-chain?province=${encodeURIComponent(targetProv)}`;
+    const heroBtn = document.getElementById('heroSupplyChainCta');
+    const hedgeBtn = document.getElementById('hedgeCtaLink');
+    const bottomBtn = document.getElementById('bottomSupplyChainCta');
+    if (heroBtn) {
+      heroBtn.href = url;
+      heroBtn.querySelector('span').textContent = province === 'Nasional'
+        ? 'Optimasi Stok AI Supply Chain MBG'
+        : `Optimasi Supply Chain MBG · ${province}`;
+    }
+    if (hedgeBtn) hedgeBtn.href = url;
+    if (bottomBtn) {
+      bottomBtn.href = url;
+      bottomBtn.querySelector('span').textContent = province === 'Nasional'
+        ? 'Buka AI Supply Chain MBG'
+        : `Lindungi Stok MBG ${province}`;
+    }
+  }
+
+  function updateUrlParams(province, commodity) {
+    try {
+      const url = new URL(window.location.href);
+      if (province && province !== 'Nasional') {
+        url.searchParams.set('province', province);
+        url.searchParams.delete('region');
+      } else {
+        url.searchParams.delete('province');
+        url.searchParams.delete('region');
+      }
+      if (commodity) url.searchParams.set('commodity', commodity);
+      window.history.replaceState({}, '', url.toString());
+    } catch (_) {}
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     FALLBACK GENERATOR (ONLY USED IF BACKEND IS OFFLINE)
+     ═══════════════════════════════════════════════════════════════════ */
+  function buildFallbackPrices(province) {
+    const isPapua = /papua|maluku/i.test(province);
+    const isNtt = /nusa tenggara timur|gorontalo|sulawesi tenggara/i.test(province);
+    const primary = isPapua ? 'Sagu' : (isNtt ? 'Jagung Pipilan' : 'Beras Medium');
+    const secondary = isPapua ? ['Singkong/Ubi Kayu', 'Beras Medium'] : (isNtt ? ['Singkong/Ubi Kayu', 'Beras Medium'] : ['Beras Premium', 'Jagung Pipilan']);
+    const mult = isPapua ? 1.18 : (isNtt ? 1.06 : 1.0);
+    const defs = [
+      ['Beras Medium', 'Pangan Pokok', 13800, 3.2],
+      ['Beras Premium', 'Pangan Pokok', 15600, 3.6],
+      ['Sagu', 'Pangan Pokok', isPapua ? 10900 : 14200, isPapua ? 2.1 : 3.4],
+      ['Jagung Pipilan', 'Pangan Pokok', isNtt ? 7400 : 8600, 4.8],
+      ['Singkong/Ubi Kayu', 'Pangan Pokok', 6200, 2.5],
+      ['Gula Pasir', 'Gula & Minyak', 17800, 4.1],
+      ['Minyak Goreng', 'Gula & Minyak', 18400, 3.9],
+      ['Daging Ayam Ras', 'Protein', 38200, 6.2],
+      ['Telur Ayam Ras', 'Protein', 30600, 5.5],
+      ['Daging Sapi Murni', 'Protein', 136500, 3.1],
+      ['Cabai Rawit Merah', 'Bumbu & Hortikultura', 54800, 12.4],
+      ['Bawang Merah', 'Bumbu & Hortikultura', 39400, 9.6],
+      ['Bawang Putih', 'Bumbu & Hortikultura', 41200, 4.7],
+    ];
+    const now = new Date();
+    const items = defs.map(([name, cat, base, f3]) => {
+      const cur = Math.round(base * (name === primary ? 0.96 : mult) / 50) * 50;
+      const m1 = Math.round(cur * (1 + f3 * 0.34 / 100));
+      const m2 = Math.round(cur * (1 + f3 * 0.68 / 100));
+      const m3 = Math.round(cur * (1 + f3 / 100));
+      const tier = f3 >= 12 ? 'Krisis' : (f3 >= 8 ? 'Siaga' : (f3 >= 4 ? 'Waspada' : 'Aman'));
+      const meta = PanenUI.getStatusMeta(tier);
+      const hist = [-3, -2, -1].map(offset => {
+        const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+        return { label: `${BULAN_SHORT[d.getMonth()]}`, month: `${BULAN_SHORT[d.getMonth()]} ${d.getFullYear()}`, price: Math.round(cur * (1 + offset * 0.012)) };
+      });
+      const fcast = [1, 2, 3].map((hm, idx) => {
+        const d = new Date(now.getFullYear(), now.getMonth() + hm, 1);
+        const p = [m1, m2, m3][idx];
+        const band = Math.round(p * (0.03 + idx * 0.018));
+        return {
+          horizon_month: hm,
+          label: `Bulan +${hm}`,
+          month: `${BULAN_SHORT[d.getMonth()]} ${d.getFullYear()}`,
+          price: p,
+          lower: p - band,
+          upper: p + band,
+          pct_change: Number(((p - cur) / cur * 100).toFixed(1)),
+        };
+      });
+      return {
+        commodity: name,
+        category: cat,
+        unit: 'Rp/kg',
+        is_primary_staple: name === primary,
+        is_secondary_staple: secondary.includes(name),
+        current_price: cur,
+        national_avg_price: base,
+        disparity_vs_national_pct: Number(((cur - base) / base * 100).toFixed(1)),
+        delta_24h_pct: Number(((f3 / 6) - 0.3).toFixed(1)),
+        history_3m: hist,
+        forecast_3m: fcast,
+        forecast_3m_end_price: m3,
+        forecast_3m_pct: f3,
+        trend: f3 > 3 ? 'naik' : 'stabil',
+        risk_tier: tier,
+        risk_color: meta.color,
+        driver_reason: name === primary
+          ? `Pasokan lokal ${primary} di ${province} menjaga stabilitas akses pangan pokok masyarakat.`
+          : `Dipengaruhi pola musiman panen, biaya distribusi antar-pulau, dan permintaan pasar menjelang kuartal mendatang.`,
+        hedge_signal: f3 >= 8 ? 'Beli Awal / Kontrak Panen' : (f3 >= 4 ? 'Siapkan Buffer 14 Hari' : 'Pengadaan Reguler'),
+        data_source: 'Fallback Cache',
+      };
+    });
+    const mostVol = [...items].sort((a, b) => b.forecast_3m_pct - a.forecast_3m_pct)[0];
+    const primItem = items.find(i => i.is_primary_staple) || items[0];
+    return {
+      status: 'fallback',
+      updated_at: new Date().toISOString(),
+      selected_province: province,
+      provinces_list: ['Nasional', 'Papua', 'Papua Barat', 'Maluku', 'Nusa Tenggara Timur', 'DKI Jakarta', 'Jawa Barat', 'Jawa Tengah', 'Jawa Timur', 'Sumatera Utara', 'Sulawesi Selatan'],
+      commodities_list: defs.map(d => d[0]),
+      region_profile: {
+        province,
+        primary_staple: primary,
+        secondary_staples: secondary,
+        staple_group: isPapua ? 'sagu' : (isNtt ? 'jagung' : 'beras'),
+        status: isPapua ? 'Aman' : (isNtt ? 'Waspada' : 'Aman'),
+        color: isPapua ? '#10b981' : (isNtt ? '#eab308' : '#10b981'),
+        resilience_score: isPapua ? 76.4 : (isNtt ? 68.2 : 79.5),
+        explanation: isPapua
+          ? `Ketahanan pangan ${province} dievaluasi dengan Sagu & Umbi sebagai pangan pokok primer lokal, bukan bias beras semata.`
+          : `Profil harga dan ketersediaan pangan pokok utama (${primary}) terpantau aktif untuk perencanaan stok 3 bulan.`,
+      },
+      items,
+      summary: {
+        avg_forecast_3m_pct: Number((items.reduce((s, i) => s + i.forecast_3m_pct, 0) / items.length).toFixed(1)),
+        most_volatile: { commodity: mostVol.commodity, forecast_3m_pct: mostVol.forecast_3m_pct, current_price: mostVol.current_price },
+        primary_staple_item: { commodity: primItem.commodity, current_price: primItem.current_price, forecast_3m_pct: primItem.forecast_3m_pct },
+        price_status: 'Terkendali dengan Pantauan Hortikultura',
+      },
+    };
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     DATA FETCHING: /api/staples/prices & /api/staples/forecast
+     ═══════════════════════════════════════════════════════════════════ */
+  async function loadRegionPrices(province, opts) {
+    const o = Object.assign({ keepCommodity: false, silent: false, _retried: false }, opts || {});
+    const target = province || 'Nasional';
+
+    try {
+      const res = await fetch(`${API}/api/staples/prices?province=${encodeURIComponent(target)}`, {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data || !Array.isArray(data.items) || !data.items.length) {
+        throw new Error('Payload /api/staples/prices kosong');
+      }
+      if (!o._retried && target.toLowerCase() !== 'nasional' &&
+          (data.selected_province || '').toLowerCase() === 'nasional' &&
+          Array.isArray(data.provinces_list) && data.provinces_list.length) {
+        const resolved = resolveProvinceParam(target, data.provinces_list);
+        if (resolved && resolved !== 'Nasional' && resolved !== target) {
+          return loadRegionPrices(resolved, Object.assign({}, o, { _retried: true }));
+        }
+      }
+      state.pricesPayload = data;
+    } catch (err) {
+      console.warn('[prediksi] Fallback /api/staples/prices:', err);
+      state.pricesPayload = buildFallbackPrices(target);
+      if (!o.silent) {
+        PanenUI.toast('Menampilkan data cadangan lokal (server belum merespons)', 'warning', 2600);
       }
     }
 
-    lastGrafikState = {
-      provinsi,
-      komoditas,
-      horizon,
-      lastDataDate: predData.last_data_date || '',
-      allPredictions: predData.predictions || [],
-      histPrices,
+    const payload = state.pricesPayload;
+    state.selectedProvince = payload.selected_province || target;
+    state.provincesList = payload.provinces_list || [];
+    state.commoditiesList = payload.commodities_list || payload.items.map(i => i.commodity);
+
+    populateRegionSelect();
+    populateComparisonCommoditySelect();
+    syncPresetChips();
+
+    // Pick active commodity: keep user choice if valid, else focus Primary Staple of selected region!
+    const items = payload.items || [];
+    const primaryItem = items.find(i => i.is_primary_staple) || items[0];
+    if (!o.keepCommodity || !items.some(i => i.commodity === state.selectedCommodity)) {
+      state.selectedCommodity = primaryItem ? primaryItem.commodity : (items[0]?.commodity || 'Beras Medium');
+    }
+
+    updateUrlParams(state.selectedProvince, state.selectedCommodity);
+    updateSupplyChainLinks(state.selectedProvince);
+
+    renderHeroAndKPIs();
+    renderCommodityRail();
+    renderMainForecastChart();
+    renderMilestoneSidebar();
+    renderStaplesTable();
+    renderBottomCta();
+
+    // Sync regional comparison chart with selected commodity
+    await loadRegionalComparison(state.selectedCommodity);
+
+    // Sync XGBoost province dropdown if matching
+    const selProv = document.getElementById('selProvinsi');
+    if (selProv && state.selectedProvince !== 'Nasional') {
+      const matchOpt = Array.from(selProv.options).find(opt => opt.value.toLowerCase() === state.selectedProvince.toLowerCase());
+      if (matchOpt) selProv.value = matchOpt.value;
+    }
+  }
+
+  async function loadRegionalComparison(commodity) {
+    const comm = commodity || state.selectedCommodity || 'Beras Medium';
+    const sel = document.getElementById('comparisonCommoditySelect');
+    if (sel && sel.value !== comm) sel.value = comm;
+
+    try {
+      const res = await fetch(`${API}/api/staples/forecast?commodity=${encodeURIComponent(comm)}`, {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data || !Array.isArray(data.provinces)) throw new Error('Payload /api/staples/forecast tidak valid');
+      state.forecastPayload = data;
+    } catch (err) {
+      console.warn('[prediksi] Fallback /api/staples/forecast:', err);
+      state.forecastPayload = buildFallbackComparison(comm);
+    }
+
+    renderRegionalComparison();
+  }
+
+  function buildFallbackComparison(commodity) {
+    const provs = [
+      ['Papua Pegunungan', 'Sagu', 1.32, 8.8],
+      ['Papua', 'Sagu', 1.20, 3.1],
+      ['Papua Barat', 'Sagu', 1.18, 4.2],
+      ['Maluku', 'Sagu', 1.14, 3.6],
+      ['Nusa Tenggara Timur', 'Jagung Pipilan', 1.09, 7.4],
+      ['DKI Jakarta', 'Beras Medium', 1.07, 5.1],
+      ['Sumatera Utara', 'Beras Medium', 1.02, 6.3],
+      ['Jawa Barat', 'Beras Medium', 0.99, 4.9],
+      ['Jawa Timur', 'Beras Medium', 0.95, 5.4],
+      ['Sulawesi Selatan', 'Beras Medium', 0.93, 2.8],
+    ];
+    const base = 15000;
+    const rows = provs.map(([p, ps, m, pct]) => {
+      const cur = Math.round(base * m);
+      const m3 = Math.round(cur * (1 + pct / 100));
+      const tier = pct >= 8 ? 'Siaga' : (pct >= 4 ? 'Waspada' : 'Aman');
+      return {
+        province: p,
+        primary_staple: ps,
+        is_primary_staple: ps === commodity,
+        current_price: cur,
+        month_1: Math.round(cur * (1 + pct * 0.33 / 100)),
+        month_2: Math.round(cur * (1 + pct * 0.67 / 100)),
+        month_3: m3,
+        lower_m3: Math.round(m3 * 0.94),
+        upper_m3: Math.round(m3 * 1.06),
+        forecast_3m_pct: pct,
+        trend: pct > 3 ? 'naik' : 'stabil',
+        risk_tier: tier,
+        risk_color: PanenUI.getStatusMeta(tier).color,
+        driver_reason: 'Dinamika pasokan wilayah & distribusi logistik.',
+      };
+    });
+    return {
+      status: 'fallback',
+      commodity,
+      unit: 'Rp/kg',
+      national_current_avg: base,
+      national_forecast_m3_avg: Math.round(base * 1.052),
+      national_forecast_3m_pct: 5.2,
+      provinces: rows,
     };
-
-    updateHeaderPeriod(lastGrafikState.lastDataDate);
-    renderAllPredictionViews();
-
-    showBanner(
-      `✅ Prediksi dimuat: ${komoditas} (${fmtKg(currentWeightKg)}) di ${provinsi} — perbandingan 3 bulan & grafik ${horizon} hari`,
-      'success'
-    );
-
-  } catch(e) {
-    placeholder.style.display = 'flex';
-    showBanner(`Gagal memuat prediksi: ${e.message}`, 'error');
   }
 
-  btn.disabled = false;
-  icon.className = 'fa fa-chart-line';
-}
+  /* ═══════════════════════════════════════════════════════════════════
+     POPULATE DROPDOWNS & PRESETS
+     ═══════════════════════════════════════════════════════════════════ */
+  function populateRegionSelect() {
+    const sel = document.getElementById('regionSelect');
+    if (!sel) return;
+    const list = state.provincesList.length ? state.provincesList : ['Nasional'];
+    const hasNasional = list.some(p => p.toLowerCase() === 'nasional');
+    const finalList = hasNasional ? list : ['Nasional', ...list];
 
-function avgArr(arr) {
-  if (!arr.length) return 0;
-  return arr.reduce((a, b) => a + b, 0) / arr.length;
-}
-
-function buildDiffPill(diffRp, diffPct, refLabel) {
-  if (Math.abs(diffPct) < 1.0) {
-    const sign = diffPct >= 0 ? '+' : '';
-    return `<span class="diff-pill diff-flat"><i class="fa fa-minus"></i> Stabil / Hampir Sama (${sign}${diffPct.toFixed(2)}% vs ${refLabel})</span>`;
+    sel.innerHTML = finalList.map(p => {
+      let label = p;
+      if (p === 'Nasional') label = '🇮🇩 Nasional (Rata-rata 38 Provinsi)';
+      else if (/papua|maluku/i.test(p)) label = `${p} · Pangan Lokal: Sagu`;
+      else if (/nusa tenggara timur|gorontalo|sulawesi tenggara/i.test(p)) label = `${p} · Pangan Lokal: Jagung`;
+      return `<option value="${escHtml(p)}">${escHtml(label)}</option>`;
+    }).join('');
+    sel.value = state.selectedProvince;
+    const count = finalList.filter(p => p !== 'Nasional').length;
+    document.getElementById('heroSyncTag').textContent = `${count} Provinsi`;
   }
-  if (diffPct > 0) {
-    return `<span class="diff-pill diff-up"><i class="fa fa-arrow-trend-up"></i> Naik +${fmtRp(Math.abs(diffRp))} (+${diffPct.toFixed(1)}% vs ${refLabel})</span>`;
+
+  function populateComparisonCommoditySelect() {
+    const sel = document.getElementById('comparisonCommoditySelect');
+    if (!sel) return;
+    const list = state.commoditiesList.length ? state.commoditiesList : ['Beras Medium'];
+    sel.innerHTML = list.map(c => `<option value="${escHtml(c)}">${escHtml(c)}</option>`).join('');
+    if (state.selectedCommodity) sel.value = state.selectedCommodity;
   }
-  return `<span class="diff-pill diff-down"><i class="fa fa-arrow-trend-down"></i> Turun -${fmtRp(Math.abs(diffRp))} (${diffPct.toFixed(1)}% vs ${refLabel})</span>`;
-}
 
-function renderAllPredictionViews() {
-  if (!lastGrafikState) return;
-  const { provinsi, komoditas, horizon, allPredictions, histPrices } = lastGrafikState;
-  const w = currentWeightKg;
-  const m = getThreeMonthsInfo();
-  const unitLabel = w === 1 ? '1 kg' : fmtKg(w);
+  function syncPresetChips() {
+    document.querySelectorAll('#presetChips .preset-chip').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.region.toLowerCase() === state.selectedProvince.toLowerCase());
+    });
+  }
 
-  // Hitung rata-rata per kg untuk 3 periode:
-  // Bulan Lalu = rata-rata 30 hari historis terakhir
-  // Bulan Saat Ini = rata-rata proyeksi H+1..H+30
-  // Bulan Depan = rata-rata proyeksi H+31..H+60
-  const curSlice  = allPredictions.slice(0, 30).map(p => p.price);
-  const nextSlice = allPredictions.slice(30, 60).map(p => p.price);
+  /* ═══════════════════════════════════════════════════════════════════
+     RENDER 1: HERO & KPI CARDS
+     ═══════════════════════════════════════════════════════════════════ */
+  function renderHeroAndKPIs() {
+    const payload = state.pricesPayload;
+    if (!payload) return;
+    const profile = payload.region_profile || {};
+    const summary = payload.summary || {};
+    const items = payload.items || [];
+    const primaryName = profile.primary_staple || summary.primary_staple_item?.commodity || 'Beras Medium';
+    const primaryItem = items.find(i => i.is_primary_staple) || items.find(i => i.commodity === primaryName) || items[0];
+    const secondary = Array.isArray(profile.secondary_staples) && profile.secondary_staples.length
+      ? profile.secondary_staples.join(', ')
+      : '';
 
-  const prevAvgKg = histPrices.length ? avgArr(histPrices) : (curSlice[0] || 0);
-  const currAvgKg = avgArr(curSlice);
-  const nextAvgKg = nextSlice.length ? avgArr(nextSlice) : currAvgKg;
+    // Hero titles & local staple badge
+    document.getElementById('heroRegionTitle').textContent = state.selectedProvince;
+    const iconClass = /sagu/i.test(primaryName)
+      ? 'fa-tree'
+      : (/jagung/i.test(primaryName) ? 'fa-seedling' : 'fa-wheat-awn');
 
-  const prevVal = prevAvgKg * w;
-  const currVal = currAvgKg * w;
-  const nextVal = nextAvgKg * w;
+    document.getElementById('heroPrimaryStaplePill').innerHTML = `
+      <i class="fa-solid ${iconClass}"></i>
+      <span>Pangan Pokok Primer: ${escHtml(primaryName)}${secondary ? ` · Sekunder: ${escHtml(secondary)}` : ''}</span>
+    `;
+    document.getElementById('heroRegionExplanation').textContent =
+      profile.explanation || `Evaluasi ketahanan pangan ${state.selectedProvince} memprioritaskan ${primaryName} sebagai pangan pokok lokal utama.`;
 
-  const diffCurrRp  = currVal - prevVal;
-  const diffCurrPct = prevAvgKg ? ((currAvgKg - prevAvgKg) / prevAvgKg) * 100 : 0;
+    // KPI 1: Primary Staple
+    const pPrice = (primaryItem?.current_price || summary.primary_staple_item?.current_price || 0) * state.weightKg;
+    const pPct = primaryItem?.forecast_3m_pct ?? summary.primary_staple_item?.forecast_3m_pct ?? 0;
+    PanenUI.animateNumber('#kpiPrimaryPrice', pPrice, {
+      formatter: v => PanenUI.formatRupiah(v),
+    });
+    document.getElementById('kpiPrimaryLabel').textContent = `Pangan Pokok Utama: ${primaryName}`;
+    document.getElementById('kpiPrimarySub').textContent =
+      `Harga saat ini (${unitSuffix()}) · Proyeksi Bln +3: ${fmtRp(primaryItem?.forecast_3m_end_price || 0)}`;
+    const kpiPDelta = document.getElementById('kpiPrimaryDelta');
+    kpiPDelta.className = `panen-kpi-delta ${pPct >= 8 ? 'up' : (pPct >= 4 ? 'warn' : 'good')}`;
+    kpiPDelta.innerHTML = `<i class="fa-solid ${pPct >= 0 ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down'}"></i> 3B ${PanenUI.formatPercent(pPct)}`;
 
-  const diffNextRp  = nextVal - currVal;
-  const diffNextPct = currAvgKg ? ((nextAvgKg - currAvgKg) / currAvgKg) * 100 : 0;
+    // KPI 2: Avg 3M Trend
+    const avgPct = Number(summary.avg_forecast_3m_pct ?? 0);
+    PanenUI.animateNumber('#kpiAvgTrendVal', avgPct, {
+      decimals: 1,
+      formatter: v => PanenUI.formatPercent(v),
+    });
+    const avgPill = document.getElementById('kpiAvgTrendPill');
+    avgPill.className = `panen-kpi-delta ${avgPct >= 7 ? 'up' : (avgPct >= 3.5 ? 'warn' : 'good')}`;
+    avgPill.textContent = avgPct >= 7 ? 'Tekanan Tinggi' : (avgPct >= 3.5 ? 'Cenderung Naik' : 'Terkendali');
+    document.getElementById('kpiAvgTrendSub').textContent =
+      `Rata-rata perubahan 3 bulan (${items.length} komoditas) di ${state.selectedProvince}`;
 
-  const prevMin = (histPrices.length ? Math.min(...histPrices) : prevAvgKg) * w;
-  const prevMax = (histPrices.length ? Math.max(...histPrices) : prevAvgKg) * w;
-  const currMin = (curSlice.length ? Math.min(...curSlice) : currAvgKg) * w;
-  const currMax = (curSlice.length ? Math.max(...curSlice) : currAvgKg) * w;
-  const nextMin = (nextSlice.length ? Math.min(...nextSlice) : nextAvgKg) * w;
-  const nextMax = (nextSlice.length ? Math.max(...nextSlice) : nextAvgKg) * w;
+    // KPI 3: Most Volatile Commodity
+    const mv = summary.most_volatile || [...items].sort((a, b) => Math.abs(b.forecast_3m_pct) - Math.abs(a.forecast_3m_pct))[0] || {};
+    document.getElementById('kpiVolatileName').textContent = mv.commodity || '—';
+    const mvPct = Number(mv.forecast_3m_pct || 0);
+    const mvDelta = document.getElementById('kpiVolatileDelta');
+    mvDelta.className = `panen-kpi-delta ${mvPct >= 8 ? 'up' : 'warn'}`;
+    mvDelta.innerHTML = `<i class="fa-solid fa-bolt"></i> ${PanenUI.formatPercent(mvPct)}`;
+    document.getElementById('kpiVolatileSub').textContent =
+      `Saat ini ${fmtRp(mv.current_price || 0)} ${unitSuffix()} · Klik untuk lihat kurva`;
 
-  const perKgNote = (avgKg) => w === 1
-    ? ''
-    : `<div class="month-sub" style="font-family:var(--mono);color:var(--green-700);font-weight:600;">Harga satuan: ${fmtRp(avgKg)} / 1 kg</div>`;
+    // KPI 4: Region Status & Resilience
+    const statusTier = PanenUI.normalizeStatus(profile.status || 'Aman');
+    document.getElementById('kpiStatusBadge').innerHTML = PanenUI.statusBadgeHTML(statusTier, { pulse: true });
+    const score = Number(profile.resilience_score ?? 75);
+    PanenUI.animateNumber('#kpiResilienceScore', score, {
+      decimals: 1,
+      suffix: ' / 100',
+    });
+    document.getElementById('kpiStatusSub').textContent = summary.price_status
+      ? `Ketahanan Lokal: ${statusTier} · Tekanan Harga: ${summary.price_status}`
+      : `Indeks ketahanan pangan lokal ${state.selectedProvince} (0–100)`;
+  }
 
-  document.getElementById('monthCards').innerHTML = `
-    <div class="month-card">
-      <div class="month-card-top">
-        <span class="month-kicker">Bulan Lalu</span>
-        <span class="month-tag">Acuan Historis 30h</span>
-      </div>
-      <div class="month-name">${m.prevLabel}</div>
-      <div class="month-price">${fmtRp(prevVal)} <small>/ ${unitLabel}</small></div>
-      ${perKgNote(prevAvgKg)}
-      <div class="month-sub">Rentang: ${fmtRp(prevMin)} – ${fmtRp(prevMax)}</div>
-      <span class="diff-pill diff-flat"><i class="fa fa-clock-rotate-left"></i> Baseline Pembanding</span>
-    </div>
+  /* ═══════════════════════════════════════════════════════════════════
+     RENDER 2: COMMODITY QUICK SELECTOR RAIL
+     ═══════════════════════════════════════════════════════════════════ */
+  function renderCommodityRail() {
+    const rail = document.getElementById('commodityRail');
+    const items = state.pricesPayload?.items || [];
+    if (!rail || !items.length) return;
 
-    <div class="month-card current">
-      <div class="month-card-top">
-        <span class="month-kicker">Bulan Saat Ini</span>
-        <span class="month-tag">Proyeksi H+1 s/d H+30</span>
-      </div>
-      <div class="month-name">${m.currLabel}</div>
-      <div class="month-price">${fmtRp(currVal)} <small>/ ${unitLabel}</small></div>
-      ${perKgNote(currAvgKg)}
-      <div class="month-sub">Rentang: ${fmtRp(currMin)} – ${fmtRp(currMax)}</div>
-      ${buildDiffPill(diffCurrRp, diffCurrPct, 'Bulan Lalu')}
-    </div>
+    // Sort primary staple first, then secondary, then others
+    const ordered = [...items].sort((a, b) => {
+      if (a.is_primary_staple !== b.is_primary_staple) return a.is_primary_staple ? -1 : 1;
+      if (a.is_secondary_staple !== b.is_secondary_staple) return a.is_secondary_staple ? -1 : 1;
+      return 0;
+    });
 
-    <div class="month-card">
-      <div class="month-card-top">
-        <span class="month-kicker">Bulan Depan</span>
-        <span class="month-tag">Proyeksi H+31 s/d H+60</span>
-      </div>
-      <div class="month-name">${m.nextLabel}</div>
-      <div class="month-price">${fmtRp(nextVal)} <small>/ ${unitLabel}</small></div>
-      ${perKgNote(nextAvgKg)}
-      <div class="month-sub">Rentang: ${fmtRp(nextMin)} – ${fmtRp(nextMax)}</div>
-      ${buildDiffPill(diffNextRp, diffNextPct, 'Bulan Ini')}
-    </div>
-  `;
+    rail.innerHTML = ordered.map(item => {
+      const isActive = item.commodity === state.selectedCommodity;
+      const pct = Number(item.forecast_3m_pct || 0);
+      const pctCls = pct >= 8 ? 'pct-up' : (pct >= 3.5 ? 'pct-warn' : (pct < 0 ? 'pct-down' : 'pct-flat'));
+      return `
+        <button type="button"
+          class="commodity-chip ${item.is_primary_staple ? 'is-primary' : ''} ${isActive ? 'active' : ''}"
+          data-commodity="${escHtml(item.commodity)}">
+          ${item.is_primary_staple ? '<span class="star-badge"><i class="fa-solid fa-star"></i> POKOK</span>' : ''}
+          <span>${escHtml(item.commodity)}</span>
+          <span class="pct-mini ${pctCls}">${PanenUI.formatPercent(pct)}</span>
+        </button>`;
+    }).join('');
 
-  // Kalimat kesimpulan lugas: apakah ada perbedaan atau tidak
-  const hasDiffCurr = Math.abs(diffCurrPct) >= 1.0;
-  const hasDiffNext = Math.abs(diffNextPct) >= 1.0;
+    rail.querySelectorAll('.commodity-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectCommodity(btn.dataset.commodity);
+      });
+    });
+  }
 
-  const phraseCurr = !hasDiffCurr
-    ? `<strong>tidak ada perbedaan signifikan</strong> (${diffCurrPct >= 0 ? '+' : ''}${diffCurrPct.toFixed(2)}%) pada <strong>${m.currLabel}</strong> dibanding ${m.prevLabel}`
-    : (diffCurrPct > 0
-      ? `<strong>naik +${fmtRp(Math.abs(diffCurrRp))} (+${diffCurrPct.toFixed(1)}%)</strong> pada <strong>${m.currLabel}</strong> dibanding ${m.prevLabel}`
-      : `<strong>turun -${fmtRp(Math.abs(diffCurrRp))} (${diffCurrPct.toFixed(1)}%)</strong> pada <strong>${m.currLabel}</strong> dibanding ${m.prevLabel}`);
+  function selectCommodity(commodity) {
+    if (!commodity) return;
+    state.selectedCommodity = commodity;
+    updateUrlParams(state.selectedProvince, state.selectedCommodity);
+    renderCommodityRail();
+    renderMainForecastChart();
+    renderMilestoneSidebar();
+    renderStaplesTable();
+    loadRegionalComparison(commodity);
+  }
 
-  const phraseNext = !hasDiffNext
-    ? `kemudian <strong>cenderung stabil / tidak berubah signifikan</strong> (${diffNextPct >= 0 ? '+' : ''}${diffNextPct.toFixed(2)}%) di <strong>${m.nextLabel}</strong>.`
-    : (diffNextPct > 0
-      ? `lalu diproyeksikan <strong>kembali naik +${fmtRp(Math.abs(diffNextRp))} (+${diffNextPct.toFixed(1)}%)</strong> pada <strong>${m.nextLabel}</strong>.`
-      : `lalu diproyeksikan <strong>turun -${fmtRp(Math.abs(diffNextRp))} (${diffNextPct.toFixed(1)}%)</strong> pada <strong>${m.nextLabel}</strong>.`);
+  /* ═══════════════════════════════════════════════════════════════════
+     RENDER 3: ANIMATED MULTI-SERIES 3-MONTH FORECAST CHART (CHART.JS)
+     ═══════════════════════════════════════════════════════════════════ */
+  function renderMainForecastChart() {
+    const canvas = document.getElementById('chartForecast3M');
+    const items = state.pricesPayload?.items || [];
+    if (!canvas || !items.length) return;
 
-  const headline = (hasDiffCurr || hasDiffNext)
-    ? '<strong>Ada perbedaan harga antar bulan:</strong>'
-    : '<strong>Tidak ada perbedaan signifikan antar bulan:</strong>';
+    const item = items.find(i => i.commodity === state.selectedCommodity) || items[0];
+    const c = getChartColors();
+    const w = state.weightKg;
 
-  document.getElementById('diffSummaryBox').innerHTML = `
-    <i class="fa fa-circle-info"></i>
-    <div>
-      ${headline} Untuk <strong>${komoditas} (${unitLabel})</strong> di <strong>${provinsi}</strong>, harga ${phraseCurr}, ${phraseNext}
-    </div>
-  `;
-  document.getElementById('monthlyComparisonWrap').style.display = 'block';
+    if (state.mainChart) {
+      state.mainChart.destroy();
+      state.mainChart = null;
+    }
 
-  // Render grafik sesuai horizon pilihan user dengan tanggal riil mulai besok
-  const chartSlice = allPredictions.slice(0, horizon);
-  const startDate = new Date();
-  const labels = chartSlice.map(p => {
-    const d = new Date(startDate);
-    d.setDate(startDate.getDate() + p.day);
-    return `${d.getDate()} ${BULAN_SHORT[d.getMonth()]}`;
-  });
-  const prices = chartSlice.map(p => p.price * w);
-  const baselineSeries = chartSlice.map(() => prevVal);
+    const hist = Array.isArray(item.history_3m) ? item.history_3m : [];
+    const fcast = Array.isArray(item.forecast_3m) ? item.forecast_3m : [];
 
-  document.getElementById('grafikTitle').textContent =
-    `Grafik Prediksi ${komoditas} — ${provinsi} (${horizon} Hari ke Depan)`;
-  document.getElementById('grafikSub').textContent =
-    w === 1 ? 'Satuan: Rp / 1 kg · Garis putus-putus = Rata-rata Bulan Lalu'
-            : `Estimasi ${fmtKg(w)} (Dasar per 1 kg) · Garis putus-putus = Rata-rata Bulan Lalu`;
+    const labels = [
+      ...hist.map(h => h.month || h.label || 'Hist'),
+      'Saat Ini',
+      ...fcast.map(f => `${f.label || ('Bln +' + f.horizon_month)}${f.month ? ' (' + f.month.split(' ')[0] + ')' : ''}`),
+    ];
 
-  renderGrafik(labels, prices, baselineSeries, provinsi, komoditas, unitLabel, w);
-}
+    const histCount = hist.length;
+    const totalLen = labels.length;
 
-function renderGrafik(labels, prices, baselineSeries, provinsi, komoditas, unitLabel, weightKg) {
-  const canvas = document.getElementById('chartPrediksi');
+    const datasets = [];
+    const titleEl = document.getElementById('mainChartTitle');
+    const subEl = document.getElementById('mainChartSubtitle');
 
-  if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+    if (state.chartMode === 'detail') {
+      const primaryBadgeText = item.is_primary_staple ? ' ★ Pangan Pokok Primer' : '';
+      titleEl.textContent = `Proyeksi 3 Bulan: ${item.commodity}${primaryBadgeText} — ${state.selectedProvince}`;
+      subEl.textContent = `Skala ${unitSuffix()} · Garis solid = historis & realtime · Garis putus-putus = prediksi 3 bulan · Area arsir = pita kepercayaan (Lower–Upper)`;
 
-  // Warna gradient
-  const ctx = canvas.getContext('2d');
-  const gradient = ctx.createLinearGradient(0, 0, 0, 260);
-  gradient.addColorStop(0, 'rgba(34,197,94,0.25)');
-  gradient.addColorStop(1, 'rgba(34,197,94,0.01)');
+      const historicalSeries = new Array(totalLen).fill(null);
+      hist.forEach((h, idx) => { historicalSeries[idx] = Math.round(h.price * w); });
+      historicalSeries[histCount] = Math.round(item.current_price * w);
 
-  chartInstance = new Chart(canvas, {
-    type: 'line',
-    data: {
-      labels,
-      datasets: [
+      const forecastSeries = new Array(totalLen).fill(null);
+      const upperSeries = new Array(totalLen).fill(null);
+      const lowerSeries = new Array(totalLen).fill(null);
+
+      forecastSeries[histCount] = Math.round(item.current_price * w);
+      upperSeries[histCount] = Math.round(item.current_price * w);
+      lowerSeries[histCount] = Math.round(item.current_price * w);
+
+      fcast.forEach((f, idx) => {
+        const pos = histCount + 1 + idx;
+        forecastSeries[pos] = Math.round(f.price * w);
+        upperSeries[pos] = Math.round((f.upper ?? f.price * 1.05) * w);
+        lowerSeries[pos] = Math.round((f.lower ?? f.price * 0.95) * w);
+      });
+
+      const accentColor = item.forecast_3m_pct >= 8 ? '#ef4444' : (item.forecast_3m_pct >= 4 ? '#f97316' : '#10b981');
+      const bandColor = item.forecast_3m_pct >= 8
+        ? 'rgba(239, 68, 68, 0.16)'
+        : (item.forecast_3m_pct >= 4 ? 'rgba(249, 115, 22, 0.16)' : 'rgba(16, 185, 129, 0.17)');
+
+      datasets.push(
         {
-          label: `Proyeksi ${komoditas} (${unitLabel})`,
-          data: prices,
-          borderColor: '#16a34a',
-          backgroundColor: gradient,
-          borderWidth: 2,
-          pointRadius: labels.length <= 35 ? 3 : 0,
-          pointHoverRadius: 5,
-          pointBackgroundColor: '#16a34a',
-          tension: 0.35,
-          fill: true,
+          label: 'Batas Atas (Upper CI)',
+          data: upperSeries,
+          borderColor: 'rgba(148, 163, 184, 0.35)',
+          borderWidth: 1,
+          borderDash: [3, 3],
+          pointRadius: 0,
+          tension: 0.32,
+          fill: false,
         },
         {
-          label: `Rata-rata Bulan Lalu (${unitLabel})`,
-          data: baselineSeries,
-          borderColor: '#94a3b8',
-          borderWidth: 1.5,
-          borderDash: [6, 4],
+          label: 'Pita Kepercayaan (Lower–Upper)',
+          data: lowerSeries,
+          borderColor: 'rgba(148, 163, 184, 0.35)',
+          borderWidth: 1,
+          borderDash: [3, 3],
+          backgroundColor: bandColor,
           pointRadius: 0,
-          pointHoverRadius: 0,
+          tension: 0.32,
+          fill: '-1',
+        },
+        {
+          label: `Historis & Saat Ini (${unitSuffix()})`,
+          data: historicalSeries,
+          borderColor: '#06b6d4',
+          backgroundColor: 'rgba(6, 182, 212, 0.14)',
+          borderWidth: 2.8,
+          pointRadius: 4.5,
+          pointHoverRadius: 7,
+          pointBackgroundColor: '#06b6d4',
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 1.5,
+          tension: 0.3,
+          fill: false,
+        },
+        {
+          label: `Prediksi AI 3 Bulan (${unitSuffix()})`,
+          data: forecastSeries,
+          borderColor: accentColor,
+          backgroundColor: accentColor,
+          borderWidth: 3,
+          borderDash: [7, 5],
+          pointRadius: 5.5,
+          pointHoverRadius: 8,
+          pointBackgroundColor: accentColor,
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 2,
+          tension: 0.32,
           fill: false,
         }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: {
-          display: true,
-          position: 'top',
-          align: 'end',
-          labels: {
-            boxWidth: 14,
-            font: { family: "'Plus Jakarta Sans', sans-serif", size: 11 },
-            color: '#5a6e57',
-          }
+      );
+
+      if (item.national_avg_price && state.selectedProvince !== 'Nasional') {
+        datasets.push({
+          label: `Acuan Nasional (${fmtRp(item.national_avg_price)})`,
+          data: new Array(totalLen).fill(Math.round(item.national_avg_price * w)),
+          borderColor: '#94a3b8',
+          borderWidth: 1.4,
+          borderDash: [4, 4],
+          pointRadius: 0,
+          fill: false,
+        });
+      }
+    } else {
+      // Multi-commodity comparison (Primary staple + 3 key items, indexed % change vs Saat Ini so scales compare cleanly!)
+      titleEl.textContent = `Komparasi Tren 3 Bulan Multi-Komoditas (% vs Saat Ini) — ${state.selectedProvince}`;
+      subEl.textContent = `Normalisasi indeks perubahan (%) terhadap harga saat ini (0%) untuk membandingkan laju kenaikan antar komoditas pokok`;
+
+      const palette = ['#10b981', '#ef4444', '#f97316', '#06b6d4'];
+      const picked = [];
+      const addUnique = (cand) => {
+        if (cand && !picked.some(x => x.commodity === cand.commodity) && picked.length < 4) picked.push(cand);
+      };
+      addUnique(items.find(i => i.is_primary_staple));
+      addUnique(item);
+      addUnique([...items].sort((a, b) => b.forecast_3m_pct - a.forecast_3m_pct)[0]);
+      addUnique(items.find(i => /telur/i.test(i.commodity)));
+      addUnique(items.find(i => /beras medium/i.test(i.commodity)));
+      items.forEach(addUnique);
+
+      picked.forEach((it, idx) => {
+        const base = it.current_price || 1;
+        const hArr = (it.history_3m || []).map(h => Number(((h.price - base) / base * 100).toFixed(2)));
+        const fArr = (it.forecast_3m || []).map(f => Number(((f.price - base) / base * 100).toFixed(2)));
+        const series = [...hArr, 0, ...fArr];
+        datasets.push({
+          label: `${it.commodity}${it.is_primary_staple ? ' (Pokok)' : ''}`,
+          data: series,
+          borderColor: palette[idx % palette.length],
+          backgroundColor: palette[idx % palette.length],
+          borderWidth: it.is_primary_staple ? 3.2 : 2.3,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          tension: 0.32,
+          fill: false,
+          segment: {
+            borderDash: ctx => ctx.p0DataIndex >= histCount ? [6, 4] : undefined,
+          },
+        });
+      });
+    }
+
+    state.mainChart = new Chart(canvas, {
+      type: 'line',
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        animation: { duration: 750, easing: 'easeOutQuart' },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'end',
+            labels: {
+              usePointStyle: true,
+              boxWidth: 10,
+              color: c.text,
+              font: { family: "'Plus Jakarta Sans', sans-serif", size: 11.5, weight: '600' },
+              filter: (legendItem) => legendItem.text !== 'Batas Atas (Upper CI)',
+            },
+          },
+          tooltip: {
+            backgroundColor: c.tooltipBg,
+            borderColor: c.tooltipBorder,
+            borderWidth: 1,
+            padding: 12,
+            titleFont: { family: "'Plus Jakarta Sans', sans-serif", size: 12.5, weight: '700' },
+            bodyFont: { family: "'JetBrains Mono', monospace", size: 11.5 },
+            callbacks: {
+              label: (ctx) => {
+                if (ctx.parsed.y === null || ctx.parsed.y === undefined) return null;
+                if (state.chartMode === 'multi') {
+                  return ` ${ctx.dataset.label}: ${PanenUI.formatPercent(ctx.parsed.y)}`;
+                }
+                return ` ${ctx.dataset.label}: ${PanenUI.formatRupiah(ctx.parsed.y)}`;
+              },
+            },
+          },
         },
-        tooltip: {
-          callbacks: {
-            label: ctx => {
-              const v = ctx.parsed.y;
-              const base = `${ctx.dataset.label}: ${fmtRp(v)}`;
-              return weightKg > 1 ? `${base} (${fmtRp(v / weightKg)}/kg)` : `${base}/kg`;
+        scales: {
+          x: {
+            ticks: { color: c.muted, font: { family: "'JetBrains Mono', monospace", size: 11 } },
+            grid: { color: c.grid },
+          },
+          y: {
+            ticks: {
+              color: c.muted,
+              font: { family: "'JetBrains Mono', monospace", size: 11 },
+              callback: (v) => state.chartMode === 'multi'
+                ? `${v > 0 ? '+' : ''}${v}%`
+                : `Rp ${Number(v).toLocaleString('id-ID')}`,
+            },
+            grid: { color: c.grid },
+          },
+        },
+      },
+    });
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     RENDER 4: 3-MONTH MILESTONE SIDEBAR & HEDGE SIGNAL
+     ═══════════════════════════════════════════════════════════════════ */
+  function renderMilestoneSidebar() {
+    const items = state.pricesPayload?.items || [];
+    const item = items.find(i => i.commodity === state.selectedCommodity) || items[0];
+    if (!item) return;
+
+    document.getElementById('milestonePanelTitle').textContent = item.commodity;
+    document.getElementById('milestonePanelSub').textContent =
+      `${state.selectedProvince} · Satuan ${unitSuffix()}${item.is_primary_staple ? ' · Pangan Pokok Primer' : ''}`;
+    document.getElementById('milestoneRiskBadge').innerHTML = PanenUI.statusBadgeHTML(item.risk_tier, { pulse: true });
+
+    const fcast = Array.isArray(item.forecast_3m) ? item.forecast_3m : [];
+    const curDelta = Number(item.delta_24h_pct || 0);
+
+    const cardsHTML = [
+      `
+      <div class="milestone-card is-current">
+        <div class="milestone-meta">
+          <span class="milestone-kicker">Realtime Saat Ini</span>
+          <span class="milestone-month">Harga Pasar Aktif</span>
+          <span class="milestone-ci">vs Nasional: ${PanenUI.formatPercent(item.disparity_vs_national_pct || 0)}</span>
+        </div>
+        <div class="milestone-right">
+          <span class="milestone-price">${fmtRp(item.current_price)}</span>
+          <span class="delta-pill ${pctPillClass(curDelta)}">24j ${PanenUI.formatPercent(curDelta)}</span>
+        </div>
+      </div>`,
+      ...fcast.map(f => `
+        <div class="milestone-card">
+          <div class="milestone-meta">
+            <span class="milestone-kicker">${escHtml(f.label || ('Bulan +' + f.horizon_month))}</span>
+            <span class="milestone-month">${escHtml(f.month || ('Proyeksi +' + f.horizon_month + ' Bln'))}</span>
+            <span class="milestone-ci">CI: ${fmtRp(f.lower)} – ${fmtRp(f.upper)}</span>
+          </div>
+          <div class="milestone-right">
+            <span class="milestone-price">${fmtRp(f.price)}</span>
+            <span class="delta-pill ${pctPillClass(f.pct_change)}">${PanenUI.formatPercent(f.pct_change)}</span>
+          </div>
+        </div>
+      `),
+    ].join('');
+
+    document.getElementById('milestoneStack').innerHTML = cardsHTML;
+    document.getElementById('driverText').textContent =
+      item.driver_reason || 'Model menganalisis tren musiman, curah hujan, dan dinamika distribusi regional.';
+
+    const isUrgent = Number(item.forecast_3m_pct || 0) >= 7.5 || PanenUI.normalizeStatus(item.risk_tier) === 'Krisis';
+    const hedgeEl = document.getElementById('hedgeCallout');
+    hedgeEl.classList.toggle('is-urgent', isUrgent);
+    document.getElementById('hedgeSignalTag').textContent = item.hedge_signal || 'Pantau Stok';
+    document.getElementById('hedgeAdviceText').textContent = isUrgent
+      ? `Diproyeksikan naik ${PanenUI.formatPercent(item.forecast_3m_pct)} dalam 3 bulan. Disarankan kontrak panen / pre-buy langsung ke petani wilayah untuk menjaga anggaran SPPG MBG.`
+      : `Pergerakan harga ${item.commodity} relatif moderat (${PanenUI.formatPercent(item.forecast_3m_pct)}). Optimalkan alokasi pasokan petani lokal melalui AI Supply Chain MBG.`;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     RENDER 5: FULL SORTABLE / SEARCHABLE 13-STAPLE TABLE
+     ═══════════════════════════════════════════════════════════════════ */
+  function getFilteredSortedItems() {
+    const items = state.pricesPayload?.items || [];
+    const q = state.searchQuery.trim().toLowerCase();
+
+    let filtered = items.filter(it => {
+      if (state.categoryFilter !== 'all' && classifyCategory(it) !== state.categoryFilter) return false;
+      if (q) {
+        const hay = `${it.commodity} ${it.category} ${it.hedge_signal} ${it.risk_tier}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const dir = state.sortDir === 'asc' ? 1 : -1;
+    const getVal = (it, key) => {
+      if (key === 'commodity') return it.commodity.toLowerCase();
+      if (key === 'current_price') return Number(it.current_price || 0);
+      if (key === 'month_1') return Number(it.forecast_3m?.[0]?.price || 0);
+      if (key === 'month_2') return Number(it.forecast_3m?.[1]?.price || 0);
+      if (key === 'month_3') return Number(it.forecast_3m?.[2]?.price || it.forecast_3m_end_price || 0);
+      if (key === 'forecast_3m_pct') return Number(it.forecast_3m_pct || 0);
+      if (key === 'risk_rank') return riskRank(it.risk_tier);
+      return Number(it.forecast_3m_pct || 0);
+    };
+
+    filtered.sort((a, b) => {
+      // Keep primary staple pinned on top ONLY when default sort & no search
+      if (state.sortKey === 'forecast_3m_pct' && state.sortDir === 'desc' && !q && state.categoryFilter === 'all') {
+        if (a.is_primary_staple !== b.is_primary_staple) return a.is_primary_staple ? -1 : 1;
+      }
+      const va = getVal(a, state.sortKey);
+      const vb = getVal(b, state.sortKey);
+      if (va < vb) return -1 * dir;
+      if (va > vb) return 1 * dir;
+      return 0;
+    });
+
+    return filtered;
+  }
+
+  function renderStaplesTable() {
+    const tbody = document.getElementById('staplesTableBody');
+    const items = getFilteredSortedItems();
+    document.getElementById('tablePanelTitle').textContent =
+      `Harga Realtime & Proyeksi 3 Bulan Semua Bahan Pangan Pokok — ${state.selectedProvince} (${unitSuffix()})`;
+
+    if (!items.length) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="8" style="text-align:center;padding:30px;color:var(--panen-muted);">
+            Tidak ada komoditas yang cocok dengan filter pencarian.
+          </td>
+        </tr>`;
+      return;
+    }
+
+    tbody.innerHTML = items.map(it => {
+      const f1 = it.forecast_3m?.[0] || {};
+      const f2 = it.forecast_3m?.[1] || {};
+      const f3 = it.forecast_3m?.[2] || {};
+      const sparkVals = [
+        ...(it.history_3m || []).map(h => h.price),
+        it.current_price,
+        f1.price,
+        f2.price,
+        f3.price,
+      ].filter(v => typeof v === 'number' && !Number.isNaN(v));
+
+      const sparkColor = it.forecast_3m_pct >= 8 ? '#ef4444' : (it.forecast_3m_pct >= 3.5 ? '#f97316' : '#10b981');
+      const isSelected = it.commodity === state.selectedCommodity;
+      const rowCls = [
+        'row-clickable',
+        it.is_primary_staple ? 'row-primary-staple' : '',
+        isSelected ? 'row-selected' : '',
+      ].filter(Boolean).join(' ');
+
+      const badgeHtml = it.is_primary_staple
+        ? `<span class="staple-primer-tag"><i class="fa-solid fa-star"></i> Pangan Pokok Primer</span>`
+        : (it.is_secondary_staple ? `<span class="staple-secondary-tag">Pangan Sekunder</span>` : '');
+
+      return `
+        <tr class="${rowCls}" data-commodity="${escHtml(it.commodity)}">
+          <td>
+            <div class="comm-cell">
+              <div class="comm-name-row">
+                <span>${escHtml(it.commodity)}</span>
+                ${badgeHtml}
+              </div>
+              <span class="comm-cat">${escHtml(it.category || 'Pangan Pokok')} · ${escHtml(it.unit || 'Rp/kg')}</span>
+            </div>
+          </td>
+          <td>
+            <div class="price-cell-main">${fmtRp(it.current_price)}</div>
+            <div class="price-cell-sub">24j: ${PanenUI.formatPercent(it.delta_24h_pct || 0)}</div>
+          </td>
+          <td>
+            <div class="price-cell-main">${fmtRp(f1.price)}</div>
+            <div class="price-cell-sub">${PanenUI.formatPercent(f1.pct_change || 0)}</div>
+          </td>
+          <td>
+            <div class="price-cell-main">${fmtRp(f2.price)}</div>
+            <div class="price-cell-sub">${PanenUI.formatPercent(f2.pct_change || 0)}</div>
+          </td>
+          <td>
+            <div class="price-cell-main">${fmtRp(f3.price ?? it.forecast_3m_end_price)}</div>
+            <div class="price-cell-sub" title="Rentang Kepercayaan Bulan +3">${fmtRp(f3.lower)}–${fmtRp(f3.upper)}</div>
+          </td>
+          <td>
+            <div class="spark-cell">
+              ${PanenUI.sparklineSVG(sparkVals, { width: 84, height: 26, color: sparkColor })}
+              <span class="delta-pill ${pctPillClass(it.forecast_3m_pct)}">
+                ${PanenUI.formatPercent(it.forecast_3m_pct)}
+              </span>
+            </div>
+          </td>
+          <td>${PanenUI.statusBadgeHTML(it.risk_tier, { pulse: PanenUI.normalizeStatus(it.risk_tier) === 'Krisis' })}</td>
+          <td>
+            <span class="panen-badge ${Number(it.forecast_3m_pct) >= 8 ? 'panen-badge-siaga' : 'panen-badge-staple'}">
+              ${escHtml(it.hedge_signal || 'Pantau')}
+            </span>
+          </td>
+        </tr>`;
+    }).join('');
+
+    tbody.querySelectorAll('tr.row-clickable').forEach(tr => {
+      tr.addEventListener('click', () => {
+        selectCommodity(tr.dataset.commodity);
+        document.getElementById('forecastChartPanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    // Update sort icons
+    document.querySelectorAll('#staplesTable th.sortable').forEach(th => {
+      const active = th.dataset.sort === state.sortKey;
+      th.classList.toggle('sort-active', active);
+      const icon = th.querySelector('i');
+      if (icon) {
+        icon.className = active
+          ? (state.sortDir === 'asc' ? 'fa-solid fa-sort-up' : 'fa-solid fa-sort-down')
+          : 'fa-solid fa-sort';
+      }
+    });
+  }
+
+  function exportTableCSV() {
+    const items = getFilteredSortedItems();
+    if (!items.length) {
+      PanenUI.toast('Tidak ada data untuk diekspor', 'warning');
+      return;
+    }
+    const headers = [
+      'Provinsi', 'Komoditas', 'Kategori', 'Pangan_Pokok_Primer', 'Skala_Kg',
+      'Harga_Saat_Ini_Rp', 'Delta_24j_Pct', 'Bulan_1_Rp', 'Bulan_2_Rp', 'Bulan_3_Rp',
+      'Batas_Bawah_Bln3_Rp', 'Batas_Atas_Bln3_Rp', 'Tren_3_Bulan_Pct', 'Status_Risiko', 'Sinyal_Pengadaan'
+    ];
+    const w = state.weightKg;
+    const rows = items.map(it => {
+      const f1 = it.forecast_3m?.[0] || {};
+      const f2 = it.forecast_3m?.[1] || {};
+      const f3 = it.forecast_3m?.[2] || {};
+      return [
+        state.selectedProvince,
+        it.commodity,
+        it.category || '',
+        it.is_primary_staple ? 'YA' : 'TIDAK',
+        w,
+        Math.round((it.current_price || 0) * w),
+        it.delta_24h_pct ?? 0,
+        Math.round((f1.price || 0) * w),
+        Math.round((f2.price || 0) * w),
+        Math.round((f3.price ?? it.forecast_3m_end_price ?? 0) * w),
+        Math.round((f3.lower || 0) * w),
+        Math.round((f3.upper || 0) * w),
+        it.forecast_3m_pct ?? 0,
+        it.risk_tier || '',
+        it.hedge_signal || '',
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+    });
+    const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `panen-ai-prediksi-3bulan-${state.selectedProvince.toLowerCase().replace(/\s+/g, '-')}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    PanenUI.toast(`CSV proyeksi 3 bulan (${state.selectedProvince}) berhasil diunduh`, 'success');
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     RENDER 6: REGIONAL COMPARISON BAR CHART & HOTSPOT CARDS
+     ═══════════════════════════════════════════════════════════════════ */
+  function renderRegionalComparison() {
+    const payload = state.forecastPayload;
+    if (!payload || !Array.isArray(payload.provinces)) return;
+
+    const allProvs = payload.provinces;
+    const comm = payload.commodity || state.selectedCommodity;
+    const w = state.weightKg;
+    const c = getChartColors();
+
+    document.getElementById('comparisonTitle').textContent =
+      `Komparasi Antar-Provinsi: ${comm} (Saat Ini vs Bulan +3)`;
+    document.getElementById('comparisonSubtitle').textContent =
+      `Rata-rata Nasional Saat Ini: ${fmtRp(payload.national_current_avg)} · Bulan +3: ${fmtRp(payload.national_forecast_m3_avg)} (${PanenUI.formatPercent(payload.national_forecast_3m_pct)}) · Klik bar untuk pindah wilayah`;
+
+    let subset = [...allProvs];
+    if (state.comparisonView === 'spike') {
+      subset.sort((a, b) => b.forecast_3m_pct - a.forecast_3m_pct);
+      subset = subset.slice(0, 15);
+    } else if (state.comparisonView === 'expensive') {
+      subset.sort((a, b) => b.month_3 - a.month_3);
+      subset = subset.slice(0, 15);
+    } else if (state.comparisonView === 'local') {
+      subset = subset.filter(p => /sagu|jagung/i.test(p.primary_staple || '') || /papua|maluku|nusa tenggara/i.test(p.province));
+      subset.sort((a, b) => b.month_3 - a.month_3);
+    } else {
+      subset.sort((a, b) => b.month_3 - a.month_3);
+    }
+
+    // Ensure selected province is visible in subset if not Nasional
+    if (state.selectedProvince !== 'Nasional' && !subset.some(p => p.province === state.selectedProvince)) {
+      const selObj = allProvs.find(p => p.province === state.selectedProvince);
+      if (selObj) subset.unshift(selObj);
+    }
+
+    const canvas = document.getElementById('chartRegionalCompare');
+    if (state.compareChart) {
+      state.compareChart.destroy();
+      state.compareChart = null;
+    }
+
+    const labels = subset.map(p => p.province.replace('Kepulauan ', 'Kep. ').replace('Nusa Tenggara ', 'NT '));
+    const curData = subset.map(p => Math.round(p.current_price * w));
+    const m3Data = subset.map(p => Math.round(p.month_3 * w));
+    const m3Colors = subset.map(p => {
+      if (p.province === state.selectedProvince) return '#06b6d4';
+      const tier = PanenUI.normalizeStatus(p.risk_tier);
+      if (tier === 'Krisis') return '#ef4444';
+      if (tier === 'Siaga') return '#f97316';
+      if (tier === 'Waspada') return '#eab308';
+      return '#10b981';
+    });
+
+    state.compareChart = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: `Saat Ini (${unitSuffix()})`,
+            data: curData,
+            backgroundColor: 'rgba(148, 163, 184, 0.45)',
+            borderColor: 'rgba(148, 163, 184, 0.85)',
+            borderWidth: 1,
+            borderRadius: 5,
+            barPercentage: 0.82,
+          },
+          {
+            label: `Proyeksi Bulan +3 (${unitSuffix()})`,
+            data: m3Data,
+            backgroundColor: m3Colors,
+            borderRadius: 5,
+            barPercentage: 0.82,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 700, easing: 'easeOutQuart' },
+        onClick: (_, elements) => {
+          if (elements && elements.length) {
+            const idx = elements[0].index;
+            const picked = subset[idx];
+            if (picked && picked.province) {
+              loadRegionPrices(picked.province, { keepCommodity: true });
+              PanenUI.toast(`Wilayah beralih ke ${picked.province}`, 'info', 2000);
             }
           }
-        }
-      },
-      scales: {
-        x: {
-          ticks: {
-            font: { family: "'JetBrains Mono', monospace", size: 10 },
-            color: '#a8b9a3',
-            maxTicksLimit: 10,
-          },
-          grid: { color: '#e3e8e1' }
         },
-        y: {
-          ticks: {
-            font: { family: "'JetBrains Mono', monospace", size: 10 },
-            color: '#a8b9a3',
-            callback: v => `Rp ${v.toLocaleString('id-ID',{maximumFractionDigits:0})}`
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'end',
+            labels: {
+              usePointStyle: true,
+              color: c.text,
+              font: { family: "'Plus Jakarta Sans', sans-serif", size: 11.5, weight: '600' },
+            },
           },
-          grid: { color: '#e3e8e1' }
+          tooltip: {
+            backgroundColor: c.tooltipBg,
+            borderColor: c.tooltipBorder,
+            borderWidth: 1,
+            padding: 12,
+            callbacks: {
+              afterBody: (items) => {
+                const idx = items[0]?.dataIndex;
+                const p = subset[idx];
+                if (!p) return '';
+                return [
+                  `Tren 3 Bln: ${PanenUI.formatPercent(p.forecast_3m_pct)} (${p.risk_tier})`,
+                  `Pangan Pokok: ${p.primary_staple}`,
+                  `Klik bar untuk membuka wilayah ini`,
+                ];
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            ticks: {
+              color: c.muted,
+              font: { family: "'Plus Jakarta Sans', sans-serif", size: 10.5, weight: '600' },
+              maxRotation: 40,
+              minRotation: 20,
+            },
+            grid: { display: false },
+          },
+          y: {
+            ticks: {
+              color: c.muted,
+              font: { family: "'JetBrains Mono', monospace", size: 10.5 },
+              callback: v => `Rp ${Number(v).toLocaleString('id-ID')}`,
+            },
+            grid: { color: c.grid },
+          },
+        },
+      },
+    });
+
+    // Hotspot Cards
+    const byHigh = [...allProvs].sort((a, b) => b.month_3 - a.month_3)[0];
+    const byLow = [...allProvs].sort((a, b) => a.month_3 - b.month_3)[0];
+    const bySpike = [...allProvs].sort((a, b) => b.forecast_3m_pct - a.forecast_3m_pct)[0];
+    const spreadRp = (byHigh?.month_3 || 0) - (byLow?.month_3 || 0);
+    const spreadPct = byLow?.month_3 ? (spreadRp / byLow.month_3 * 100) : 0;
+
+    document.getElementById('hotspotStack').innerHTML = `
+      <div class="hotspot-card" data-jump-prov="${escHtml(bySpike?.province || '')}">
+        <div class="hotspot-kicker">
+          <span><i class="fa-solid fa-fire" style="color:var(--status-krisis);"></i> Hotspot Inflasi 3 Bulan</span>
+          ${PanenUI.statusBadgeHTML(bySpike?.risk_tier || 'Siaga', { pulse: false })}
+        </div>
+        <div class="hotspot-prov">${escHtml(bySpike?.province || '—')}</div>
+        <div class="hotspot-val" style="color:var(--status-krisis-text);">${PanenUI.formatPercent(bySpike?.forecast_3m_pct || 0)} → ${fmtRp(bySpike?.month_3 || 0)}</div>
+        <div class="hotspot-sub">Saat ini ${fmtRp(bySpike?.current_price || 0)} · Pokok: ${escHtml(bySpike?.primary_staple || '—')}</div>
+      </div>
+
+      <div class="hotspot-card" data-jump-prov="${escHtml(byHigh?.province || '')}">
+        <div class="hotspot-kicker">
+          <span><i class="fa-solid fa-arrow-up-right-dots" style="color:var(--status-siaga);"></i> Harga Tertinggi (Bln +3)</span>
+        </div>
+        <div class="hotspot-prov">${escHtml(byHigh?.province || '—')}</div>
+        <div class="hotspot-val">${fmtRp(byHigh?.month_3 || 0)} <span style="font-size:11px;font-weight:600;">${unitSuffix()}</span></div>
+        <div class="hotspot-sub">Tren 3 Bln: ${PanenUI.formatPercent(byHigh?.forecast_3m_pct || 0)} · Klik untuk inspeksi</div>
+      </div>
+
+      <div class="hotspot-card" data-jump-prov="${escHtml(byLow?.province || '')}">
+        <div class="hotspot-kicker">
+          <span><i class="fa-solid fa-leaf" style="color:var(--status-aman);"></i> Sentra Termurah (Bln +3)</span>
+        </div>
+        <div class="hotspot-prov">${escHtml(byLow?.province || '—')}</div>
+        <div class="hotspot-val">${fmtRp(byLow?.month_3 || 0)} <span style="font-size:11px;font-weight:600;">${unitSuffix()}</span></div>
+        <div class="hotspot-sub">Potensi wilayah surplus pengirim stok MBG</div>
+      </div>
+
+      <div class="hotspot-card" style="cursor:default;">
+        <div class="hotspot-kicker">
+          <span><i class="fa-solid fa-arrows-left-right" style="color:var(--panen-cyan);"></i> Disparitas Harga Nasional</span>
+        </div>
+        <div class="hotspot-val">${fmtRp(spreadRp)}</div>
+        <div class="hotspot-sub">Gap ${spreadPct.toFixed(1)}% antara ${escHtml(byHigh?.province || '—')} dan ${escHtml(byLow?.province || '—')}</div>
+      </div>
+    `;
+
+    document.querySelectorAll('#hotspotStack .hotspot-card[data-jump-prov]').forEach(card => {
+      card.addEventListener('click', () => {
+        const prov = card.dataset.jumpProv;
+        if (prov) {
+          loadRegionPrices(prov, { keepCommodity: true });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+  }
+
+  function renderBottomCta() {
+    const payload = state.pricesPayload;
+    if (!payload) return;
+    const mv = payload.summary?.most_volatile || {};
+    const primary = payload.region_profile?.primary_staple || 'Beras Medium';
+    document.getElementById('ctaBannerTitle').textContent = state.selectedProvince === 'Nasional'
+      ? `Lindungi Anggaran MBG dari Lonjakan ${mv.commodity || 'Pangan'} (+${Number(mv.forecast_3m_pct || 0).toFixed(1)}%)`
+      : `Mitigasi Harga ${state.selectedProvince}: Amankan Stok ${primary} & ${mv.commodity || 'Protein'} untuk SPPG MBG`;
+    document.getElementById('ctaBannerDesc').textContent =
+      `Prediksi 3 bulan menunjukkan potensi kenaikan ${mv.commodity || 'komoditas volatil'} hingga ${PanenUI.formatPercent(mv.forecast_3m_pct || 0)}. Aktifkan optimasi AI Supply Chain untuk menyambungkan Gapoktan lokal ke dapur SPPG dan melakukan pre-buy sebelum puncak harga.`;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     SECTION 6: PRESERVED XGBOOST DAILY SIMULATOR & 4-WEEK HEATMAP
+     ═══════════════════════════════════════════════════════════════════ */
+  async function initXgbSection() {
+    try {
+      const res = await fetch(`${API}/api/model-info`, { signal: AbortSignal.timeout(10000) });
+      if (!res.ok) throw new Error('Model info belum tersedia');
+      const info = await res.json();
+      const provList = info.provinsi_list || [];
+      const komList = info.komoditas_list || [];
+
+      const selProv = document.getElementById('selProvinsi');
+      const selKom = document.getElementById('selKomoditas');
+      const selHm = document.getElementById('selKomoditasHeatmap');
+
+      selProv.innerHTML = provList.map(p => `<option value="${escHtml(p)}">${escHtml(p)}</option>`).join('');
+      selKom.innerHTML = komList.map(k => `<option value="${escHtml(k)}">${escHtml(k)} (per 1 kg)</option>`).join('');
+      selHm.innerHTML = komList.map(k => `<option value="${escHtml(k)}">${escHtml(k)} (per 1 kg)</option>`).join('');
+
+      if (state.selectedProvince !== 'Nasional') {
+        const match = provList.find(p => p.toLowerCase() === state.selectedProvince.toLowerCase());
+        if (match) selProv.value = match;
+      }
+
+      document.getElementById('xgbBasisDate').textContent = `XGBoost Aktif · ${provList.length} Prov · ${komList.length} Komoditas`;
+      state.xgbInitialized = true;
+
+      if (selProv.value && selKom.value) loadXgbDaily();
+      if (selHm.value) loadXgbHeatmap();
+    } catch (e) {
+      document.getElementById('xgbBasisDate').textContent = 'Engine XGBoost offline / menunggu backend';
+      document.getElementById('heatmapContent').innerHTML =
+        `<div style="padding:22px;text-align:center;color:var(--panen-muted);font-size:12.5px;">Endpoint /api/model-info belum aktif (${escHtml(e.message)}).</div>`;
+      document.getElementById('topnContent').innerHTML =
+        `<div style="padding:22px;text-align:center;color:var(--panen-muted);font-size:12.5px;">Menunggu koneksi backend XGBoost.</div>`;
+    }
+  }
+
+  async function loadXgbDaily() {
+    const provinsi = document.getElementById('selProvinsi').value;
+    const komoditas = document.getElementById('selKomoditas').value;
+    const horizon = parseInt(document.getElementById('horizonSlider').value, 10) || 60;
+    if (!provinsi || !komoditas) return;
+
+    const btn = document.getElementById('btnPredict');
+    const icon = document.getElementById('btnPredictIcon');
+    btn.disabled = true;
+    icon.className = 'fa-solid fa-circle-notch fa-spin';
+
+    try {
+      const fetchHorizon = Math.max(horizon, 60);
+      const [predRes, latestRes] = await Promise.all([
+        fetch(`${API}/api/predict-week`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ provinsi, komoditas, horizon: fetchHorizon }),
+        }),
+        fetch(`${API}/api/get-latest-data?provinsi=${encodeURIComponent(provinsi)}&komoditas=${encodeURIComponent(komoditas)}&days=30`),
+      ]);
+      if (!predRes.ok) throw new Error(`HTTP ${predRes.status}`);
+      const predData = await predRes.json();
+      if (predData.status !== 'success') throw new Error(predData.message || 'Gagal prediksi XGBoost');
+
+      let histPrices = [];
+      if (latestRes.ok) {
+        const latestData = await latestRes.json();
+        if (latestData.status === 'success' && latestData.data && Array.isArray(latestData.data.prices)) {
+          histPrices = latestData.data.prices.filter(v => typeof v === 'number' && !Number.isNaN(v));
         }
       }
+
+      state.xgbLastState = {
+        provinsi,
+        komoditas,
+        horizon,
+        lastDataDate: predData.last_data_date || '',
+        allPredictions: predData.predictions || [],
+        histPrices,
+      };
+
+      if (predData.last_data_date) {
+        document.getElementById('xgbBasisDate').textContent = `Basis Historis XGBoost s/d ${predData.last_data_date}`;
+      }
+      renderXgbDailyViews();
+    } catch (e) {
+      PanenUI.toast(`XGBoost harian gagal: ${e.message}`, 'error');
+    } finally {
+      btn.disabled = false;
+      icon.className = 'fa-solid fa-play';
     }
-  });
-}
-
-/* ═══════════════════════════════════════
-   HEATMAP + TOP N
-═══════════════════════════════════════ */
-async function loadHeatmap() {
-  const komoditas = document.getElementById('selKomoditasHeatmap').value;
-  if (!komoditas) {
-    showBanner('Pilih komoditas untuk heatmap.', 'warn');
-    return;
   }
 
-  const btn  = document.getElementById('btnHeatmap');
-  const icon = document.getElementById('btnHeatmapIcon');
-  btn.disabled = true;
-  icon.className = 'fa fa-circle-notch fa-spin';
+  function renderXgbDailyViews() {
+    if (!state.xgbLastState) return;
+    const { provinsi, komoditas, horizon, allPredictions, histPrices } = state.xgbLastState;
+    const w = state.weightKg;
+    const c = getChartColors();
+    const avg = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
 
-  document.getElementById('heatmapContent').innerHTML = `
-    <div class="loading-placeholder">
-      <i class="fa fa-circle-notch fa-spin" style="color:var(--green-600);"></i>
-      <span>Memuat...</span>
-    </div>`;
-  document.getElementById('topnContent').innerHTML = `
-    <div class="loading-placeholder">
-      <i class="fa fa-circle-notch fa-spin" style="color:var(--green-600);"></i>
-      <span>Memuat...</span>
-    </div>`;
+    const now = new Date();
+    const prevM = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    const currM = new Date(now.getFullYear(), now.getMonth(), 1);
+    const nextM = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    const prevLbl = `${BULAN_ID[prevM.getMonth()]} ${prevM.getFullYear()}`;
+    const currLbl = `${BULAN_ID[currM.getMonth()]} ${currM.getFullYear()}`;
+    const nextLbl = `${BULAN_ID[nextM.getMonth()]} ${nextM.getFullYear()}`;
 
-  try {
-    const res = await fetch(`${API}/api/predict-all-provinsi?komoditas=${encodeURIComponent(komoditas)}&horizon=28`);
-    if (!res.ok) throw new Error('Gagal mengambil data');
-    const data = await res.json();
-    if (data.status !== 'success') throw new Error(data.message);
+    const curSlice = allPredictions.slice(0, 30).map(p => p.price);
+    const nextSlice = allPredictions.slice(30, 60).map(p => p.price);
+    const prevAvg = histPrices.length ? avg(histPrices) : (curSlice[0] || 0);
+    const currAvg = avg(curSlice);
+    const nextAvg = nextSlice.length ? avg(nextSlice) : currAvg;
 
-    allHeatmapData = data.data;
-    renderHeatmap(allHeatmapData, komoditas);
-    renderTopN(allHeatmapData);
+    const diffCurrPct = prevAvg ? ((currAvg - prevAvg) / prevAvg) * 100 : 0;
+    const diffNextPct = currAvg ? ((nextAvg - currAvg) / currAvg) * 100 : 0;
 
+    document.getElementById('xgbMonthCards').innerHTML = `
+      <div class="xgb-month-card">
+        <div class="milestone-kicker">Bulan Lalu (Acuan 30h)</div>
+        <div class="milestone-month" style="margin:3px 0 6px;">${prevLbl}</div>
+        <div class="milestone-price">${fmtRp(prevAvg)} <small style="font-size:11px;color:var(--panen-muted);">${unitSuffix()}</small></div>
+        <div class="milestone-ci" style="margin-top:4px;">Baseline historis harian</div>
+      </div>
+      <div class="xgb-month-card current">
+        <div class="milestone-kicker">Bulan Saat Ini (H+1 s/d H+30)</div>
+        <div class="milestone-month" style="margin:3px 0 6px;">${currLbl}</div>
+        <div class="milestone-price">${fmtRp(currAvg)} <small style="font-size:11px;color:var(--panen-muted);">${unitSuffix()}</small></div>
+        <div style="margin-top:6px;"><span class="delta-pill ${pctPillClass(diffCurrPct)}">${PanenUI.formatPercent(diffCurrPct)} vs Bulan Lalu</span></div>
+      </div>
+      <div class="xgb-month-card">
+        <div class="milestone-kicker">Bulan Depan (H+31 s/d H+60)</div>
+        <div class="milestone-month" style="margin:3px 0 6px;">${nextLbl}</div>
+        <div class="milestone-price">${fmtRp(nextAvg)} <small style="font-size:11px;color:var(--panen-muted);">${unitSuffix()}</small></div>
+        <div style="margin-top:6px;"><span class="delta-pill ${pctPillClass(diffNextPct)}">${PanenUI.formatPercent(diffNextPct)} vs Bulan Ini</span></div>
+      </div>
+    `;
 
+    document.getElementById('xgbSummaryBox').innerHTML = `
+      <div class="driver-title"><i class="fa-solid fa-circle-info"></i> Ringkasan Proyeksi Harian XGBoost</div>
+      <div class="driver-text">
+        Untuk <strong>${escHtml(komoditas)} (${unitSuffix()})</strong> di <strong>${escHtml(provinsi)}</strong>,
+        rata-rata proyeksi <strong>${currLbl}</strong> bergerak <strong>${PanenUI.formatPercent(diffCurrPct)}</strong> dari acuan historis,
+        dan <strong>${nextLbl}</strong> diproyeksikan <strong>${PanenUI.formatPercent(diffNextPct)}</strong> dibanding bulan ini.
+      </div>
+    `;
+    document.getElementById('xgbMonthlyWrap').style.display = 'block';
 
-    showBanner(`✅ Heatmap berhasil dimuat untuk ${komoditas}`, 'success');
+    const slice = allPredictions.slice(0, horizon);
+    const startDate = new Date();
+    const labels = slice.map(p => {
+      const d = new Date(startDate);
+      d.setDate(startDate.getDate() + p.day);
+      return `${d.getDate()} ${BULAN_SHORT[d.getMonth()]}`;
+    });
+    const prices = slice.map(p => Math.round(p.price * w));
+    const baseLine = slice.map(() => Math.round(prevAvg * w));
 
-  } catch(e) {
-    document.getElementById('heatmapContent').innerHTML = `
-      <div class="loading-placeholder">
-        <i class="fa fa-circle-exclamation" style="color:var(--red);"></i>
-        <span>Gagal: ${e.message}</span>
-      </div>`;
-    showBanner(`Gagal memuat heatmap: ${e.message}`, 'error');
+    const canvas = document.getElementById('chartXgbDaily');
+    if (state.xgbChart) { state.xgbChart.destroy(); state.xgbChart = null; }
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 0, 250);
+    grad.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
+    grad.addColorStop(1, 'rgba(16, 185, 129, 0.01)');
+
+    state.xgbChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: `XGBoost ${komoditas} — ${provinsi} (${unitSuffix()})`,
+            data: prices,
+            borderColor: '#10b981',
+            backgroundColor: grad,
+            borderWidth: 2.3,
+            pointRadius: labels.length <= 35 ? 2.8 : 0,
+            pointHoverRadius: 5,
+            tension: 0.32,
+            fill: true,
+          },
+          {
+            label: `Baseline Bulan Lalu (${unitSuffix()})`,
+            data: baseLine,
+            borderColor: '#94a3b8',
+            borderWidth: 1.5,
+            borderDash: [5, 4],
+            pointRadius: 0,
+            fill: false,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'end',
+            labels: { color: c.text, font: { family: "'Plus Jakarta Sans', sans-serif", size: 11 } },
+          },
+          tooltip: {
+            backgroundColor: c.tooltipBg,
+            callbacks: {
+              label: ctx => ` ${ctx.dataset.label}: ${PanenUI.formatRupiah(ctx.parsed.y)}`,
+            },
+          },
+        },
+        scales: {
+          x: { ticks: { color: c.muted, maxTicksLimit: 10, font: { family: "'JetBrains Mono', monospace", size: 10 } }, grid: { color: c.grid } },
+          y: { ticks: { color: c.muted, font: { family: "'JetBrains Mono', monospace", size: 10 }, callback: v => `Rp ${Number(v).toLocaleString('id-ID')}` }, grid: { color: c.grid } },
+        },
+      },
+    });
   }
 
-  btn.disabled = false;
-  icon.className = 'fa fa-table-cells';
-}
+  async function loadXgbHeatmap() {
+    const komoditas = document.getElementById('selKomoditasHeatmap').value;
+    if (!komoditas) return;
 
-function renderHeatmap(data, komoditas) {
-  const provs = Object.keys(data);
+    const btn = document.getElementById('btnHeatmap');
+    const icon = document.getElementById('btnHeatmapIcon');
+    btn.disabled = true;
+    icon.className = 'fa-solid fa-circle-notch fa-spin';
 
-  let rows = provs.map(prov => {
-    const d = data[prov];
-    const minggu = d.minggu || {};
-    return { prov, minggu };
-  });
+    try {
+      const res = await fetch(`${API}/api/predict-all-provinsi?komoditas=${encodeURIComponent(komoditas)}&horizon=28`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data.status !== 'success') throw new Error(data.message || 'Gagal memuat heatmap');
+      state.heatmapData = data.data || {};
+      document.getElementById('heatmapSubtitle').textContent = `${komoditas} · 4 minggu ke depan`;
+      renderXgbHeatmap();
+      renderXgbTopN();
+    } catch (e) {
+      document.getElementById('heatmapContent').innerHTML =
+        `<div style="padding:22px;text-align:center;color:var(--status-krisis-text);font-size:12.5px;">Gagal memuat heatmap: ${escHtml(e.message)}</div>`;
+    } finally {
+      btn.disabled = false;
+      icon.className = 'fa-solid fa-table-cells';
+    }
+  }
 
-  const html = `
-    <div class="heatmap-table-wrap">
-      <table class="heatmap-table">
-        <thead>
-          <tr>
-            <th>Provinsi</th>
-            <th>Minggu 1</th>
-            <th>Minggu 2</th>
-            <th>Minggu 3</th>
-            <th>Minggu 4</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.map(({prov, minggu}) => `
+  function renderXgbHeatmap() {
+    const data = state.heatmapData;
+    if (!data) return;
+    const provs = Object.keys(data);
+    const html = `
+      <div class="panen-table-wrap">
+        <table class="panen-table" style="font-size:12px;">
+          <thead>
             <tr>
-              <td title="${prov}">${prov.replace('Kepulauan ','Kep. ')}</td>
-              ${[1,2,3,4].map(m => {
-                const mg = minggu[`minggu_${m}`];
-                if (!mg) return `<td><span class="heat-cell heat-stabil">—</span></td>`;
-                const cls = 'heat-' + riskClass(mg.risk_level);
-                const sign = mg.pct_change > 0 ? '+' : '';
-                const tip = mg.avg_price ? `${prov} · Minggu ${m}: ${fmtRp(mg.avg_price)} / 1 kg (${sign}${mg.pct_change.toFixed(1)}%)` : '';
-                return `<td><span class="heat-cell ${cls}" title="${tip}">${sign}${mg.pct_change.toFixed(1)}%</span></td>`;
-              }).join('')}
+              <th>Provinsi</th>
+              <th style="text-align:center;">Mg 1</th>
+              <th style="text-align:center;">Mg 2</th>
+              <th style="text-align:center;">Mg 3</th>
+              <th style="text-align:center;">Mg 4</th>
             </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    </div>
-    <div class="heatmap-legend">
-      <div class="legend-item"><div class="legend-dot" style="background:#fee2e2;border:1px solid #fca5a5;"></div> Krisis (>15%)</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#ffedd5;border:1px solid #fdba74;"></div> Siaga (10–15%)</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#fef9c3;border:1px solid #fde047;"></div> Waspada (5–10%)</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#dcfce7;border:1px solid #86efac;"></div> Aman (<5%)</div>
-    </div>`;
+          </thead>
+          <tbody>
+            ${provs.map(prov => {
+              const minggu = data[prov]?.minggu || {};
+              return `
+                <tr>
+                  <td style="font-weight:700;white-space:nowrap;" title="${escHtml(prov)}">${escHtml(prov.replace('Kepulauan ', 'Kep. '))}</td>
+                  ${[1, 2, 3, 4].map(m => {
+                    const mg = minggu[`minggu_${m}`];
+                    if (!mg) return `<td><span class="heat-cell heat-aman">—</span></td>`;
+                    const tier = PanenUI.normalizeStatus(mg.risk_level).toLowerCase();
+                    const pct = Number(mg.pct_change || 0);
+                    const tip = mg.avg_price ? `${prov} · Mg ${m}: ${fmtRpBase(mg.avg_price)}/kg (${PanenUI.formatPercent(pct)})` : '';
+                    return `<td><span class="heat-cell heat-${tier}" title="${escHtml(tip)}">${PanenUI.formatPercent(pct)}</span></td>`;
+                  }).join('')}
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    document.getElementById('heatmapContent').innerHTML = html;
+  }
 
-  document.getElementById('heatmapContent').innerHTML = html;
-}
+  function renderXgbTopN() {
+    const data = state.heatmapData;
+    if (!data) return;
+    const items = Object.keys(data)
+      .map(prov => ({ prov, pct: Number(data[prov].pct_change || 0), risk: data[prov].risk_level }))
+      .sort((a, b) => b.pct - a.pct)
+      .slice(0, state.topNLimit === 999 ? Object.keys(data).length : state.topNLimit);
 
-function renderTopN(data) {
-  const provs = Object.keys(data);
-  const n     = topNSmValue;
+    document.getElementById('topnContent').innerHTML = `
+      <div class="topn-list">
+        ${items.map((it, idx) => {
+          const meta = PanenUI.getStatusMeta(it.risk);
+          return `
+            <div class="topn-row-item" data-top-prov="${escHtml(it.prov)}">
+              <span class="panen-mono" style="font-size:11px;font-weight:700;color:var(--panen-faint);width:20px;">${String(idx + 1).padStart(2, '0')}</span>
+              <span style="flex:1;font-size:12.5px;font-weight:700;color:var(--panen-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(it.prov)}</span>
+              <span class="panen-mono" style="font-size:12px;font-weight:800;color:${meta.color};">${PanenUI.formatPercent(it.pct)}</span>
+              ${PanenUI.statusBadgeHTML(it.risk, { pulse: false })}
+            </div>`;
+        }).join('')}
+      </div>`;
 
-  const items = provs
-    .map(prov => ({ prov, pct: data[prov].pct_change, risk: data[prov].risk_level }))
-    .sort((a,b) => b.pct - a.pct)
-    .slice(0, n === 999 ? provs.length : n);
+    document.querySelectorAll('#topnContent .topn-row-item').forEach(row => {
+      row.addEventListener('click', () => {
+        const p = row.dataset.topProv;
+        if (p) {
+          loadRegionPrices(p, { keepCommodity: true });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+  }
 
-  const html = `
-    <div class="topn-list">
-      ${items.map((item, i) => {
-        const cls  = riskClass(item.risk);
-        const sign = item.pct > 0 ? '+' : '';
-        const col  = RISK_COLOR[cls] || '#22c55e';
-        return `
-          <div class="topn-item">
-            <span class="topn-rank">${String(i+1).padStart(2,'0')}</span>
-            <span class="topn-name" title="${item.prov}">${item.prov}</span>
-            <span class="topn-pct" style="color:${col};">${sign}${item.pct.toFixed(1)}%</span>
-            <span class="topn-badge badge-${cls}">${RISK_DISPLAY[cls] || item.risk}</span>
-          </div>`;
-      }).join('')}
-    </div>`;
+  /* ═══════════════════════════════════════════════════════════════════
+     EVENT BINDINGS & REALTIME SYNC
+     ═══════════════════════════════════════════════════════════════════ */
+  function bindEvents() {
+    // Region select
+    document.getElementById('regionSelect').addEventListener('change', (e) => {
+      loadRegionPrices(e.target.value, { keepCommodity: false });
+    });
 
-  document.getElementById('topnContent').innerHTML = html;
-}
+    // Quick preset chips
+    document.querySelectorAll('#presetChips .preset-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        loadRegionPrices(btn.dataset.region, { keepCommodity: false });
+      });
+    });
 
-/* ═══════════════════════════════════════
-   START
-═══════════════════════════════════════ */
-async function initAndLoad() {
-  await init();
-  // Auto-load default setelah dropdown terisi
-  const firstProv  = document.getElementById('selProvinsi').value;
-  const firstKom   = document.getElementById('selKomoditas').value;
-  const firstKomHm = document.getElementById('selKomoditasHeatmap').value;
-  if (firstProv && firstKom) loadGrafik();
-  if (firstKomHm) loadHeatmap();
-}
-initAndLoad();
+    // Global weight multiplier
+    document.querySelectorAll('#globalWeightBtns .weight-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.weightKg = Number(btn.dataset.kg) || 1;
+        document.querySelectorAll('#globalWeightBtns .weight-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderHeroAndKPIs();
+        renderMainForecastChart();
+        renderMilestoneSidebar();
+        renderStaplesTable();
+        renderRegionalComparison();
+        if (state.xgbLastState) renderXgbDailyViews();
+      });
+    });
+
+    // Clickable KPI cards
+    document.getElementById('kpiPrimaryCard').addEventListener('click', () => {
+      const prim = state.pricesPayload?.items?.find(i => i.is_primary_staple);
+      if (prim) {
+        selectCommodity(prim.commodity);
+        document.getElementById('forecastChartPanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+    document.getElementById('kpiVolatileCard').addEventListener('click', () => {
+      const mv = state.pricesPayload?.summary?.most_volatile?.commodity;
+      if (mv) {
+        selectCommodity(mv);
+        document.getElementById('forecastChartPanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    // Chart mode toggle
+    document.querySelectorAll('#chartModeToggle .chart-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.chartMode = btn.dataset.mode;
+        document.querySelectorAll('#chartModeToggle .chart-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderMainForecastChart();
+      });
+    });
+
+    // Table search & category pills & sorting
+    document.getElementById('tableSearchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderStaplesTable();
+    });
+
+    document.querySelectorAll('#categoryFilterPills .panen-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.categoryFilter = btn.dataset.cat;
+        document.querySelectorAll('#categoryFilterPills .panen-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderStaplesTable();
+      });
+    });
+
+    document.querySelectorAll('#staplesTable th.sortable').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          state.sortKey = key;
+          state.sortDir = key === 'commodity' || key === 'risk_rank' ? 'asc' : 'desc';
+        }
+        renderStaplesTable();
+      });
+    });
+
+    // CSV exports
+    document.getElementById('btnExportCsvTop').addEventListener('click', exportTableCSV);
+    document.getElementById('btnExportCsvTable').addEventListener('click', exportTableCSV);
+
+    // Regional comparison controls
+    document.getElementById('comparisonCommoditySelect').addEventListener('change', (e) => {
+      loadRegionalComparison(e.target.value);
+    });
+
+    document.querySelectorAll('#comparisonViewPills .panen-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.comparisonView = btn.dataset.view;
+        document.querySelectorAll('#comparisonViewPills .panen-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderRegionalComparison();
+      });
+    });
+
+    // XGBoost controls
+    document.getElementById('horizonSlider').addEventListener('input', (e) => {
+      document.getElementById('horizonVal').textContent = `${e.target.value} hari`;
+    });
+    document.getElementById('btnPredict').addEventListener('click', loadXgbDaily);
+    document.getElementById('btnHeatmap').addEventListener('click', loadXgbHeatmap);
+    document.querySelectorAll('#topnPills .panen-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.topNLimit = Number(btn.dataset.topn) || 10;
+        document.querySelectorAll('#topnPills .panen-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderXgbTopN();
+      });
+    });
+
+    // Re-render charts on Light/Dark theme switch
+    window.addEventListener('panen:theme', () => {
+      renderMainForecastChart();
+      renderRegionalComparison();
+      if (state.xgbLastState) renderXgbDailyViews();
+    });
+  }
+
+  function handleRealtimeTick(data, meta) {
+    if (!meta || meta.tick <= 1) return;
+    // Flash KPI strip gently on live telemetry update and refresh active region silently
+    PanenUI.flashElement('#kpiPrimaryCard');
+    if (meta.manual) {
+      loadRegionPrices(state.selectedProvince, { keepCommodity: true, silent: true });
+    }
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     BOOTSTRAP
+     ═══════════════════════════════════════════════════════════════════ */
+  document.addEventListener('DOMContentLoaded', async () => {
+    PanenUI.initShell('prediksi', {
+      fullBleed: false,
+      showTicker: true,
+      pollIntervalMs: 15000,
+      onRealtimeUpdate: handleRealtimeTick,
+    });
+
+    bindEvents();
+
+    // Parse URL query params (?region= / ?province= / ?commodity=)
+    const params = new URLSearchParams(window.location.search);
+    const rawRegion = params.get('province') || params.get('region') || 'Nasional';
+    const rawCommodity = params.get('commodity');
+    const initialProv = resolveProvinceParam(rawRegion, []);
+
+    if (rawCommodity) {
+      state.selectedCommodity = rawCommodity;
+    }
+
+    await loadRegionPrices(initialProv, { keepCommodity: Boolean(rawCommodity) });
+    initXgbSection();
+  });
+})();
 </script>
 </body>
 </html>
