@@ -3,250 +3,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PANEN-AI — Pusat Komando Ketahanan Pangan & Supply Chain MBG</title>
+<title>PANEN-AI — Atlas Ketahanan Pangan &amp; Rantai Pasok Nusantara</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/panen-ui.css">
 <script src="/assets/panen-ui.js"></script>
 
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
-   UTAMA.HTML · Geospatial Command Center Home
+   UTAMA.HTML · Editorial Cartographic Front Page
    ═══════════════════════════════════════════════════════════════════════ */
-.hero-section {
-  position: relative;
-  border-bottom: 1px solid rgba(52, 211, 153, 0.20);
-  padding: 28px 24px 34px;
+.front-band {
+  background: var(--panen-surface);
+  border-bottom: 1px solid var(--panen-border);
+  padding: 28px 24px 30px;
 }
 
-.hero-inner {
+.front-grid {
   max-width: 1440px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
-  gap: 26px;
-  align-items: center;
-  position: relative;
-  z-index: 2;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.22fr);
+  gap: 28px;
+  align-items: start;
 }
 
-.hero-eyebrow {
+.front-kicker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(52, 211, 153, 0.34);
-  color: #6ee7b7;
   font-family: var(--panen-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.hero-title {
-  font-size: clamp(28px, 3.2vw, 42px);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.9px;
-  color: #ffffff;
-  margin: 0 0 12px;
-}
-
-.hero-title .accent {
-  background: linear-gradient(90deg, #34d399, #22d3ee);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-desc {
-  font-size: 14.5px;
-  line-height: 1.62;
-  color: rgba(209, 250, 229, 0.80);
-  max-width: 560px;
-  margin: 0 0 20px;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-
-.hero-tier-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.hero-tier-box {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 12px;
-  padding: 11px 12px;
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.2s var(--panen-ease), background 0.2s ease, border-color 0.2s ease;
-  cursor: pointer;
-}
-
-.hero-tier-box:hover {
-  transform: translateY(-3px);
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(52, 211, 153, 0.40);
-}
-
-.hero-tier-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
-}
-
-.hero-tier-name {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: rgba(236, 253, 245, 0.78);
-}
-
-.hero-tier-num {
-  font-family: var(--panen-mono);
-  font-size: 24px;
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1;
-}
-
-.hero-tier-sub {
-  font-size: 10px;
-  color: rgba(167, 243, 208, 0.62);
-  margin-top: 4px;
-}
-
-/* ── INTERACTIVE INDONESIA TELEMETRY CONSOLE ── */
-.geo-console {
-  background: rgba(5, 19, 13, 0.78);
-  border: 1px solid rgba(52, 211, 153, 0.25);
-  border-radius: 18px;
-  padding: 14px 16px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  position: relative;
-  overflow: hidden;
-}
-
-.geo-console-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+  color: var(--panen-terra);
   margin-bottom: 10px;
 }
 
-.geo-console-title {
+.front-title {
+  font-family: var(--panen-serif);
+  font-size: clamp(34px, 3.8vw, 52px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--panen-ink);
+  margin: 0 0 12px;
+}
+
+.front-title em {
+  font-style: italic;
+  color: var(--panen-accent);
+}
+
+.front-lead {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--panen-muted);
+  max-width: 560px;
+  margin: 0 0 18px;
+}
+
+.front-actions {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--panen-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: #a7f3d0;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
 }
 
-.geo-mode-switch {
-  display: inline-flex;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  padding: 3px;
+/* 4-Tier Hairline Status Bar on Front Page */
+.tier-rule-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--panen-border);
+  border-radius: var(--panen-radius-sm);
+  background: var(--panen-bg);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.tier-rule-cell {
+  padding: 10px 12px;
+  border-right: 1px solid var(--panen-border);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
   gap: 3px;
+  transition: background-color 0.16s ease;
+}
+.tier-rule-cell:last-child { border-right: none; }
+.tier-rule-cell:hover { background: var(--panen-surface); }
+
+.tier-rule-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--panen-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--panen-muted);
 }
 
-.geo-mode-btn {
+.tier-rule-num {
+  font-family: var(--panen-mono);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--panen-ink);
+}
+
+.tier-rule-sub {
+  font-size: 10px;
+  color: var(--panen-faint);
+}
+
+/* Instant Price & Brand Lookup Box */
+.lookup-box {
+  border: 1px solid var(--panen-border-strong);
+  border-radius: var(--panen-radius);
+  background: var(--panen-surface);
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lookup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lookup-label {
+  font-family: var(--panen-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--panen-accent);
+}
+
+.lookup-controls {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Cartographic Vellum SVG Atlas Plate */
+.atlas-plate {
+  border: 1px solid var(--panen-border-strong);
+  border-radius: var(--panen-radius);
+  background: var(--panen-bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.atlas-plate-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--panen-surface);
+  border-bottom: 1px solid var(--panen-border);
+}
+
+.atlas-plate-title {
+  font-family: var(--panen-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--panen-ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.atlas-mode-seg {
+  display: inline-flex;
+  border: 1px solid var(--panen-border-strong);
+  border-radius: var(--panen-radius-sm);
+  background: var(--panen-surface-2);
+  padding: 2px;
+  gap: 2px;
+}
+
+.atlas-mode-btn {
   border: none;
   background: transparent;
-  color: rgba(209, 250, 229, 0.72);
+  color: var(--panen-muted);
   font-family: var(--panen-font);
   font-size: 11px;
   font-weight: 700;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--panen-radius-xs);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.geo-mode-btn.active {
-  background: #10b981;
-  color: #04170e;
-  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4);
+.atlas-mode-btn.active {
+  background: var(--panen-accent);
+  color: #FFFDF8;
 }
+[data-theme="dark"] .atlas-mode-btn.active { color: #0F1211; }
 
-.geo-svg-stage {
+.atlas-svg-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 840 / 340;
-  border-radius: 12px;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.12), transparent 72%),
-    linear-gradient(180deg, rgba(6, 22, 15, 0.9), rgba(4, 15, 10, 0.95));
-  border: 1px solid rgba(52, 211, 153, 0.14);
+  aspect-ratio: 840 / 345;
+  background: var(--panen-bg);
   overflow: hidden;
 }
 
-.geo-svg-stage svg {
+.atlas-svg-stage svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-.island-shape {
-  fill: rgba(16, 185, 129, 0.14);
-  stroke: rgba(52, 211, 153, 0.34);
-  stroke-width: 1.2;
-  transition: fill 0.25s ease;
+.atlas-island {
+  fill: var(--panen-surface-2);
+  stroke: var(--panen-border-strong);
+  stroke-width: 1.25;
+  transition: fill 0.2s ease;
 }
 
-.hero-node-group {
-  cursor: pointer;
+.atlas-graticule {
+  stroke: var(--panen-border);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 4;
 }
 
-.hero-node-core {
-  transition: r 0.2s ease, stroke-width 0.2s ease;
+.atlas-coord-label {
+  fill: var(--panen-faint);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
 }
 
+.hero-node-group { cursor: pointer; }
+.hero-node-core { transition: stroke-width 0.18s ease; }
 .hero-node-group:hover .hero-node-core,
 .hero-node-group.selected .hero-node-core {
-  stroke: #ffffff;
+  stroke: var(--panen-ink);
   stroke-width: 2.2;
 }
 
 .hero-pulse-ring {
   transform-box: fill-box;
   transform-origin: center;
-  animation: svgPulse 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  animation: svgPulse 2.1s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
 
 @keyframes svgPulse {
-  0%   { transform: scale(0.8); opacity: 0.9; }
-  80%  { transform: scale(2.8); opacity: 0; }
-  100% { transform: scale(2.8); opacity: 0; }
+  0%   { transform: scale(0.8); opacity: 0.85; }
+  80%  { transform: scale(2.6); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
 }
 
-.geo-inspector {
-  margin-top: 10px;
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(52, 211, 153, 0.20);
+/* Regional Dossier Card inside Atlas Plate */
+.dossier-bar {
+  padding: 13px 15px;
+  background: var(--panen-surface);
+  border-top: 1px solid var(--panen-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -254,165 +282,141 @@
   flex-wrap: wrap;
 }
 
-.geo-inspector-meta {
+.dossier-title-row {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.geo-inspector-prov {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 13.5px;
-  font-weight: 800;
-  color: #ffffff;
-}
-
-.geo-inspector-desc {
-  font-size: 11.5px;
-  color: rgba(209, 250, 229, 0.78);
-}
-
-.geo-inspector-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-/* ── PORTAL CARDS ── */
-.section-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 16px;
+  align-items: baseline;
+  gap: 9px;
   flex-wrap: wrap;
 }
 
-.section-heading h2 {
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
-  margin: 0;
+.dossier-prov {
+  font-family: var(--panen-serif);
+  font-size: 23px;
+  line-height: 1;
   color: var(--panen-ink);
 }
 
-.section-heading p {
-  font-size: 13px;
+.dossier-note {
+  font-size: 12px;
   color: var(--panen-muted);
-  margin: 3px 0 0;
+  margin-top: 4px;
+  line-height: 1.45;
 }
 
-.portal-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  text-decoration: none;
-  color: inherit;
-  position: relative;
+/* Numbered Editorial 4-Module Index */
+.module-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--panen-border);
+  border-radius: var(--panen-radius);
+  background: var(--panen-surface);
   overflow: hidden;
 }
 
-.portal-card::before {
+.module-cell {
+  padding: 18px 18px 16px;
+  border-right: 1px solid var(--panen-border);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  transition: background-color 0.16s ease;
+}
+.module-cell:last-child { border-right: none; }
+.module-cell::before {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--portal-accent, #10b981);
-  opacity: 0.85;
+  height: 2px;
+  background: transparent;
+  transition: background-color 0.18s ease;
 }
+.module-cell:hover { background: var(--panen-surface-2); }
+.module-cell:hover::before { background: var(--panen-accent); }
 
-.portal-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+.module-num {
+  font-family: var(--panen-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--panen-terra);
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  background: var(--portal-bg, rgba(16, 185, 129, 0.12));
-  color: var(--portal-accent, #10b981);
+  justify-content: space-between;
 }
 
-.portal-title {
-  font-size: 15.5px;
-  font-weight: 800;
+.module-heading {
+  font-family: var(--panen-serif);
+  font-size: 22px;
+  line-height: 1.12;
   color: var(--panen-ink);
   margin: 0;
 }
 
-.portal-desc {
-  font-size: 12.5px;
+.module-desc {
+  font-size: 12px;
   line-height: 1.55;
   color: var(--panen-muted);
   margin: 0;
   flex: 1;
 }
 
-.portal-footer {
+.module-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding-top: 10px;
+  margin-top: 4px;
   border-top: 1px solid var(--panen-border);
-  font-size: 12px;
+  font-family: var(--panen-mono);
+  font-size: 11px;
   font-weight: 700;
-  color: var(--panen-emerald-600);
+  color: var(--panen-accent);
 }
-[data-theme="dark"] .portal-footer { color: #34d399; }
 
-/* ── LIVE ALERTS & REGIONAL STAPLE SPOTLIGHT ── */
-.alert-feed-item {
+/* Editorial Alert Wire & Staple Spotlight */
+.wire-row {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--panen-surface-2);
-  border: 1px solid var(--panen-border);
-  transition: border-color 0.18s ease, transform 0.18s ease;
+  gap: 11px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--panen-border);
 }
+.wire-row:last-child { border-bottom: none; padding-bottom: 0; }
+.wire-row:first-child { padding-top: 0; }
 
-.alert-feed-item:hover {
-  border-color: var(--panen-emerald-500);
-  transform: translateX(3px);
-}
-
-.staple-spot-grid {
+.staple-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
-.staple-spot-card {
-  padding: 13px 14px;
-  border-radius: 12px;
-  background: var(--panen-surface-2);
+.staple-card {
+  padding: 12px 13px;
+  border-radius: var(--panen-radius-sm);
+  background: var(--panen-bg);
   border: 1px solid var(--panen-border);
+  text-decoration: none;
+  color: inherit;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: transform 0.2s var(--panen-ease), border-color 0.2s ease;
+  gap: 7px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.staple-card:hover {
+  border-color: var(--panen-accent);
+  background: var(--panen-surface-2);
 }
 
-.staple-spot-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--panen-emerald-500);
-}
-
-/* ── TELEMETRY FOOTER ── */
 .feed-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
-  padding: 14px 18px;
-  border-radius: var(--panen-radius);
+  padding: 12px 16px;
+  border-radius: var(--panen-radius-sm);
   background: var(--panen-surface);
   border: 1px solid var(--panen-border);
   font-size: 12px;
@@ -421,135 +425,150 @@
 .feed-chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: var(--panen-surface-2);
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: var(--panen-radius-xs);
+  background: var(--panen-bg);
   border: 1px solid var(--panen-border);
   font-family: var(--panen-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--panen-ink-2);
 }
 
-@media (max-width: 1080px) {
-  .hero-inner { grid-template-columns: 1fr; }
+@media (max-width: 1120px) {
+  .front-grid { grid-template-columns: 1fr; }
+  .module-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .module-cell { border-bottom: 1px solid var(--panen-border); }
 }
 
 @media (max-width: 640px) {
-  .hero-tier-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .staple-spot-grid { grid-template-columns: 1fr; }
+  .front-band { padding: 20px 14px 24px; }
+  .tier-rule-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lookup-controls { grid-template-columns: 1fr; }
+  .module-index { grid-template-columns: 1fr; }
+  .module-cell { border-right: none; }
+  .staple-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 
 <!-- ═══════════════════════════════════════════════════════════════════
-     HERO GEOSPATIAL COMMAND CENTER
+     ASYMMETRIC EDITORIAL CARTOGRAPHIC FRONT PAGE
      ═══════════════════════════════════════════════════════════════════ -->
-<section class="panen-command-hero hero-section">
-  <div class="hero-inner">
-    <!-- Left Hero Copy + 4-Tier Live Counters -->
+<section class="front-band">
+  <div class="front-grid">
+
+    <!-- Left Column: Editorial Masthead, 4-Tier Rule Strip & Instant Price/Brand Lookup -->
     <div class="panen-reveal" style="--stagger:0;">
-      <div class="hero-eyebrow">
+      <div class="front-kicker">
         <span class="panen-beacon beacon-aman"></span>
-        <span>4 Tingkat Wilayah (Provinsi → Desa) · 39 Komoditas · Multi-Merk</span>
+        <span>Atlas Nusantara · 38 Provinsi · 4 Tingkat Wilayah · 39 Komoditas</span>
       </div>
-      <h1 class="hero-title">
-        Pusat Komando <span class="accent">Ketahanan Pangan</span> &amp; Supply Chain MBG
+      <h1 class="front-title">
+        Atlas <em>Ketahanan Pangan</em> &amp; Rantai Pasok Nusantara
       </h1>
-      <p class="hero-desc">
-        Pemantauan realtime status <strong>Krisis, Siaga, Waspada, dan Aman</strong> hingga tingkat <strong>Desa/Kelurahan</strong> berbasis pangan pokok lokal (<strong>Sagu Papua</strong>, <strong>Jagung NTT</strong>, <strong>Beras</strong>), perbandingan harga per merk (<strong>MinyakKita vs Bimoli</strong>, tepung, tahu, tempe, sayur, buah, merica &amp; ketumbar), serta optimasi AI stok <strong>Petani → SPPG (MBG)</strong>.
+      <p class="front-lead">
+        Instrumen pemantauan realtime status <strong>Krisis, Siaga, Waspada, dan Aman</strong> hingga tingkat <strong>Desa/Kelurahan</strong> berbasis keragaman pangan pokok lokal (<strong>Sagu Papua</strong>, <strong>Jagung NTT</strong>, <strong>Beras</strong>), perbandingan harga antar merk (<strong>MinyakKita vs Bimoli</strong>), serta optimasi stok <strong>Petani Wilayah ke SPPG MBG</strong>.
       </p>
 
-      <div class="hero-actions">
+      <div class="front-actions">
         <a href="/peta" class="panen-btn panen-btn-primary">
-          <i class="fa-solid fa-map-location-dot"></i>
-          Buka Peta Ketahanan Interaktif
+          <i class="fa-solid fa-map-location-dot"></i> Buka Peta Ketahanan
+        </a>
+        <a href="/prediksi" class="panen-btn panen-btn-outline">
+          <i class="fa-solid fa-chart-line"></i> Harga Desa &amp; Prediksi 3 Bln
         </a>
         <a href="/supply-chain" class="panen-btn panen-btn-ghost">
-          <i class="fa-solid fa-route"></i>
-          AI Supply Chain MBG
-        </a>
-        <a href="/prediksi" class="panen-btn panen-btn-ghost">
-          <i class="fa-solid fa-chart-line"></i>
-          Prediksi 3 Bulan
+          <i class="fa-solid fa-route"></i> Workbench MBG
         </a>
       </div>
 
-      <!-- 4-Tier Realtime Status Strip -->
-      <div class="hero-tier-strip" id="heroTierStrip">
-        <a href="/ews?tier=Krisis" class="hero-tier-box">
-          <div class="hero-tier-top">
-            <span class="hero-tier-name">Krisis</span>
-            <span class="panen-beacon beacon-krisis"></span>
-          </div>
-          <div class="hero-tier-num" id="heroCountKrisis">—</div>
-          <div class="hero-tier-sub">Intervensi darurat</div>
+      <!-- 4-Tier Hairline National Status Bar -->
+      <div class="tier-rule-bar" id="heroTierStrip">
+        <a href="/ews?tier=Krisis" class="tier-rule-cell">
+          <div class="tier-rule-head"><span>Krisis</span><span class="panen-beacon beacon-krisis"></span></div>
+          <div class="tier-rule-num" id="heroCountKrisis">—</div>
+          <div class="tier-rule-sub">Intervensi H-7</div>
         </a>
-        <a href="/ews?tier=Siaga" class="hero-tier-box">
-          <div class="hero-tier-top">
-            <span class="hero-tier-name">Siaga</span>
-            <span class="panen-beacon beacon-siaga"></span>
-          </div>
-          <div class="hero-tier-num" id="heroCountSiaga">—</div>
-          <div class="hero-tier-sub">Pre-buy &amp; buffer</div>
+        <a href="/ews?tier=Siaga" class="tier-rule-cell">
+          <div class="tier-rule-head"><span>Siaga</span><span class="panen-beacon beacon-siaga"></span></div>
+          <div class="tier-rule-num" id="heroCountSiaga">—</div>
+          <div class="tier-rule-sub">Buffer &amp; Pre-buy</div>
         </a>
-        <a href="/ews?tier=Waspada" class="hero-tier-box">
-          <div class="hero-tier-top">
-            <span class="hero-tier-name">Waspada</span>
-            <span class="panen-beacon beacon-waspada"></span>
-          </div>
-          <div class="hero-tier-num" id="heroCountWaspada">—</div>
-          <div class="hero-tier-sub">Pantau tren 3 bln</div>
+        <a href="/ews?tier=Waspada" class="tier-rule-cell">
+          <div class="tier-rule-head"><span>Waspada</span><span class="panen-beacon beacon-waspada"></span></div>
+          <div class="tier-rule-num" id="heroCountWaspada">—</div>
+          <div class="tier-rule-sub">Pantau 3 bulan</div>
         </a>
-        <a href="/ews?tier=Aman" class="hero-tier-box">
-          <div class="hero-tier-top">
-            <span class="hero-tier-name">Aman</span>
-            <span class="panen-beacon beacon-aman"></span>
-          </div>
-          <div class="hero-tier-num" id="heroCountAman">—</div>
-          <div class="hero-tier-sub">Pangan lokal stabil</div>
+        <a href="/ews?tier=Aman" class="tier-rule-cell">
+          <div class="tier-rule-head"><span>Aman</span><span class="panen-beacon beacon-aman"></span></div>
+          <div class="tier-rule-num" id="heroCountAman">—</div>
+          <div class="tier-rule-sub">Pangan lokal stabil</div>
         </a>
+      </div>
+
+      <!-- Interactive Instant Price & Brand Spread Lookup -->
+      <div class="lookup-box">
+        <div class="lookup-head">
+          <span class="lookup-label"><i class="fa-solid fa-sliders" style="margin-right:5px;"></i> Cek Cepat Harga &amp; Rentang Merk</span>
+          <span class="panen-mono" id="lookupForecastPill" style="font-size:10.5px;color:var(--panen-muted);">Memuat...</span>
+        </div>
+        <div class="lookup-controls">
+          <select id="lookupCommoditySelect" class="panen-select" aria-label="Pilih Komoditas">
+            <option value="Minyak Goreng">Minyak Goreng (MinyakKita vs Bimoli)</option>
+            <option value="Sagu">Sagu</option>
+            <option value="Jagung Pipilan">Jagung Pipilan</option>
+            <option value="Beras Medium">Beras Medium</option>
+            <option value="Tepung Terigu">Tepung Terigu</option>
+            <option value="Tahu Putih/Sutera">Tahu Putih/Sutera</option>
+            <option value="Tempe Kedelai">Tempe Kedelai</option>
+            <option value="Merica / Lada Putih">Merica / Lada Putih</option>
+            <option value="Ketumbar">Ketumbar</option>
+          </select>
+          <select id="lookupProvinceSelect" class="panen-select" aria-label="Pilih Wilayah">
+            <option value="Nasional">Nasional</option>
+            <option value="Papua">Papua</option>
+            <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+            <option value="DKI Jakarta">DKI Jakarta</option>
+            <option value="Jawa Timur">Jawa Timur</option>
+            <option value="Maluku">Maluku</option>
+            <option value="Sumatera Utara">Sumatera Utara</option>
+          </select>
+          <a id="lookupDeepLink" href="/prediksi?commodity=Minyak%20Goreng" class="panen-btn panen-btn-sm panen-btn-outline">Detail</a>
+        </div>
+        <div id="lookupRangeBarMount">
+          <div class="panen-skeleton" style="height:82px;"></div>
+        </div>
       </div>
     </div>
 
-    <!-- Right Interactive Indonesia Telemetry Radar Map -->
-    <div class="geo-console panen-reveal" style="--stagger:1;">
-      <div class="geo-console-bar">
-        <div class="geo-console-title">
-          <i class="fa-solid fa-satellite-dish"></i>
-          <span>Radar Nusantara · 38 Provinsi</span>
+    <!-- Right Column: Cartographic Vellum SVG Indonesia Atlas + Regional Dossier -->
+    <div class="atlas-plate panen-reveal" style="--stagger:1;">
+      <div class="atlas-plate-bar">
+        <div class="atlas-plate-title">
+          <i class="fa-solid fa-compass"></i>
+          <span>Peta Telemetri 38 Provinsi · Proyeksi Nusantara</span>
         </div>
-        <div class="geo-mode-switch" role="group" aria-label="Mode Evaluasi Pangan">
-          <button type="button" class="geo-mode-btn active" id="btnModeLocal" data-mode="local_adaptive">
-            Pangan Lokal (Sagu/Jagung/Beras)
-          </button>
-          <button type="button" class="geo-mode-btn" id="btnModeRice" data-mode="rice_only">
-            Beras Saja
-          </button>
+        <div class="atlas-mode-seg" role="group" aria-label="Mode Evaluasi Pangan">
+          <button type="button" class="atlas-mode-btn active" id="btnModeLocal" data-mode="local_adaptive">Pangan Lokal</button>
+          <button type="button" class="atlas-mode-btn" id="btnModeRice" data-mode="rice_only">Beras Saja</button>
         </div>
       </div>
 
-      <div class="geo-svg-stage">
-        <svg id="heroIndonesiaSvg" viewBox="0 0 840 340" role="img" aria-label="Peta Telemetri Ketahanan Pangan Indonesia">
-          <defs>
-            <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#34d399" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.9"/>
-            </linearGradient>
-          </defs>
-          <!-- Subtle Lat/Lng Graticule -->
-          <g stroke="rgba(52,211,153,0.09)" stroke-width="0.8" stroke-dasharray="3 4">
-            <line x1="0" y1="129" x2="840" y2="129"/> <!-- Equator 0° -->
-            <line x1="0" y1="211" x2="840" y2="211"/> <!-- -5° S -->
-            <line x1="0" y1="293" x2="840" y2="293"/> <!-- -10° S -->
-            <line x1="117" y1="0" x2="117" y2="340"/> <!-- 100° E -->
-            <line x1="285" y1="0" x2="285" y2="340"/> <!-- 110° E -->
-            <line x1="454" y1="0" x2="454" y2="340"/> <!-- 120° E -->
-            <line x1="622" y1="0" x2="622" y2="340"/> <!-- 130° E -->
-            <line x1="791" y1="0" x2="791" y2="340"/> <!-- 140° E -->
+      <div class="atlas-svg-stage">
+        <svg id="heroIndonesiaSvg" viewBox="0 0 840 345" role="img" aria-label="Atlas Telemetri Ketahanan Pangan Indonesia">
+          <g class="atlas-graticule">
+            <line x1="0" y1="129" x2="840" y2="129"/>
+            <line x1="0" y1="211" x2="840" y2="211"/>
+            <line x1="0" y1="293" x2="840" y2="293"/>
+            <line x1="117" y1="0" x2="117" y2="345"/>
+            <line x1="285" y1="0" x2="285" y2="345"/>
+            <line x1="454" y1="0" x2="454" y2="345"/>
+            <line x1="622" y1="0" x2="622" y2="345"/>
+            <line x1="791" y1="0" x2="791" y2="345"/>
           </g>
-          <g fill="rgba(167,243,208,0.34)" font-family="JetBrains Mono, monospace" font-size="8.5">
+          <g class="atlas-coord-label">
             <text x="8" y="125">0° EQ</text>
             <text x="8" y="207">5°S</text>
             <text x="8" y="289">10°S</text>
@@ -559,263 +578,216 @@
             <text x="626" y="14">130°E</text>
           </g>
 
-          <!-- Stylized Indonesia Archipelago Silhouettes (projected to 94.5..141.5E, 6.5N..11.5S) -->
+          <!-- Stylized Indonesia Archipelago Plate -->
           <g id="archipelagoIslands">
-            <!-- Sumatra -->
-            <path class="island-shape" d="M35,34 L62,55 L92,84 L125,118 L156,154 L189,184 L204,218 L194,230 L168,214 L134,178 L100,142 L68,104 L38,68 Z"/>
-            <!-- Java -->
-            <path class="island-shape" d="M208,232 L252,237 L300,245 L344,254 L362,262 L352,272 L308,266 L256,258 L212,248 Z"/>
-            <!-- Bali + NTB + NTT -->
-            <path class="island-shape" d="M368,264 L390,266 L388,274 L368,272 Z M396,266 L432,269 L430,278 L396,275 Z M444,270 L495,272 L532,286 L524,300 L488,292 L446,282 Z"/>
-            <!-- Kalimantan -->
-            <path class="island-shape" d="M276,120 L316,90 L368,84 L402,102 L408,136 L390,178 L368,198 L330,192 L292,174 L274,148 Z"/>
-            <!-- Sulawesi -->
-            <path class="island-shape" d="M436,136 L474,116 L526,104 L534,114 L486,132 L478,158 L508,176 L496,192 L468,178 L466,214 L448,220 L438,186 L448,156 Z"/>
-            <!-- Maluku & Halmahera -->
-            <path class="island-shape" d="M568,108 L592,104 L596,138 L576,144 Z M574,174 L612,178 L616,194 L574,190 Z"/>
-            <!-- Papua -->
-            <path class="island-shape" d="M640,144 L676,142 L706,162 L752,158 L814,170 L816,254 L792,262 L758,232 L714,204 L674,186 L646,168 Z"/>
+            <path class="atlas-island" d="M35,34 L62,55 L92,84 L125,118 L156,154 L189,184 L204,218 L194,230 L168,214 L134,178 L100,142 L68,104 L38,68 Z"/>
+            <path class="atlas-island" d="M208,232 L252,237 L300,245 L344,254 L362,262 L352,272 L308,266 L256,258 L212,248 Z"/>
+            <path class="atlas-island" d="M368,264 L390,266 L388,274 L368,272 Z M396,266 L432,269 L430,278 L396,275 Z M444,270 L495,272 L532,286 L524,300 L488,292 L446,282 Z"/>
+            <path class="atlas-island" d="M276,120 L316,90 L368,84 L402,102 L408,136 L390,178 L368,198 L330,192 L292,174 L274,148 Z"/>
+            <path class="atlas-island" d="M436,136 L474,116 L526,104 L534,114 L486,132 L478,158 L508,176 L496,192 L468,178 L466,214 L448,220 L438,186 L448,156 Z"/>
+            <path class="atlas-island" d="M568,108 L592,104 L596,138 L576,144 Z M574,174 L612,178 L616,194 L574,190 Z"/>
+            <path class="atlas-island" d="M640,144 L676,142 L706,162 L752,158 L814,170 L816,254 L792,262 L758,232 L714,204 L674,186 L646,168 Z"/>
           </g>
 
-          <!-- Animated Supply Chain Arcs (Petani -> SPPG MBG) -->
-          <g id="heroSupplyArcs" fill="none" stroke="url(#arcGrad)" stroke-width="1.6" stroke-linecap="round" opacity="0.72"></g>
+          <!-- Subtle Animated Supply Corridors -->
+          <g id="heroSupplyArcs" fill="none" stroke="var(--panen-accent)" stroke-width="1.35" stroke-linecap="round" opacity="0.58"></g>
 
           <!-- Dynamic Province Status Nodes -->
           <g id="heroProvinceNodes"></g>
         </svg>
       </div>
 
-      <!-- Interactive Inspector Strip for Selected Province -->
-      <div class="geo-inspector" id="heroInspector">
-        <div class="geo-inspector-meta">
-          <div class="geo-inspector-prov">
-            <span id="inspProvName">Papua</span>
+      <!-- Interactive Regional Dossier Strip -->
+      <div class="dossier-bar" id="heroInspector">
+        <div style="min-width:0;flex:1;">
+          <div class="dossier-title-row">
+            <span class="dossier-prov" id="inspProvName">Papua</span>
             <span id="inspBadge"></span>
             <span class="panen-badge panen-badge-staple" id="inspStaple">Pangan Pokok: Sagu</span>
           </div>
-          <div class="geo-inspector-desc" id="inspDesc">
-            Klik titik provinsi di peta untuk melihat status ketahanan pangan lokal &amp; proyeksi 3 bulan.
+          <div class="dossier-note" id="inspDesc">
+            Pilih titik provinsi pada atlas untuk melihat dossier ketahanan pangan lokal dan proyeksi harga 3 bulan.
           </div>
         </div>
-        <div class="geo-inspector-actions">
-          <a id="inspLinkPeta" href="/peta?province=Papua" class="panen-btn panen-btn-sm panen-btn-primary">
-            <i class="fa-solid fa-map"></i> Peta
-          </a>
-          <a id="inspLinkPrediksi" href="/prediksi?region=Papua" class="panen-btn panen-btn-sm panen-btn-ghost">
-            <i class="fa-solid fa-chart-line"></i> 3 Bln
-          </a>
-          <a id="inspLinkSupply" href="/supply-chain?province=Papua" class="panen-btn panen-btn-sm panen-btn-ghost">
-            <i class="fa-solid fa-route"></i> MBG
-          </a>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <a id="inspLinkPeta" href="/peta?province=Papua" class="panen-btn panen-btn-sm panen-btn-primary">Peta</a>
+          <a id="inspLinkPrediksi" href="/prediksi?region=Papua" class="panen-btn panen-btn-sm panen-btn-outline">3 Bln</a>
+          <a id="inspLinkSupply" href="/supply-chain?province=Papua" class="panen-btn panen-btn-sm panen-btn-outline">MBG</a>
         </div>
       </div>
     </div>
+
   </div>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════
-     MAIN CONTENT
+     MAIN EDITORIAL CONTENT
      ═══════════════════════════════════════════════════════════════════ -->
-<main class="panen-container" style="display:flex;flex-direction:column;gap:28px;">
+<main class="panen-container" style="display:flex;flex-direction:column;gap:26px;">
 
-  <!-- ── LIVE ANIMATED KPI STRIP ── -->
-  <section class="panen-grid-4">
-    <div class="panen-kpi panen-reveal" style="--stagger:0;" id="kpiCardResilience">
-      <div class="panen-kpi-top">
-        <div class="panen-kpi-icon"><i class="fa-solid fa-shield-halved"></i></div>
+  <!-- ── DIVIDED HAIRLINE NATIONAL METRIC STRIP ── -->
+  <section class="panen-hairline-strip panen-reveal">
+    <div class="panen-hairline-cell" id="kpiCardResilience">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span class="panen-mono" style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--panen-muted);">Indeks Ketahanan</span>
         <span class="panen-kpi-delta good" id="kpiLocalCoverage">84,6% Lokal</span>
       </div>
       <div class="panen-kpi-value" id="kpiResilienceScore">—</div>
-      <div class="panen-kpi-label">Skor Ketahanan Nasional</div>
       <div class="panen-kpi-sub" id="kpiWilayahLevels">4 tingkat wilayah: Provinsi → Kab/Kota → Kec → Desa</div>
     </div>
 
-    <div class="panen-kpi panen-reveal" style="--stagger:1;" id="kpiCardStaples">
-      <div class="panen-kpi-top">
-        <div class="panen-kpi-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+    <div class="panen-hairline-cell" id="kpiCardStaples">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span class="panen-mono" style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--panen-muted);">Katalog Bahan Baku</span>
         <span class="panen-kpi-delta neutral" id="kpiCatSummary">7 Kategori · Multi-Merk</span>
       </div>
       <div class="panen-kpi-value" id="kpiCommodities">—</div>
-      <div class="panen-kpi-label">Komoditas Bahan Baku Terpantau</div>
       <div class="panen-kpi-sub">Pokok, minyak/tepung, tahu/tempe, sayur, buah &amp; bumbu</div>
     </div>
 
-    <div class="panen-kpi panen-reveal" style="--stagger:2;" id="kpiCardSupply">
-      <div class="panen-kpi-top">
-        <div class="panen-kpi-icon"><i class="fa-solid fa-truck-fast"></i></div>
+    <div class="panen-hairline-cell" id="kpiCardSupply">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span class="panen-mono" style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--panen-muted);">Jaringan SPPG MBG</span>
         <span class="panen-kpi-delta good" id="kpiFarmerClusters">— Sentra Tani</span>
       </div>
       <div class="panen-kpi-value" id="kpiSppgHubs">—</div>
-      <div class="panen-kpi-label">Unit SPPG (MBG) Terhubung</div>
-      <div class="panen-kpi-sub" id="kpiBeneficiaries">Melayani jutaan penerima MBG</div>
+      <div class="panen-kpi-sub" id="kpiBeneficiaries">Melayani jutaan penerima manfaat MBG</div>
     </div>
 
-    <div class="panen-kpi panen-reveal" style="--stagger:3;" id="kpiCardAlerts">
-      <div class="panen-kpi-top">
-        <div class="panen-kpi-icon" style="background:var(--status-krisis-bg);color:var(--status-krisis);"><i class="fa-solid fa-bell"></i></div>
-        <span class="panen-kpi-delta warn" id="kpiAlertsBadge">Realtime EWS</span>
+    <div class="panen-hairline-cell" id="kpiCardAlerts">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span class="panen-mono" style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--panen-muted);">Kawat Peringatan</span>
+        <span class="panen-kpi-delta warn">EWS Realtime</span>
       </div>
       <div class="panen-kpi-value" id="kpiAlertsCount">—</div>
-      <div class="panen-kpi-label">Peringatan Dini Aktif</div>
-      <div class="panen-kpi-sub">Krisis &amp; Siaga stok / lonjakan harga</div>
+      <div class="panen-kpi-sub">Krisis &amp; Siaga pasokan atau lonjakan harga 3 bulan</div>
     </div>
   </section>
 
-  <!-- ── PHASE 2: BRAND COMPARISON & 7-CATEGORY CATALOG SPOTLIGHT ── -->
+  <!-- ── NUMBERED EDITORIAL 4-MODULE INDEX ── -->
+  <section class="panen-reveal">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+      <h2 class="panen-serif" style="font-size:26px;margin:0;color:var(--panen-ink);">Indeks Modul Operasional</h2>
+      <span class="panen-mono" style="font-size:11px;color:var(--panen-muted);">Tekan Ctrl+K kapan saja untuk lompat ke provinsi atau komoditas</span>
+    </div>
+    <div class="module-index">
+      <a href="/peta" class="module-cell">
+        <div class="module-num"><span>01 · KARTOGRAFI</span><i class="fa-solid fa-map-location-dot"></i></div>
+        <h3 class="module-heading">Peta Ketahanan Pangan</h3>
+        <p class="module-desc">Peta choropleth 514+ kabupaten/kota 4-tier dengan saklar Pangan Lokal (Sagu Papua, Jagung NTT) vs Beras Saja dan drill-down harga hingga Desa.</p>
+        <div class="module-foot"><span>Buka Peta</span><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+      <a href="/prediksi" class="module-cell">
+        <div class="module-num"><span>02 · HARGA &amp; MERK</span><i class="fa-solid fa-chart-line"></i></div>
+        <h3 class="module-heading">Prediksi 3 Bulan &amp; Merk</h3>
+        <p class="module-desc">Kalibrasi harga 39 komoditas lintas 4 tingkat wilayah + Tipe Pasar, scrubber horizon 3 bulan, perbandingan merk MinyakKita vs Bimoli, dan lapor harga desa.</p>
+        <div class="module-foot"><span>Buka Prediksi</span><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+      <a href="/ews" class="module-cell">
+        <div class="module-num"><span>03 · PERINGATAN DINI</span><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h3 class="module-heading">Early Warning Wire</h3>
+        <p class="module-desc">Kawat peringatan dini 4 tingkat kerentanan, radar lonjakan harga 3 bulan dan disparitas merk lintas 7 kategori, serta horizon aksi H-7 hingga H-21.</p>
+        <div class="module-foot"><span>Buka Dispatch</span><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+      <a href="/supply-chain" class="module-cell">
+        <div class="module-num"><span>04 · LOGISTIK MBG</span><i class="fa-solid fa-route"></i></div>
+        <h3 class="module-heading">AI Supply Chain SPPG</h3>
+        <p class="module-desc">Optimasi stok menu bergizi lengkap 25 bahan baku dari Gapoktan Petani ke SPPG Desa, simulasi penghematan merk Subsidi/Lokal vs Premium, dan peta koridor.</p>
+        <div class="module-foot"><span>Buka Workbench</span><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── LIVE BRAND SPREAD & 39-COMMODITY SHOWCASE ── -->
   <section class="panen-card panen-reveal" id="brandShowcasePanel">
     <div class="panen-panel-header">
       <div>
         <div class="panen-panel-title">
           <i class="fa-solid fa-tags"></i>
-          <span>Perbandingan Harga per Merk &amp; 39 Bahan Baku (7 Kategori)</span>
+          <span>Perbandingan Harga per Merk &amp; Katalog 39 Bahan Baku</span>
         </div>
-        <div class="panen-panel-subtitle">Harga aktual terkalibrasi 4 tingkat wilayah (Provinsi → Kab/Kota → Kecamatan → Desa/Kelurahan) &amp; varian merk pasar</div>
+        <div class="panen-panel-subtitle">Harga aktual lintas varian subsidi, pasar curah, standar, hingga kemasan premium beserta proyeksi 3 bulan</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div class="panen-loc-crumb" style="padding:5px 10px;font-size:11px;">
-          <span>38 Provinsi</span>
-          <span class="panen-loc-crumb-sep">›</span>
-          <span>514+ Kab/Kota</span>
-          <span class="panen-loc-crumb-sep">›</span>
-          <span>Kecamatan</span>
-          <span class="panen-loc-crumb-sep">›</span>
-          <strong style="color:var(--panen-emerald-600);">Desa / Kelurahan</strong>
+        <div class="panen-loc-crumb">
+          <span>38 Provinsi</span><span class="panen-loc-crumb-sep">/</span>
+          <span>514+ Kab/Kota</span><span class="panen-loc-crumb-sep">/</span>
+          <span>Kecamatan</span><span class="panen-loc-crumb-sep">/</span>
+          <strong style="color:var(--panen-accent);">Desa/Kelurahan</strong>
         </div>
-        <a href="/prediksi" id="brandExploreLink" class="panen-btn panen-btn-sm panen-btn-primary">
-          <i class="fa-solid fa-sliders"></i> Cek Harga Desa &amp; Merk
-        </a>
+        <a href="/prediksi" id="brandExploreLink" class="panen-btn panen-btn-sm panen-btn-primary">Buka Tabel 39 Komoditas</a>
       </div>
     </div>
 
-    <!-- Quick Commodity Switcher for Brand Comparison -->
     <div class="panen-cat-tabs" id="homeBrandCommodityTabs" style="margin-bottom:12px;">
-      <button type="button" class="panen-cat-tab active" data-commodity="Minyak Goreng"><i class="fa-solid fa-bottle-droplet"></i> Minyak Goreng (MinyakKita vs Bimoli)</button>
-      <button type="button" class="panen-cat-tab" data-commodity="Tepung Terigu"><i class="fa-solid fa-wheat-awn"></i> Tepung Terigu</button>
-      <button type="button" class="panen-cat-tab" data-commodity="Tahu Putih/Sutera"><i class="fa-solid fa-cubes"></i> Tahu</button>
-      <button type="button" class="panen-cat-tab" data-commodity="Tempe Kedelai"><i class="fa-solid fa-layer-group"></i> Tempe</button>
-      <button type="button" class="panen-cat-tab" data-commodity="Merica / Lada Putih"><i class="fa-solid fa-pepper-hot"></i> Merica</button>
-      <button type="button" class="panen-cat-tab" data-commodity="Ketumbar"><i class="fa-solid fa-mortar-pestle"></i> Ketumbar</button>
-      <button type="button" class="panen-cat-tab" data-commodity="Bayam"><i class="fa-solid fa-leaf"></i> Sayur (Bayam)</button>
-      <button type="button" class="panen-cat-tab" data-commodity="Pisang"><i class="fa-solid fa-apple-whole"></i> Buah (Pisang)</button>
-      <button type="button" class="panen-cat-tab" data-commodity="Sagu"><i class="fa-solid fa-seedling"></i> Sagu Papua</button>
+      <button type="button" class="panen-cat-tab active" data-commodity="Minyak Goreng">Minyak Goreng (MinyakKita vs Bimoli)</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Tepung Terigu">Tepung Terigu</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Tahu Putih/Sutera">Tahu</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Tempe Kedelai">Tempe</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Merica / Lada Putih">Merica</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Ketumbar">Ketumbar</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Bayam">Sayur (Bayam)</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Pisang">Buah (Pisang)</button>
+      <button type="button" class="panen-cat-tab" data-commodity="Sagu">Sagu Papua</button>
     </div>
 
-    <!-- Brand Comparison Cards -->
+    <div id="homeBrandRangeBar" style="margin-bottom:12px;"></div>
+
     <div class="panen-brand-grid" id="homeBrandGrid">
-      <div class="panen-skeleton" style="height:110px;"></div>
-      <div class="panen-skeleton" style="height:110px;"></div>
-      <div class="panen-skeleton" style="height:110px;"></div>
-      <div class="panen-skeleton" style="height:110px;"></div>
+      <div class="panen-skeleton" style="height:106px;"></div>
+      <div class="panen-skeleton" style="height:106px;"></div>
+      <div class="panen-skeleton" style="height:106px;"></div>
+      <div class="panen-skeleton" style="height:106px;"></div>
     </div>
 
-    <!-- 7 Categories Directory Strip -->
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--panen-border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-      <span style="font-size:11.5px;font-weight:700;color:var(--panen-muted);">Jelajahi 7 Kategori Bahan Baku:</span>
+      <span class="panen-mono" style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--panen-muted);">7 Kategori Bahan Baku</span>
       <div class="panen-pills" id="homeCategoryLinks"></div>
     </div>
   </section>
 
-  <!-- ── FEATURE PORTAL CARDS ── -->
-  <section>
-    <div class="section-heading panen-reveal">
-      <div>
-        <h2>Modul Operasional PANEN-AI</h2>
-        <p>Navigasi langsung ke peta geospasial hingga Desa, peramalan harga 39 komoditas multi-merk, EWS, dan optimasi AI rantai pasok MBG.</p>
-      </div>
-    </div>
-    <div class="panen-grid-4">
-      <a href="/peta" class="panen-card panen-card-hover portal-card panen-reveal" style="--stagger:0;--portal-accent:#10b981;--portal-bg:rgba(16,185,129,0.12);">
-        <div class="portal-icon"><i class="fa-solid fa-map-location-dot"></i></div>
-        <h3 class="portal-title">Peta Ketahanan Interaktif</h3>
-        <p class="portal-desc">Visualisasi 4 status wilayah (Krisis, Siaga, Waspada, Aman), Mode Pangan Lokal (Sagu Papua, Jagung NTT) vs Beras Saja, serta drill-down harga hingga Desa/Kelurahan.</p>
-        <div class="portal-footer">
-          <span>Buka Peta Geospasial</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </div>
-      </a>
-
-      <a href="/prediksi" class="panen-card panen-card-hover portal-card panen-reveal" style="--stagger:1;--portal-accent:#06b6d4;--portal-bg:rgba(6,182,212,0.12);">
-        <div class="portal-icon"><i class="fa-solid fa-chart-line"></i></div>
-        <h3 class="portal-title">Harga 4-Level &amp; Prediksi 3 Bln</h3>
-        <p class="portal-desc">Pantau 39 komoditas (tepung, tahu, tempe, sayur, buah, merica, ketumbar) hingga Desa/Kelurahan + perbandingan merk (MinyakKita vs Bimoli) &amp; lapor harga desa.</p>
-        <div class="portal-footer">
-          <span>Lihat Prediksi &amp; Merk</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </div>
-      </a>
-
-      <a href="/ews" class="panen-card panen-card-hover portal-card panen-reveal" style="--stagger:2;--portal-accent:#f97316;--portal-bg:rgba(249,115,22,0.13);">
-        <div class="portal-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-        <h3 class="portal-title">Early Warning System</h3>
-        <p class="portal-desc">Deteksi dini lonjakan harga 3 bulan di 39 bahan baku, disparitas merk &amp; wilayah 4-tingkat, serta timeline intervensi cepat H-7 hingga H-21.</p>
-        <div class="portal-footer">
-          <span>Buka Panel EWS</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </div>
-      </a>
-
-      <a href="/supply-chain" class="panen-card panen-card-hover portal-card panen-reveal" style="--stagger:3;--portal-accent:#4f46e5;--portal-bg:rgba(79,70,229,0.12);">
-        <div class="portal-icon"><i class="fa-solid fa-route"></i></div>
-        <h3 class="portal-title">AI Supply Chain MBG</h3>
-        <p class="portal-desc">Optimasi stok menu bergizi lengkap (Karbohidrat Lokal, Tahu/Tempe, Sayur, Buah, Tepung, Bumbu) dari Petani ke SPPG Desa + hemat anggaran MinyakKita vs Premium.</p>
-        <div class="portal-footer">
-          <span>Jalankan AI Optimizer</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ── LIVE ALERTS + REGIONAL STAPLE SPOTLIGHT ── -->
+  <!-- ── DUAL EDITORIAL WIRE: REALTIME DISPATCH + REGIONAL STAPLE DIVERSITY ── -->
   <section class="panen-grid-2">
-    <!-- Realtime Priority Alerts -->
     <div class="panen-card panen-reveal" style="--stagger:0;">
       <div class="panen-panel-header">
         <div>
-          <div class="panen-panel-title">
-            <i class="fa-solid fa-bolt"></i>
-            <span>Peringatan Realtime Prioritas</span>
-          </div>
-          <div class="panen-panel-subtitle">Disinkronkan otomatis dari telemetry harga, cuaca, dan kesiapan stok</div>
+          <div class="panen-panel-title"><i class="fa-solid fa-bolt"></i><span>Kawat Peringatan Prioritas</span></div>
+          <div class="panen-panel-subtitle">Disinkronkan dari telemetry harga pasar, iklim, dan cadangan stok</div>
         </div>
-        <a href="/ews" class="panen-btn panen-btn-sm panen-btn-outline">Semua Alert</a>
+        <a href="/ews" class="panen-btn panen-btn-sm panen-btn-outline">Semua Kawat</a>
       </div>
-      <div id="liveAlertsList" style="display:flex;flex-direction:column;gap:10px;">
-        <div class="panen-skeleton panen-skeleton-line" style="height:64px;"></div>
-        <div class="panen-skeleton panen-skeleton-line" style="height:64px;"></div>
-        <div class="panen-skeleton panen-skeleton-line" style="height:64px;"></div>
+      <div id="liveAlertsList">
+        <div class="panen-skeleton panen-skeleton-line" style="height:56px;"></div>
+        <div class="panen-skeleton panen-skeleton-line" style="height:56px;"></div>
+        <div class="panen-skeleton panen-skeleton-line" style="height:56px;"></div>
       </div>
     </div>
 
-    <!-- Regional Staple Food Diversity Spotlight -->
     <div class="panen-card panen-reveal" style="--stagger:1;">
       <div class="panen-panel-header">
         <div>
-          <div class="panen-panel-title">
-            <i class="fa-solid fa-earth-asia"></i>
-            <span>Keragaman Pangan Pokok Regional</span>
-          </div>
-          <div class="panen-panel-subtitle">Evaluasi adil sesuai pangan utama tiap daerah + proyeksi harga 3 bulan</div>
+          <div class="panen-panel-title"><i class="fa-solid fa-earth-asia"></i><span>Keragaman Pangan Pokok Regional</span></div>
+          <div class="panen-panel-subtitle">Evaluasi adil sesuai pangan pokok lokal masing-masing provinsi</div>
         </div>
         <a href="/prediksi" class="panen-btn panen-btn-sm panen-btn-outline">Bandingkan</a>
       </div>
-      <div class="staple-spot-grid" id="stapleSpotGrid">
-        <div class="panen-skeleton" style="height:98px;"></div>
-        <div class="panen-skeleton" style="height:98px;"></div>
-        <div class="panen-skeleton" style="height:98px;"></div>
-        <div class="panen-skeleton" style="height:98px;"></div>
+      <div class="staple-grid" id="stapleSpotGrid">
+        <div class="panen-skeleton" style="height:92px;"></div>
+        <div class="panen-skeleton" style="height:92px;"></div>
+        <div class="panen-skeleton" style="height:92px;"></div>
+        <div class="panen-skeleton" style="height:92px;"></div>
       </div>
     </div>
   </section>
 
-  <!-- ── LIVE DATA FEED TELEMETRY STRIP ── -->
+  <!-- ── COMPACT REALTIME DISPATCH TELEMETRY STRIP ── -->
   <section class="feed-strip panen-reveal" id="feedStrip">
-    <div style="display:flex;align-items:center;gap:10px;">
+    <div style="display:flex;align-items:center;gap:9px;">
       <span class="panen-beacon beacon-aman"></span>
-      <strong>Status Sumber Telemetry Realtime</strong>
-      <span style="color:var(--panen-muted);" id="feedSyncMeta">Sinkronisasi aktif...</span>
+      <strong style="font-size:12px;">Status Sumber Telemetry</strong>
+      <span class="panen-mono" style="font-size:11px;color:var(--panen-muted);" id="feedSyncMeta">Sinkronisasi aktif...</span>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;" id="feedChipsContainer"></div>
+    <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;" id="feedChipsContainer"></div>
   </section>
 
 </main>
@@ -832,15 +804,15 @@
     priceItems: [],
     categories: [],
     selectedBrandCommodity: 'Minyak Goreng',
+    lookupCache: new Map(),
   };
 
-  // Projection matching stylized archipelago paths: lng 94.5..141.5, lat 6.5..-11.5
   function projectCoords(lat, lng) {
     const x = 24 + ((lng - 94.5) / 47.0) * 792;
-    const y = 22 + ((6.5 - lat) / 18.0) * 296;
+    const y = 22 + ((6.5 - lat) / 18.0) * 298;
     return [
       Math.max(20, Math.min(820, Number(x.toFixed(1)))),
-      Math.max(18, Math.min(322, Number(y.toFixed(1)))),
+      Math.max(18, Math.min(325, Number(y.toFixed(1)))),
     ];
   }
 
@@ -848,13 +820,10 @@
     const nodesG = document.getElementById('heroProvinceNodes');
     const arcsG = document.getElementById('heroSupplyArcs');
     if (!nodesG) return;
-
     const list = HOME_STATE.provinces;
     if (!list.length) return;
 
     const isRice = HOME_STATE.mode === 'rice_only';
-
-    // Update hero 4-tier counts to reflect active evaluation mode
     const counts = { Krisis: 0, Siaga: 0, Waspada: 0, Aman: 0 };
     list.forEach(p => {
       const st = PanenUI.normalizeStatus(isRice ? (p.rice_only_status || p.status) : p.status);
@@ -865,7 +834,6 @@
     PanenUI.animateNumber('#heroCountWaspada', counts.Waspada);
     PanenUI.animateNumber('#heroCountAman', counts.Aman);
 
-    // Draw animated supply chain arcs between key surplus hubs & SPPG hubs
     const arcPairs = [
       ['Jawa Timur', 'DKI Jakarta'],
       ['Sulawesi Selatan', 'Kalimantan Timur'],
@@ -888,20 +856,19 @@
       }).join('');
     }
 
-    // Draw province telemetry beacons
     nodesG.innerHTML = list.map(p => {
       const [cx, cy] = projectCoords(p.lat, p.lng);
       const st = PanenUI.normalizeStatus(isRice ? (p.rice_only_status || p.status) : p.status);
       const m = PanenUI.getStatusMeta(st);
       const isSelected = p.province === HOME_STATE.selectedProvince;
-      const r = isSelected ? 6.5 : (st === 'Krisis' ? 5.6 : (st === 'Siaga' ? 4.8 : 4.1));
+      const r = isSelected ? 6.4 : (st === 'Krisis' ? 5.5 : (st === 'Siaga' ? 4.8 : 4.0));
       const pulse = (st === 'Krisis' || st === 'Siaga' || isSelected)
-        ? `<circle class="hero-pulse-ring" cx="${cx}" cy="${cy}" r="${r + 2}" fill="none" stroke="${m.color}" stroke-width="1.6"></circle>`
+        ? `<circle class="hero-pulse-ring" cx="${cx}" cy="${cy}" r="${r + 2}" fill="none" stroke="${m.color}" stroke-width="1.5"></circle>`
         : '';
       return `
         <g class="hero-node-group ${isSelected ? 'selected' : ''}" data-prov="${p.province.replace(/"/g, '&quot;')}">
           ${pulse}
-          <circle class="hero-node-core" cx="${cx}" cy="${cy}" r="${r}" fill="${m.color}" stroke="${isSelected ? '#ffffff' : 'rgba(5,20,13,0.9)'}" stroke-width="${isSelected ? 2.2 : 1.2}"></circle>
+          <circle class="hero-node-core" cx="${cx}" cy="${cy}" r="${r}" fill="${m.color}" stroke="${isSelected ? 'var(--panen-ink)' : 'var(--panen-surface)'}" stroke-width="${isSelected ? 2.2 : 1.2}"></circle>
           <title>${p.province} (${st}) — Pangan Pokok: ${p.primary_staple}</title>
         </g>`;
     }).join('');
@@ -910,7 +877,6 @@
       g.addEventListener('click', () => {
         HOME_STATE.selectedProvince = g.getAttribute('data-prov');
         renderHeroMap();
-        renderInspector();
       });
     });
 
@@ -932,7 +898,7 @@
 
     const priceTxt = p.primary_staple_price ? PanenUI.formatRupiah(p.primary_staple_price) + '/kg' : '';
     const f3Txt = typeof p.primary_staple_forecast_3m_pct === 'number'
-      ? ` · Prediksi 3 Bln ${PanenUI.formatPercent(p.primary_staple_forecast_3m_pct)}`
+      ? ` · Proyeksi 3 Bln ${PanenUI.formatPercent(p.primary_staple_forecast_3m_pct)}`
       : '';
     const note = isRice && p.rice_only_bias_note
       ? p.rice_only_bias_note
@@ -949,7 +915,6 @@
     HOME_STATE.overview = data;
     const sum = data.summary || {};
 
-    // KPIs
     PanenUI.animateNumber('#kpiResilienceScore', sum.avg_resilience_score ?? 72.4, { decimals: 1, suffix: '/100' });
     PanenUI.animateNumber('#kpiCommodities', sum.total_commodities ?? 39);
     PanenUI.animateNumber('#kpiSppgHubs', sum.active_sppg_hubs ?? 152);
@@ -961,7 +926,6 @@
     if (sum.wilayah_levels !== undefined) {
       document.getElementById('kpiWilayahLevels').textContent = `${sum.wilayah_levels} tingkat wilayah: Provinsi → Kab/Kota → Kec → Desa`;
     }
-
     if (sum.local_staple_coverage_pct !== undefined) {
       document.getElementById('kpiLocalCoverage').textContent = `${PanenUI.formatNumber(sum.local_staple_coverage_pct, 1)}% Lokal`;
     }
@@ -972,7 +936,6 @@
       document.getElementById('kpiBeneficiaries').textContent = `${PanenUI.formatNumber(sum.mbg_beneficiaries_covered)} penerima manfaat MBG`;
     }
 
-    // If provinces haven't loaded yet, populate tier strip from overview
     if (!HOME_STATE.provinces.length && sum.tier_counts) {
       PanenUI.animateNumber('#heroCountKrisis', sum.tier_counts.Krisis ?? 0);
       PanenUI.animateNumber('#heroCountSiaga', sum.tier_counts.Siaga ?? 0);
@@ -980,13 +943,11 @@
       PanenUI.animateNumber('#heroCountAman', sum.tier_counts.Aman ?? 0);
     }
 
-    // Flash KPIs gently on subsequent realtime ticks
     if (meta && meta.tick > 1) {
       PanenUI.flashElement('#kpiCardResilience');
       PanenUI.flashElement('#kpiCardAlerts');
     }
 
-    // Render Live Alerts
     const alertsEl = document.getElementById('liveAlertsList');
     const alerts = Array.isArray(data.alerts) ? data.alerts.slice(0, 5) : [];
     if (alerts.length) {
@@ -996,29 +957,28 @@
           ? `<span class="panen-kpi-delta ${a.forecast_3m_pct >= 5 ? 'up' : 'warn'}">${a.price_spike_commodity || 'Harga'} ${PanenUI.formatPercent(a.forecast_3m_pct)} (3B)</span>`
           : '';
         return `
-          <div class="alert-feed-item">
-            <div style="padding-top:4px;">${PanenUI.statusBadgeHTML(a.tier || a.status)}</div>
+          <div class="wire-row">
+            <div style="padding-top:2px;">${PanenUI.statusBadgeHTML(a.tier || a.status)}</div>
             <div style="flex:1;min-width:0;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                <strong style="font-size:13.5px;color:var(--panen-ink);">${a.province} · ${a.title || 'Peringatan Pangan'}</strong>
+                <strong style="font-size:13px;color:var(--panen-ink);">${a.province} · ${a.title || 'Peringatan Pangan'}</strong>
                 ${fPct}
               </div>
-              <p style="font-size:12px;color:var(--panen-muted);margin:4px 0 8px;line-height:1.45;">${a.reason || ''}</p>
+              <p style="font-size:12px;color:var(--panen-muted);margin:3px 0 7px;line-height:1.45;">${a.reason || ''}</p>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                <span class="panen-badge panen-badge-staple" style="font-size:10.5px;">Pangan Pokok: ${a.primary_staple || 'Beras'}</span>
+                <span class="panen-badge panen-badge-staple">Pokok: ${a.primary_staple || 'Beras'}</span>
                 <div style="display:flex;gap:6px;">
-                  <a href="/peta?province=${encProv}" class="panen-btn panen-btn-sm panen-btn-outline" style="padding:4px 9px;font-size:11px;">Peta</a>
-                  <a href="/supply-chain?province=${encProv}" class="panen-btn panen-btn-sm panen-btn-primary" style="padding:4px 9px;font-size:11px;">Mitigasi MBG</a>
+                  <a href="/peta?province=${encProv}" class="panen-btn panen-btn-sm panen-btn-outline" style="padding:3px 8px;font-size:11px;">Peta</a>
+                  <a href="/supply-chain?province=${encProv}" class="panen-btn panen-btn-sm panen-btn-primary" style="padding:3px 8px;font-size:11px;">Mitigasi MBG</a>
                 </div>
               </div>
             </div>
           </div>`;
       }).join('');
     } else {
-      alertsEl.innerHTML = `<div style="padding:24px;text-align:center;color:var(--panen-muted);font-size:13px;">Tidak ada peringatan kritis aktif saat ini.</div>`;
+      alertsEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--panen-muted);font-size:12.5px;">Tidak ada peringatan kritis aktif saat ini.</div>`;
     }
 
-    // Feed status chips
     const feedsEl = document.getElementById('feedChipsContainer');
     const syncMeta = document.getElementById('feedSyncMeta');
     if (syncMeta) {
@@ -1027,9 +987,9 @@
     if (feedsEl && Array.isArray(data.feeds)) {
       feedsEl.innerHTML = data.feeds.map(f => `
         <span class="feed-chip">
-          <span style="width:6px;height:6px;border-radius:50%;background:#10b981;"></span>
+          <span style="width:6px;height:6px;border-radius:50%;background:var(--status-aman);"></span>
           <span>${f.source}</span>
-          <span style="color:var(--panen-emerald-600);font-weight:700;">${f.latency_ms || 38}ms</span>
+          <span style="color:var(--panen-accent);font-weight:700;">${f.latency_ms || 38}ms</span>
         </span>`).join('');
     }
   }
@@ -1037,47 +997,30 @@
   function renderStapleSpotlight(provinces) {
     const grid = document.getElementById('stapleSpotGrid');
     if (!grid || !provinces.length) return;
-
-    const spotlightNames = [
-      'Papua',
-      'Maluku',
-      'Nusa Tenggara Timur',
-      'Gorontalo',
-      'Jawa Timur',
-      'DKI Jakarta',
-    ];
-    const picked = spotlightNames
-      .map(n => provinces.find(p => p.province === n))
-      .filter(Boolean);
+    const spotlightNames = ['Papua', 'Maluku', 'Nusa Tenggara Timur', 'Gorontalo', 'Jawa Timur', 'DKI Jakarta'];
+    const picked = spotlightNames.map(n => provinces.find(p => p.province === n)).filter(Boolean);
 
     grid.innerHTML = picked.map(p => {
       const f3 = Number(p.primary_staple_forecast_3m_pct || 0);
       const base = Number(p.primary_staple_price || 12000);
-      const pts = [
-        base * 0.97,
-        base * 0.99,
-        base,
-        base * (1 + f3 / 300),
-        base * (1 + (f3 * 2) / 300),
-        base * (1 + f3 / 100),
-      ];
-      const sparkColor = f3 >= 6 ? '#ef4444' : (f3 >= 3 ? '#f97316' : '#10b981');
+      const pts = [base * 0.97, base * 0.99, base, base * (1 + f3 / 300), base * (1 + (f3 * 2) / 300), base * (1 + f3 / 100)];
+      const sparkColor = f3 >= 6 ? '#B91C1C' : (f3 >= 3 ? '#C2410C' : '#156142');
       const enc = encodeURIComponent(p.province);
       return `
-        <a href="/prediksi?region=${enc}" class="staple-spot-card" style="text-decoration:none;color:inherit;">
+        <a href="/prediksi?region=${enc}" class="staple-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-            <strong style="font-size:13px;color:var(--panen-ink);">${p.province}</strong>
+            <strong style="font-size:12.5px;color:var(--panen-ink);">${p.province}</strong>
             ${PanenUI.statusBadgeHTML(p.status, { pulse: false })}
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <div>
-              <div style="font-size:11px;font-weight:700;color:var(--panen-emerald-700);">${p.primary_staple}</div>
-              <div class="panen-mono" style="font-size:15px;font-weight:800;color:var(--panen-ink);margin-top:2px;">
+              <div class="panen-mono" style="font-size:10.5px;font-weight:700;color:var(--panen-accent);">${p.primary_staple}</div>
+              <div class="panen-mono" style="font-size:15px;font-weight:700;color:var(--panen-ink);margin-top:2px;">
                 ${PanenUI.formatRupiah(base)}<span style="font-size:10px;font-weight:500;color:var(--panen-muted);">/kg</span>
               </div>
             </div>
             <div>
-              ${PanenUI.sparklineSVG(pts, { width: 84, height: 28, color: sparkColor })}
+              ${PanenUI.sparklineSVG(pts, { width: 80, height: 26, color: sparkColor })}
               <div class="panen-mono" style="font-size:10.5px;font-weight:700;text-align:right;color:${sparkColor};">
                 3B ${PanenUI.formatPercent(f3)}
               </div>
@@ -1087,53 +1030,70 @@
     }).join('');
   }
 
-  async function loadRegions() {
-    try {
-      const res = await fetch('/api/staples/regions?include_kabupaten=0');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      if (Array.isArray(json.provinces)) {
-        HOME_STATE.provinces = json.provinces;
-        renderHeroMap();
-        renderStapleSpotlight(json.provinces);
-      }
-    } catch (err) {
-      console.warn('Gagal memuat /api/staples/regions:', err);
+  async function updateInstantLookup() {
+    const commSel = document.getElementById('lookupCommoditySelect');
+    const provSel = document.getElementById('lookupProvinceSelect');
+    const mount = document.getElementById('lookupRangeBarMount');
+    const pill = document.getElementById('lookupForecastPill');
+    const link = document.getElementById('lookupDeepLink');
+    if (!commSel || !provSel || !mount) return;
+
+    const comm = commSel.value;
+    const prov = provSel.value;
+    if (link) {
+      link.href = `/prediksi?region=${encodeURIComponent(prov)}&commodity=${encodeURIComponent(comm)}`;
     }
+
+    let items = HOME_STATE.lookupCache.get(prov);
+    if (!items) {
+      try {
+        const res = await fetch(`/api/staples/prices?province=${encodeURIComponent(prov)}`);
+        if (res.ok) {
+          const json = await res.json();
+          items = Array.isArray(json.items) ? json.items : [];
+          HOME_STATE.lookupCache.set(prov, items);
+        }
+      } catch (_) {}
+    }
+
+    const list = items || HOME_STATE.priceItems;
+    const item = list.find(x => x.commodity === comm) || list[0];
+    if (!item) return;
+
+    if (pill) {
+      const f3 = Number(item.forecast_3m_pct || 0);
+      pill.innerHTML = `${prov} · Proyeksi 3 Bln <strong style="color:${f3 >= 5 ? 'var(--status-krisis)' : 'var(--status-aman)'};">${PanenUI.formatPercent(f3)}</strong>`;
+    }
+
+    mount.innerHTML = PanenUI.priceRangeBarHTML(item.brands || [], item.default_brand, {
+      unit: item.unit,
+      title: `${item.commodity} · ${prov}`,
+    });
   }
-
-  // Mode toggle buttons
-  document.getElementById('btnModeLocal')?.addEventListener('click', () => {
-    HOME_STATE.mode = 'local_adaptive';
-    document.getElementById('btnModeLocal').classList.add('active');
-    document.getElementById('btnModeRice').classList.remove('active');
-    renderHeroMap();
-  });
-
-  document.getElementById('btnModeRice')?.addEventListener('click', () => {
-    HOME_STATE.mode = 'rice_only';
-    document.getElementById('btnModeRice').classList.add('active');
-    document.getElementById('btnModeLocal').classList.remove('active');
-    renderHeroMap();
-  });
 
   function renderBrandShowcase() {
     const grid = document.getElementById('homeBrandGrid');
+    const rangeMount = document.getElementById('homeBrandRangeBar');
     const link = document.getElementById('brandExploreLink');
     if (!grid) return;
 
-    const item = HOME_STATE.priceItems.find(x => x.commodity === HOME_STATE.selectedBrandCommodity)
-      || HOME_STATE.priceItems[0];
+    const item = HOME_STATE.priceItems.find(x => x.commodity === HOME_STATE.selectedBrandCommodity) || HOME_STATE.priceItems[0];
     if (!item) return;
 
-    if (link) {
-      link.href = `/prediksi?commodity=${encodeURIComponent(item.commodity)}`;
-    }
+    if (link) link.href = `/prediksi?commodity=${encodeURIComponent(item.commodity)}`;
 
     const brands = Array.isArray(item.brands) && item.brands.length
       ? item.brands
       : [{ brand: item.default_brand || item.commodity, grade: 'standar', badge: 'Standar', price: item.current_price, forecast_m3: item.forecast_3m_end_price, forecast_3m_pct: item.forecast_3m_pct, is_subsidi: false, is_premium: false }];
 
+    if (rangeMount) {
+      rangeMount.innerHTML = PanenUI.priceRangeBarHTML(brands, item.default_brand, {
+        unit: item.unit,
+        title: `Rentang Harga Nasional · ${item.commodity}`,
+      });
+    }
+
+    const unitClean = (item.unit || 'kg').replace(/^Rp\//i, '');
     grid.innerHTML = brands.map(b => {
       const cls = b.is_subsidi ? 'is-subsidi' : (b.is_premium ? 'is-premium' : '');
       const f3 = Number(b.forecast_3m_pct ?? item.forecast_3m_pct ?? 0);
@@ -1148,7 +1108,7 @@
           </div>
           <div class="panen-brand-name">${b.brand}</div>
           <div class="panen-brand-price">
-            ${PanenUI.formatRupiah(b.price)}<span style="font-size:11px;font-weight:500;color:var(--panen-muted);">/${(item.unit || 'kg').replace(/^Rp\//i, '')}</span>
+            ${PanenUI.formatRupiah(b.price)}<span style="font-size:11px;font-weight:500;color:var(--panen-muted);">/${unitClean}</span>
           </div>
           <div class="panen-brand-range">
             <span>Proyeksi Bln +3:</span>
@@ -1160,10 +1120,30 @@
     const catEl = document.getElementById('homeCategoryLinks');
     if (catEl && HOME_STATE.categories.length) {
       catEl.innerHTML = HOME_STATE.categories.map(c => `
-        <a href="/prediksi?category=${encodeURIComponent(c.id)}" class="panen-pill" style="text-decoration:none;font-size:11.5px;">
+        <a href="/prediksi?category=${encodeURIComponent(c.id)}" class="panen-pill" style="text-decoration:none;">
           <span>${c.label}</span>
           <span class="panen-cat-count">${c.count}</span>
         </a>`).join('');
+    }
+  }
+
+  async function loadRegions() {
+    try {
+      const res = await fetch('/api/staples/regions?include_kabupaten=0');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (Array.isArray(json.provinces)) {
+        HOME_STATE.provinces = json.provinces;
+        const provSel = document.getElementById('lookupProvinceSelect');
+        if (provSel) {
+          provSel.innerHTML = `<option value="Nasional">Nasional</option>` +
+            json.provinces.map(p => `<option value="${p.province}">${p.province}</option>`).join('');
+        }
+        renderHeroMap();
+        renderStapleSpotlight(json.provinces);
+      }
+    } catch (err) {
+      console.warn('Gagal memuat /api/staples/regions:', err);
     }
   }
 
@@ -1174,11 +1154,37 @@
       const json = await res.json();
       HOME_STATE.priceItems = Array.isArray(json.items) ? json.items : [];
       HOME_STATE.categories = Array.isArray(json.categories_list) ? json.categories_list : [];
+      HOME_STATE.lookupCache.set('Nasional', HOME_STATE.priceItems);
+
+      const commSel = document.getElementById('lookupCommoditySelect');
+      if (commSel && HOME_STATE.priceItems.length) {
+        commSel.innerHTML = HOME_STATE.priceItems.map(it =>
+          `<option value="${it.commodity}" ${it.commodity === 'Minyak Goreng' ? 'selected' : ''}>${it.commodity}</option>`
+        ).join('');
+      }
       renderBrandShowcase();
+      updateInstantLookup();
     } catch (err) {
       console.warn('Gagal memuat katalog merk nasional:', err);
     }
   }
+
+  document.getElementById('btnModeLocal')?.addEventListener('click', () => {
+    HOME_STATE.mode = 'local_adaptive';
+    document.getElementById('btnModeLocal').classList.add('active');
+    document.getElementById('btnModeRice').classList.remove('active');
+    renderHeroMap();
+  });
+
+  document.getElementById('btnModeRice')?.addEventListener('click', () => {
+    HOME_STATE.mode = 'rice_only';
+    document.getElementById('btnModeRice').classList.add('active');
+    document.getElementById('btnModeLocal').classList.remove('active');
+    renderHeroMap();
+  });
+
+  document.getElementById('lookupCommoditySelect')?.addEventListener('change', updateInstantLookup);
+  document.getElementById('lookupProvinceSelect')?.addEventListener('change', updateInstantLookup);
 
   document.querySelectorAll('#homeBrandCommodityTabs .panen-cat-tab').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1190,7 +1196,6 @@
     });
   });
 
-  // Boot shell & data
   PanenUI.initShell('home', {
     fullBleed: false,
     showTicker: true,

@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Peta Ketahanan & Pangan Pokok Regional — PANEN-AI</title>
+<title>Atlas Ketahanan Pangan &amp; Pangan Pokok Regional — PANEN-AI</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="/assets/panen-ui.css">
@@ -13,7 +13,9 @@
 
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
-   PETA.HTML · Geospatial Command Center Map Workspace
+   PETA.HTML · Indonesian Cartographic Atlas × Editorial Instrument
+   Zero AI-slop: warm archival vellum / obsidian, crisp 1px hairlines,
+   Instrument Serif titles, JetBrains Mono tabular figures, compact rail.
    ═══════════════════════════════════════════════════════════════════════ */
 .map-stage {
   position: relative;
@@ -32,126 +34,155 @@
   background: var(--panen-bg);
 }
 
-/* Smooth SVG polygon transitions */
 .leaflet-interactive {
-  transition: fill 0.32s ease, fill-opacity 0.25s ease, stroke 0.25s ease, stroke-width 0.2s ease, stroke-opacity 0.25s ease;
+  transition: fill 0.28s ease, fill-opacity 0.22s ease, stroke 0.22s ease, stroke-width 0.18s ease, stroke-opacity 0.22s ease;
 }
 
-/* Custom Leaflet zoom position so it doesn't collide with HUD */
+/* Precision Zoom Controls */
 .leaflet-top.leaflet-right {
-  top: 76px;
+  top: 56px;
   right: 14px;
 }
 .leaflet-control-zoom {
   border: 1px solid var(--panen-border-strong) !important;
-  border-radius: 11px !important;
+  border-radius: 6px !important;
   overflow: hidden;
-  box-shadow: var(--panen-shadow) !important;
+  box-shadow: 0 2px 8px rgba(23, 26, 24, 0.08) !important;
 }
 .leaflet-control-zoom a {
-  background: var(--panen-surface-glass) !important;
+  background: var(--panen-surface) !important;
   color: var(--panen-ink) !important;
-  backdrop-filter: blur(10px);
   border-bottom-color: var(--panen-border) !important;
-  width: 34px !important;
-  height: 34px !important;
-  line-height: 34px !important;
-  font-weight: 700 !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  font-family: var(--panen-mono) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
 }
 .leaflet-control-zoom a:hover {
   background: var(--panen-surface-2) !important;
-  color: var(--panen-emerald-600) !important;
+  color: var(--panen-accent) !important;
 }
 
-/* ── FLOATING GLASS HUD PANELS ── */
-.hud-panel {
+/* ── ARCHITECTURAL FLOATING SURFACES ── */
+.atlas-panel {
   position: absolute;
   z-index: 900;
   background: var(--panen-surface-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--panen-border);
-  border-radius: var(--panen-radius);
-  box-shadow: var(--panen-shadow-lg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--panen-border-strong);
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(23, 26, 24, 0.08);
   color: var(--panen-ink);
-  transition: transform 0.28s var(--panen-ease), opacity 0.25s ease, border-color 0.25s ease;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+[data-theme="dark"] .atlas-panel {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
-/* Top-Left Command Control Deck */
-.hud-controls {
-  top: 14px;
-  left: 14px;
-  width: 372px;
-  max-width: calc(100vw - 28px);
-  max-height: calc(100% - 148px);
-  overflow-y: auto;
-  padding: 14px 15px;
+/* ── TOP-LEFT COMPACT ARCHIVAL INSTRUMENT RAIL (<= 316px) ── */
+.atlas-rail {
+  top: 12px;
+  left: 12px;
+  width: 312px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100% - 88px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  overflow: hidden;
 }
 
-.hud-header {
+.rail-head {
+  padding: 10px 12px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  border-bottom: 1px solid var(--panen-border);
+  background: var(--panen-surface);
 }
 
-.hud-title-group h1 {
-  margin: 0;
-  font-size: 14.5px;
-  font-weight: 800;
-  letter-spacing: -0.25px;
+.rail-kicker {
+  font-family: var(--panen-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--panen-accent);
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+}
+
+.rail-title {
+  margin: 2px 0 0;
+  font-family: var(--panen-serif);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   color: var(--panen-ink);
 }
 
-.hud-title-group p {
-  margin: 2px 0 0;
-  font-size: 11px;
+.rail-sub {
+  margin: 3px 0 0;
+  font-size: 10.5px;
   color: var(--panen-muted);
   font-weight: 500;
 }
 
-.hud-collapse-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+.rail-toggle-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
   border: 1px solid var(--panen-border);
   background: var(--panen-surface-2);
   color: var(--panen-muted);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  transition: all 0.18s ease;
+  font-size: 11px;
+  transition: border-color 0.16s ease, color 0.16s ease;
 }
-.hud-collapse-btn:hover {
-  color: var(--panen-emerald-600);
-  border-color: var(--panen-emerald-500);
+.rail-toggle-btn:hover {
+  border-color: var(--panen-accent);
+  color: var(--panen-accent);
 }
 
-.hud-controls.collapsed .hud-body {
+.atlas-rail.collapsed .rail-body {
   display: none;
 }
-.hud-controls.collapsed {
-  width: auto;
-  max-height: none;
+.atlas-rail.collapsed .rail-head {
+  border-bottom: none;
 }
 
-.hud-body {
+.rail-body {
+  padding: 10px 12px;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-.hud-section-label {
-  font-size: 10px;
-  font-weight: 800;
+.rail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rail-block + .rail-block {
+  padding-top: 9px;
+  border-top: 1px solid var(--panen-border);
+}
+
+.rail-label {
+  font-family: var(--panen-mono);
+  font-size: 9.5px;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.75px;
   color: var(--panen-muted);
@@ -159,472 +190,434 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  margin-bottom: 6px;
 }
 
-/* Segmented Mode Toggle (Local Staple vs Rice-Only) */
-.mode-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 11px;
-  background: var(--panen-surface-2);
-  border: 1px solid var(--panen-border);
-}
-
-.mode-btn {
+/* Keyboard-Navigable Search Input */
+.rail-search {
   position: relative;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--panen-muted);
-  border-radius: 8px;
-  padding: 8px 8px;
-  font-family: var(--panen-font);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.25;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  text-align: left;
-  transition: all 0.2s var(--panen-ease);
 }
 
-.mode-btn small {
-  font-size: 9.5px;
-  font-weight: 500;
-  opacity: 0.85;
-}
-
-.mode-btn.active {
-  background: linear-gradient(135deg, #065f46, #047857);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.26);
-}
-
-.mode-btn.active.mode-rice {
-  background: linear-gradient(135deg, #b45309, #c2410c);
-  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.26);
-}
-
-.mode-insight {
-  margin-top: 7px;
-  padding: 8px 10px;
-  border-radius: 9px;
-  background: var(--panen-emerald-50);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  font-size: 11px;
-  line-height: 1.45;
-  color: var(--panen-ink-2);
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  transition: all 0.25s ease;
-}
-
-[data-theme="dark"] .mode-insight {
-  background: rgba(16, 185, 129, 0.10);
-  border-color: rgba(52, 211, 153, 0.24);
-}
-
-.mode-insight.rice-warning {
-  background: var(--status-siaga-bg);
-  border-color: var(--status-siaga-border);
-  color: var(--status-siaga-text);
-}
-
-.mode-insight i {
-  margin-top: 2px;
-  flex-shrink: 0;
-}
-
-.papua-spotlight-btn {
-  margin-top: 6px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 8px;
-  border: 1px dashed rgba(16, 185, 129, 0.45);
-  background: rgba(16, 185, 129, 0.07);
-  color: var(--panen-emerald-700);
-  font-family: var(--panen-font);
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-[data-theme="dark"] .papua-spotlight-btn {
-  color: #6ee7b7;
-  background: rgba(16, 185, 129, 0.12);
-}
-.papua-spotlight-btn:hover {
-  background: rgba(16, 185, 129, 0.16);
-  transform: translateY(-1px);
-}
-
-/* Staple Filter Pills */
-.staple-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.staple-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--panen-border);
-  background: var(--panen-surface);
-  color: var(--panen-ink-2);
-  font-family: var(--panen-font);
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.18s var(--panen-ease);
-}
-
-.staple-pill:hover {
-  border-color: var(--panen-emerald-500);
-  transform: translateY(-1px);
-}
-
-.staple-pill.active {
-  background: var(--panen-emerald-900);
-  color: #ecfdf5;
-  border-color: var(--panen-emerald-500);
-  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.24);
-}
-
-.staple-pill .pill-count {
-  font-family: var(--panen-mono);
-  font-size: 10px;
-  opacity: 0.78;
-}
-
-/* Layer / View mini toggles */
-.layer-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding-top: 8px;
-  border-top: 1px solid var(--panen-border);
-}
-
-.mini-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 9px;
-  border-radius: 7px;
-  border: 1px solid var(--panen-border);
-  background: var(--panen-surface-2);
-  color: var(--panen-ink-2);
-  font-size: 10.5px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-.mini-toggle.active {
-  border-color: var(--panen-emerald-500);
-  background: rgba(16, 185, 129, 0.12);
-  color: var(--panen-emerald-700);
-}
-[data-theme="dark"] .mini-toggle.active {
-  color: #6ee7b7;
-}
-
-/* ── TOP-RIGHT SEARCH & REALTIME TELEMETRY BAR ── */
-.hud-top-right {
-  top: 14px;
-  right: 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  max-width: calc(100vw - 410px);
-}
-
-.search-box {
-  position: relative;
-  width: 265px;
-}
-
-.search-input-wrap {
+.rail-search-wrap {
   position: relative;
   display: flex;
   align-items: center;
 }
 
-.search-input-wrap i.search-ico {
+.rail-search-wrap i.ico-find {
   position: absolute;
-  left: 11px;
-  font-size: 12px;
+  left: 9px;
+  font-size: 11px;
   color: var(--panen-muted);
   pointer-events: none;
 }
 
-.search-input-wrap input {
+.rail-search-wrap input {
   width: 100%;
-  padding: 7px 28px 7px 31px;
-  border-radius: 9px;
+  height: 32px;
+  padding: 4px 26px 4px 27px;
+  border-radius: 4px;
   border: 1px solid var(--panen-border-strong);
   background: var(--panen-surface);
   color: var(--panen-ink);
   font-family: var(--panen-font);
-  font-size: 12px;
-  font-weight: 600;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: border-color 0.16s ease;
 }
 
-.search-input-wrap input:focus {
+.rail-search-wrap input:focus {
   outline: none;
-  border-color: var(--panen-emerald-500);
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+  border-color: var(--panen-accent);
 }
 
-.search-clear-btn {
+.rail-search-clear {
   position: absolute;
-  right: 7px;
+  right: 6px;
   background: none;
   border: none;
   color: var(--panen-muted);
   cursor: pointer;
   font-size: 11px;
+  padding: 2px 4px;
   display: none;
-  padding: 3px;
 }
-.search-clear-btn.visible { display: inline-flex; }
+.rail-search-clear.visible { display: inline-flex; }
 
-.search-results {
+.rail-search-results {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 4px);
   left: 0;
   right: 0;
-  max-height: 290px;
+  max-height: 230px;
   overflow-y: auto;
   background: var(--panen-surface);
   border: 1px solid var(--panen-border-strong);
-  border-radius: 11px;
-  box-shadow: var(--panen-shadow-lg);
+  border-radius: 4px;
+  box-shadow: 0 10px 26px rgba(23, 26, 24, 0.16);
   z-index: 1400;
   display: none;
 }
-.search-results.open { display: block; animation: panenFadeDown 0.18s var(--panen-ease); }
+.rail-search-results.open { display: block; }
 
-.search-item {
+.search-opt {
   width: 100%;
   border: none;
+  border-bottom: 1px solid var(--panen-border);
   background: transparent;
-  padding: 8px 11px;
+  padding: 7px 9px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  cursor: pointer;
   text-align: left;
-  border-bottom: 1px solid var(--panen-border);
+  cursor: pointer;
   font-family: var(--panen-font);
   color: var(--panen-ink);
-  transition: background 0.14s ease;
 }
-.search-item:last-child { border-bottom: none; }
-.search-item:hover { background: var(--panen-surface-2); }
+.search-opt:last-child { border-bottom: none; }
+.search-opt:hover,
+.search-opt.is-highlighted {
+  background: var(--panen-surface-2);
+}
 
-.search-item-main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.search-item-name {
-  font-size: 12px;
+.search-opt-title {
+  font-size: 11.5px;
   font-weight: 700;
+  color: var(--panen-ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.search-item-sub {
-  font-size: 10px;
+.search-opt-sub {
+  font-size: 9.5px;
   color: var(--panen-muted);
 }
 
-.search-item-meta {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
+/* Tactile Segmented Toggle: Pangan Lokal vs Beras Saja */
+.eval-segment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--panen-border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--panen-surface-2);
 }
 
-.realtime-stream-box {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 9px;
-  background: var(--panen-surface-2);
-  border: 1px solid var(--panen-border);
+.eval-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--panen-muted);
+  padding: 7px 8px;
+  font-family: var(--panen-font);
   font-size: 11px;
   font-weight: 700;
-  white-space: nowrap;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  text-align: left;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.eval-seg-btn + .eval-seg-btn {
+  border-left: 1px solid var(--panen-border-strong);
+}
+.eval-seg-btn small {
+  font-size: 9px;
+  font-weight: 500;
+  opacity: 0.82;
+}
+.eval-seg-btn.active {
+  background: var(--panen-accent);
+  color: #fffdf8;
+}
+.eval-seg-btn.active.is-rice {
+  background: var(--panen-terra);
+  color: #fffdf8;
 }
 
-.rt-countdown {
+/* Compact Live Papua Diff Readout */
+.papua-diff-strip {
+  padding: 7px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--panen-border);
+  border-left: 3px solid var(--panen-accent);
+  background: var(--panen-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.papua-diff-strip.is-rice-warn {
+  border-left-color: var(--panen-terra);
+}
+
+.papua-diff-line {
   font-family: var(--panen-mono);
   font-size: 10.5px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(16, 185, 129, 0.14);
-  color: var(--panen-emerald-700);
-}
-[data-theme="dark"] .rt-countdown { color: #6ee7b7; }
-
-.rt-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid var(--panen-border-strong);
-  background: var(--panen-surface);
+  font-weight: 700;
   color: var(--panen-ink);
-  border-radius: 7px;
-  padding: 4px 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.papua-diff-note {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--panen-muted);
+}
+
+.papua-focus-link {
+  align-self: flex-start;
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: var(--panen-font);
   font-size: 10.5px;
   font-weight: 700;
+  color: var(--panen-accent);
   cursor: pointer;
-  transition: all 0.16s ease;
-}
-.rt-toggle-btn:hover {
-  border-color: var(--panen-emerald-500);
-  color: var(--panen-emerald-600);
-}
-.rt-toggle-btn.is-live {
-  background: rgba(16, 185, 129, 0.14);
-  border-color: rgba(16, 185, 129, 0.4);
-  color: var(--panen-emerald-700);
-}
-[data-theme="dark"] .rt-toggle-btn.is-live { color: #6ee7b7; }
-
-/* Quick Jump Floating Strip (Bottom-Center / Right) */
-.hud-quick-jump {
-  bottom: 18px;
-  right: 14px;
-  padding: 8px 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  max-width: 480px;
-}
-
-.qjump-chip {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 10px;
-  border-radius: 999px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.papua-focus-link:hover {
+  color: var(--panen-terra);
+}
+
+/* Clean Typographic Staple Filter Tabs */
+.staple-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.staple-tab {
   border: 1px solid var(--panen-border);
   background: var(--panen-surface);
   color: var(--panen-ink-2);
+  border-radius: 4px;
+  padding: 4px 8px;
   font-family: var(--panen-font);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.18s ease;
-}
-.qjump-chip:hover {
-  border-color: var(--panen-emerald-500);
-  color: var(--panen-emerald-600);
-  transform: translateY(-1px);
-}
-.qjump-chip.qjump-sagu {
-  border-color: rgba(16, 185, 129, 0.35);
-  background: rgba(16, 185, 129, 0.08);
-}
-
-/* ── BOTTOM-LEFT INTERACTIVE 4-TIER LEGEND ── */
-.hud-legend {
-  bottom: 18px;
-  left: 14px;
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: calc(100vw - 28px);
-}
-
-.legend-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.legend-chips {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.tier-chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 10px;
-  border-radius: 10px;
+  gap: 5px;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+.staple-tab:hover {
+  border-color: var(--panen-accent);
+  color: var(--panen-accent);
+}
+.staple-tab.active {
+  background: var(--panen-ink);
+  color: var(--panen-surface);
+  border-color: var(--panen-ink);
+}
+.staple-tab .tab-cnt {
+  font-family: var(--panen-mono);
+  font-size: 9.5px;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rail Utility Actions Row */
+.rail-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rail-util-btn {
+  flex: 1;
   border: 1px solid var(--panen-border);
   background: var(--panen-surface);
-  color: var(--panen-ink);
+  color: var(--panen-ink-2);
+  border-radius: 4px;
+  padding: 5px 6px;
   font-family: var(--panen-font);
-  font-size: 11.5px;
+  font-size: 10px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s var(--panen-ease);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.15s ease;
 }
-
-.tier-chip:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--panen-shadow-sm);
+.rail-util-btn:hover {
+  border-color: var(--panen-accent);
+  color: var(--panen-accent);
 }
-
-.tier-chip.active {
-  border-color: currentColor;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-  transform: translateY(-1px);
-}
-
-.tier-chip.dimmed {
-  opacity: 0.45;
-}
-
-.tier-chip .tier-count {
-  font-family: var(--panen-mono);
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 99px;
+.rail-util-btn.active {
   background: var(--panen-surface-2);
-  color: var(--panen-ink);
+  border-color: var(--panen-accent);
+  color: var(--panen-accent);
 }
 
-.tier-chip[data-tier="Krisis"].active { background: var(--status-krisis-bg); color: var(--status-krisis-text); border-color: var(--status-krisis); }
-.tier-chip[data-tier="Siaga"].active  { background: var(--status-siaga-bg);  color: var(--status-siaga-text);  border-color: var(--status-siaga); }
-.tier-chip[data-tier="Waspada"].active{ background: var(--status-waspada-bg);color: var(--status-waspada-text);border-color: var(--status-waspada); }
-.tier-chip[data-tier="Aman"].active   { background: var(--status-aman-bg);   color: var(--status-aman-text);   border-color: var(--status-aman); }
-.tier-chip[data-tier="all"].active    { background: var(--panen-emerald-900); color: #ffffff; border-color: var(--panen-emerald-500); }
-.tier-chip[data-tier="all"].active .tier-count { background: rgba(255,255,255,0.16); color: #ffffff; }
+/* ── TOP-RIGHT COMPACT TELEMETRY STRIP ── */
+.atlas-telemetry {
+  top: 12px;
+  right: 14px;
+  padding: 5px 9px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--panen-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
 
-/* ── ANIMATED MAP BEACONS (LEAFLET DIVICON) ── */
+.tele-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-aman);
+  flex-shrink: 0;
+}
+.tele-dot.is-paused {
+  background: var(--status-waspada);
+}
+
+.tele-btn {
+  border: 1px solid var(--panen-border);
+  background: var(--panen-surface);
+  color: var(--panen-ink-2);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-family: var(--panen-font);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.tele-btn:hover {
+  border-color: var(--panen-accent);
+  color: var(--panen-accent);
+}
+
+/* ── BOTTOM-LEFT RAZOR-CLEAN CARTOGRAPHIC SCALE BAR ── */
+.atlas-scale-bar {
+  bottom: 14px;
+  left: 12px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  max-width: calc(100vw - 24px);
+}
+
+.scale-item {
+  border: none;
+  border-right: 1px solid var(--panen-border);
+  background: transparent;
+  color: var(--panen-ink);
+  padding: 7px 11px;
+  font-family: var(--panen-font);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.16s ease, opacity 0.16s ease;
+}
+.scale-item:last-child { border-right: none; }
+.scale-item:hover { background: var(--panen-surface-2); }
+.scale-item.active {
+  background: var(--panen-surface-2);
+  box-shadow: inset 0 -2px 0 var(--panen-ink);
+}
+.scale-item[data-tier="Krisis"].active  { box-shadow: inset 0 -2px 0 #B91C1C; color: var(--status-krisis-text); }
+.scale-item[data-tier="Siaga"].active   { box-shadow: inset 0 -2px 0 #C2410C; color: var(--status-siaga-text); }
+.scale-item[data-tier="Waspada"].active { box-shadow: inset 0 -2px 0 #D97706; color: var(--status-waspada-text); }
+.scale-item[data-tier="Aman"].active    { box-shadow: inset 0 -2px 0 #156142; color: var(--status-aman-text); }
+.scale-item.dimmed { opacity: 0.45; }
+
+.scale-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.scale-cnt {
+  font-family: var(--panen-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--panen-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.scale-fsva-btn {
+  border: none;
+  border-left: 1px solid var(--panen-border-strong);
+  background: var(--panen-surface-2);
+  color: var(--panen-ink-2);
+  padding: 7px 10px;
+  font-family: var(--panen-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.scale-fsva-btn:hover { color: var(--panen-accent); }
+.scale-fsva-btn.active {
+  background: var(--panen-accent);
+  color: #fffdf8;
+}
+
+/* ── BOTTOM-RIGHT QUICK REGIONAL JUMP ── */
+.atlas-jumps {
+  bottom: 14px;
+  right: 14px;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.jump-label {
+  font-family: var(--panen-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--panen-muted);
+  padding-right: 3px;
+}
+
+.jump-btn {
+  border: 1px solid var(--panen-border);
+  background: var(--panen-surface);
+  color: var(--panen-ink-2);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: var(--panen-font);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.jump-btn:hover {
+  border-color: var(--panen-accent);
+  color: var(--panen-accent);
+}
+
+/* ── REFINED CARTOGRAPHIC BEACONS (LEAFLET DIVICON) ── */
 .map-beacon-wrap {
   position: relative;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -632,18 +625,17 @@
 }
 
 .map-beacon-core {
-  width: 11px;
-  height: 11px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  border: 2px solid #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  border: 1.5px solid #FFFDF8;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
   position: relative;
   z-index: 3;
-  transition: transform 0.2s var(--panen-ease-spring);
+  transition: transform 0.18s ease;
 }
-
 .map-beacon-wrap:hover .map-beacon-core {
-  transform: scale(1.35);
+  transform: scale(1.3);
 }
 
 .map-beacon-ring {
@@ -654,480 +646,427 @@
   z-index: 1;
 }
 
-.map-beacon-krisis .map-beacon-core {
-  background: #ef4444;
-  box-shadow: 0 0 12px rgba(239, 68, 68, 0.85);
-}
+.map-beacon-krisis .map-beacon-core { background: #B91C1C; }
 .map-beacon-krisis .map-beacon-ring {
-  border: 2.5px solid #ef4444;
-  animation: mapRadarPulse 1.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  border: 1.8px solid #B91C1C;
+  animation: atlasPulse 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
 .map-beacon-krisis .map-beacon-ring-2 {
-  border: 2px solid rgba(239, 68, 68, 0.65);
-  animation: mapRadarPulse 1.4s cubic-bezier(0.215, 0.61, 0.355, 1) 0.7s infinite;
+  border: 1.5px solid rgba(185, 28, 28, 0.55);
+  animation: atlasPulse 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) 0.8s infinite;
 }
 
-.map-beacon-siaga .map-beacon-core {
-  background: #f97316;
-  box-shadow: 0 0 9px rgba(249, 115, 22, 0.7);
-}
+.map-beacon-siaga .map-beacon-core { background: #C2410C; }
 .map-beacon-siaga .map-beacon-ring {
-  border: 2px solid #f97316;
-  animation: mapRadarPulse 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  border: 1.5px solid #C2410C;
+  animation: atlasPulse 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
 
-.map-beacon-waspada .map-beacon-core {
-  background: #eab308;
-  width: 9px;
-  height: 9px;
-}
+.map-beacon-waspada .map-beacon-core { background: #D97706; width: 8px; height: 8px; }
+.map-beacon-aman .map-beacon-core    { background: #156142; width: 8px; height: 8px; }
 
-.map-beacon-aman .map-beacon-core {
-  background: #10b981;
-  width: 9px;
-  height: 9px;
-}
-
-/* Staple tag floating next to beacon when staple filter active */
 .map-staple-tag {
   position: absolute;
   top: -15px;
   left: 50%;
   transform: translateX(-50%);
   padding: 1px 6px;
-  border-radius: 999px;
-  background: rgba(5, 20, 13, 0.88);
-  color: #ecfdf5;
-  border: 1px solid rgba(52, 211, 153, 0.55);
-  font-size: 9px;
+  border-radius: 3px;
+  background: var(--panen-ink);
+  color: var(--panen-surface);
+  border: 1px solid var(--panen-border-strong);
+  font-family: var(--panen-mono);
+  font-size: 8.5px;
   font-weight: 700;
+  letter-spacing: 0.3px;
   white-space: nowrap;
   pointer-events: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
   z-index: 4;
 }
 
-/* Live refresh ripple marker */
 .map-live-ripple {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  border: 2.5px solid #34d399;
-  background: rgba(16, 185, 129, 0.16);
-  animation: mapLiveFlash 1.25s ease-out forwards;
+  border: 1.8px solid var(--panen-accent);
+  background: rgba(20, 58, 43, 0.12);
+  animation: atlasRipple 1.2s ease-out forwards;
   pointer-events: none;
 }
 
-@keyframes mapRadarPulse {
-  0%   { transform: scale(0.45); opacity: 0.95; }
-  80%  { transform: scale(1.95); opacity: 0; }
-  100% { transform: scale(2.05); opacity: 0; }
+@keyframes atlasPulse {
+  0%   { transform: scale(0.45); opacity: 0.9; }
+  80%  { transform: scale(1.9);  opacity: 0; }
+  100% { transform: scale(2.0);  opacity: 0; }
+}
+@keyframes atlasRipple {
+  0%   { transform: scale(0.4); opacity: 0.95; }
+  100% { transform: scale(2.4); opacity: 0; }
 }
 
-@keyframes mapLiveFlash {
-  0%   { transform: scale(0.35); opacity: 1; }
-  100% { transform: scale(2.6);  opacity: 0; }
-}
-
-/* Hover Tooltip Override */
+/* Crisp Editorial Map Tooltip */
 .panen-map-tooltip {
-  background: rgba(6, 24, 16, 0.94) !important;
-  color: #ecfdf5 !important;
-  border: 1px solid rgba(52, 211, 153, 0.35) !important;
-  border-radius: 10px !important;
-  padding: 8px 11px !important;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32) !important;
+  background: var(--panen-surface) !important;
+  color: var(--panen-ink) !important;
+  border: 1px solid var(--panen-border-strong) !important;
+  border-radius: 5px !important;
+  padding: 7px 10px !important;
+  box-shadow: 0 6px 20px rgba(23, 26, 24, 0.16) !important;
   font-family: var(--panen-font) !important;
-  font-size: 11.5px !important;
+  font-size: 11px !important;
   line-height: 1.45 !important;
 }
-.panen-map-tooltip::before {
-  display: none !important;
-}
+.panen-map-tooltip::before { display: none !important; }
 
-/* ── REGION DETAIL SLIDE-OVER DRAWER ── */
+/* ── EDITORIAL REGION DOSSIER (SLIDE-OVER DRAWER) ── */
 .region-drawer {
-  width: min(540px, 96vw);
+  width: min(548px, 96vw);
+  border-left: 1px solid var(--panen-border-strong);
 }
 
-.drawer-title-wrap {
-  min-width: 0;
+.dossier-kicker {
+  font-family: var(--panen-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.85px;
+  color: var(--panen-accent);
+  margin-bottom: 3px;
 }
 
-.drawer-kab-title {
+.dossier-title {
   margin: 0;
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.3px;
+  font-family: var(--panen-serif);
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   color: var(--panen-ink);
-  line-height: 1.2;
 }
 
-.drawer-prov-sub {
-  margin-top: 3px;
-  font-size: 12px;
-  color: var(--panen-muted);
-  font-weight: 600;
+.dossier-sub {
+  margin-top: 6px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--panen-muted);
+  font-weight: 600;
 }
 
 .drawer-close-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  border: 1px solid var(--panen-border);
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  border: 1px solid var(--panen-border-strong);
   background: var(--panen-surface-2);
-  color: var(--panen-muted);
+  color: var(--panen-ink-2);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.16s ease;
 }
 .drawer-close-btn:hover {
+  border-color: var(--status-krisis);
   color: var(--status-krisis);
-  border-color: var(--status-krisis-border);
 }
 
-.drawer-section {
+.dossier-sec {
+  padding-bottom: 16px;
   margin-bottom: 16px;
+  border-bottom: 1px solid var(--panen-border);
+}
+.dossier-sec:last-child {
+  border-bottom: none;
+  margin-bottom: 4px;
 }
 
-.drawer-section-title {
-  font-size: 10.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.75px;
-  color: var(--panen-muted);
-  margin-bottom: 8px;
+.dossier-sec-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin-bottom: 10px;
 }
 
-/* Local Staple Hero Card inside Drawer */
-.staple-profile-card {
-  padding: 13px 14px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), rgba(6, 182, 212, 0.06));
-  border: 1px solid rgba(16, 185, 129, 0.28);
+.dossier-sec-title {
+  font-family: var(--panen-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--panen-muted);
 }
 
-.staple-profile-top {
+/* Local Staple & Fairness Side-by-Side Comparison Bar */
+.staple-dossier-box {
+  padding: 12px 13px;
+  border: 1px solid var(--panen-border);
+  border-left: 3px solid var(--panen-accent);
+  border-radius: 4px;
+  background: var(--panen-surface-2);
+}
+
+.staple-dossier-top {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
-.staple-primary-name {
-  font-size: 15px;
-  font-weight: 800;
+.staple-dossier-name {
+  font-family: var(--panen-serif);
+  font-size: 21px;
   color: var(--panen-ink);
-  display: flex;
-  align-items: center;
-  gap: 7px;
+  line-height: 1.1;
 }
 
-.staple-secondary-list {
+.staple-sec-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
   margin-top: 8px;
 }
 
-.staple-chip {
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 999px;
+.staple-tag-item {
+  font-family: var(--panen-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--panen-border-strong);
   background: var(--panen-surface);
-  border: 1px solid var(--panen-border);
   color: var(--panen-ink-2);
 }
 
-/* Mode Comparison Callout (Papua Sagu vs Rice-Only Bias) */
-.fairness-callout {
-  margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--panen-surface);
-  border: 1px solid var(--panen-border-strong);
-  font-size: 11.5px;
-  line-height: 1.5;
-}
-
-.fairness-compare-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* Side-by-Side Local vs Rice-Only Visual Bar */
+.compare-bars {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--panen-border);
+  display: flex;
+  flex-direction: column;
   gap: 8px;
-  margin-top: 8px;
 }
 
-.fairness-box {
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--panen-border);
-  background: var(--panen-surface-2);
-}
-.fairness-box-lbl {
-  font-size: 9.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--panen-muted);
-  margin-bottom: 4px;
+.compare-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-/* Resilience Score & 4-Metric Bars */
-.score-grid {
+.compare-bar-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.compare-bar-track {
+  height: 7px;
+  border-radius: 2px;
+  background: var(--panen-border);
+  overflow: hidden;
+}
+
+.compare-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.45s ease;
+}
+
+/* Resilience Hairline Strip + Metrics */
+.resilience-grid {
   display: grid;
-  grid-template-columns: 116px 1fr;
-  gap: 12px;
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--panen-surface-2);
+  grid-template-columns: 108px 1fr;
   border: 1px solid var(--panen-border);
+  border-radius: 4px;
+  background: var(--panen-surface);
+  overflow: hidden;
 }
 
-.score-ring-box {
+.resilience-score-cell {
+  padding: 12px 10px;
+  border-right: 1px solid var(--panen-border);
+  background: var(--panen-surface-2);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  border-right: 1px solid var(--panen-border);
-  padding-right: 10px;
 }
 
-.score-big-num {
-  font-family: var(--panen-mono);
-  font-size: 28px;
-  font-weight: 800;
+.resilience-num {
+  font-family: var(--panen-serif);
+  font-size: 36px;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
-.score-big-lbl {
-  font-size: 10px;
+.resilience-sub {
+  margin-top: 4px;
+  font-family: var(--panen-mono);
+  font-size: 9px;
   font-weight: 700;
-  color: var(--panen-muted);
-  margin-top: 5px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
+  color: var(--panen-muted);
 }
 
-.metric-bars {
+.metric-stack {
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
   gap: 7px;
   justify-content: center;
 }
 
-.metric-bar-row {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.metric-bar-head {
+.metric-row-head {
   display: flex;
   justify-content: space-between;
   font-size: 10.5px;
   font-weight: 600;
   color: var(--panen-ink-2);
+  margin-bottom: 3px;
 }
 
-.metric-bar-track {
-  height: 6px;
-  border-radius: 99px;
-  background: var(--panen-border);
+.metric-track {
+  height: 5px;
+  border-radius: 2px;
+  background: var(--panen-surface-2);
+  border: 1px solid var(--panen-border);
   overflow: hidden;
 }
-
-.metric-bar-fill {
+.metric-fill {
   height: 100%;
-  border-radius: 99px;
-  transition: width 0.55s var(--panen-ease);
+  transition: width 0.45s ease;
 }
 
-/* FSVA Kabupaten Strip */
-.fsva-strip {
+/* FSVA Strip */
+.fsva-ledger-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  padding: 10px;
-  border-radius: 10px;
-  background: var(--panen-surface-2);
   border: 1px solid var(--panen-border);
-}
-
-.fsva-cell {
-  text-align: center;
-}
-.fsva-cell-val {
-  font-family: var(--panen-mono);
-  font-size: 15px;
-  font-weight: 800;
-}
-.fsva-cell-lbl {
-  font-size: 9.5px;
-  font-weight: 700;
-  color: var(--panen-muted);
-  text-transform: uppercase;
-  margin-top: 2px;
-}
-
-/* Featured 3-Month Primary Staple Mini Chart */
-.primary-forecast-card {
-  padding: 12px 13px;
-  border-radius: 12px;
-  background: var(--panen-surface-2);
-  border: 1px solid var(--panen-border);
-  margin-bottom: 10px;
-}
-
-.forecast-3m-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-top: 9px;
-}
-
-.f3m-step {
-  padding: 6px 7px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--panen-surface);
-  border: 1px solid var(--panen-border);
+}
+.fsva-cell {
+  padding: 8px 6px;
   text-align: center;
+  border-right: 1px solid var(--panen-border);
 }
-.f3m-step-lbl {
-  font-size: 9.5px;
-  font-weight: 700;
-  color: var(--panen-muted);
-}
-.f3m-step-val {
+.fsva-cell:last-child { border-right: none; }
+.fsva-val {
   font-family: var(--panen-mono);
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--panen-ink);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.fsva-lbl {
+  font-family: var(--panen-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--panen-muted);
   margin-top: 2px;
 }
-.f3m-step-pct {
-  font-family: var(--panen-mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  margin-top: 1px;
-}
 
-/* Phase 2: 4-Level Wilayah Drill-down, Category Tabs & Brand Pills inside Drawer */
-.drawer-loc-card {
-  padding: 11px 12px;
-  border-radius: 12px;
-  background: var(--panen-surface-2);
-  border: 1px solid var(--panen-border);
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
+/* 4-Level Wilayah Drill-Down inside Drawer */
 .drawer-loc-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
-
 .drawer-loc-grid .panen-loc-step {
   min-width: 0;
   gap: 3px;
 }
-
 .drawer-loc-grid .panen-loc-step label {
   font-size: 9.5px;
 }
-
 .drawer-loc-grid .panen-select {
   height: 33px;
   padding: 4px 8px;
   font-size: 11.5px;
-  font-weight: 600;
+  border-radius: 4px;
 }
 
-.drawer-loc-crumb-wrap {
+.drawer-loc-meta {
+  margin-top: 8px;
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
-
-.drawer-loc-crumb-wrap .panen-loc-crumb {
+.drawer-loc-meta .panen-loc-crumb {
   font-size: 11px;
   padding: 6px 9px;
+  border-radius: 4px;
   justify-content: space-between;
 }
-
 .drawer-loc-note {
   font-size: 10.5px;
   color: var(--panen-muted);
   line-height: 1.4;
 }
 
-.drawer-brand-spotlight {
-  padding: 10px 11px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.07), rgba(245, 158, 11, 0.06));
-  border: 1px solid var(--panen-border-strong);
+/* Primary 3-Month Forecast Card */
+.primary-f3m-box {
+  padding: 11px 12px;
+  border: 1px solid var(--panen-border);
+  border-radius: 4px;
+  background: var(--panen-surface);
   margin-bottom: 10px;
 }
 
-.drawer-brand-spot-head {
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: var(--panen-muted);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 7px;
-}
-
-.drawer-brand-spot-grid {
+.f3m-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
-}
-
-.drawer-brand-spot-card {
-  padding: 7px 9px;
-  border-radius: 9px;
-  background: var(--panen-surface);
+  grid-template-columns: repeat(4, 1fr);
   border: 1px solid var(--panen-border);
+  border-radius: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.f3m-cell {
+  padding: 6px 5px;
+  text-align: center;
+  border-right: 1px solid var(--panen-border);
+  background: var(--panen-surface-2);
+}
+.f3m-cell:last-child { border-right: none; }
+.f3m-lbl { font-family: var(--panen-mono); font-size: 9px; color: var(--panen-muted); text-transform: uppercase; }
+.f3m-val { font-family: var(--panen-mono); font-size: 11px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.f3m-pct { font-family: var(--panen-mono); font-size: 9.5px; font-weight: 700; margin-top: 1px; font-variant-numeric: tabular-nums; }
+
+/* Brand Spread Range Bar Block */
+.brand-spread-panel {
+  padding: 11px 12px;
+  border: 1px solid var(--panen-border);
+  border-radius: 4px;
+  background: var(--panen-surface-2);
+  margin-bottom: 10px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 10px;
 }
 
+/* Category Tabs + Mini Search */
 .drawer-cat-wrap {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
 }
-
 .drawer-cat-wrap .panen-cat-tabs {
-  gap: 5px;
+  gap: 4px;
   padding: 2px 0 4px;
 }
-
 .drawer-cat-wrap .panen-cat-tab {
-  padding: 5px 10px;
-  font-size: 11px;
-  gap: 5px;
+  padding: 4px 9px;
+  font-size: 10.5px;
+  border-radius: 4px;
 }
 
 .drawer-search-mini {
@@ -1135,128 +1074,58 @@
   display: flex;
   align-items: center;
 }
-
 .drawer-search-mini i {
   position: absolute;
-  left: 10px;
+  left: 9px;
   font-size: 11px;
   color: var(--panen-muted);
   pointer-events: none;
 }
-
 .drawer-search-mini input {
   width: 100%;
-  height: 32px;
-  padding: 5px 10px 5px 28px;
-  border-radius: 8px;
-  border: 1px solid var(--panen-border);
+  height: 31px;
+  padding: 4px 10px 4px 27px;
+  border-radius: 4px;
+  border: 1px solid var(--panen-border-strong);
   background: var(--panen-surface);
   color: var(--panen-ink);
   font-family: var(--panen-font);
   font-size: 11.5px;
-  font-weight: 500;
 }
-
 .drawer-search-mini input:focus {
   outline: none;
-  border-color: var(--panen-emerald-500);
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.14);
+  border-color: var(--panen-accent);
 }
 
-/* All Staple Prices List inside Drawer */
-.price-list {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+/* Editorial Commodity Ledger List */
+.price-ledger {
+  border: 1px solid var(--panen-border);
+  border-radius: 4px;
+  background: var(--panen-surface);
+  overflow: hidden;
 }
 
 .price-row {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--panen-border);
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 9px 11px;
-  border-radius: 10px;
+  gap: 6px;
+}
+.price-row:last-child { border-bottom: none; }
+.price-row.is-primary {
   background: var(--panen-surface-2);
-  border: 1px solid var(--panen-border);
-  transition: border-color 0.16s ease, transform 0.16s ease;
+  border-left: 3px solid var(--panen-accent);
 }
 
 .price-row-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) 68px minmax(88px, auto);
+  grid-template-columns: minmax(0, 1.4fr) 64px minmax(88px, auto);
   align-items: center;
   gap: 8px;
 }
 
-.price-brand-strip {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
-  padding-top: 6px;
-  border-top: 1px dashed var(--panen-border);
-}
-
-.price-brand-strip .panen-brand-pill {
-  font-size: 10px;
-  padding: 2px 7px;
-}
-
-.brand-more-btn {
-  border: 1px solid var(--panen-border-strong);
-  background: var(--panen-surface);
-  color: var(--panen-muted);
-  border-radius: 999px;
-  padding: 2px 7px;
-  font-family: var(--panen-font);
-  font-size: 9.5px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.brand-more-btn:hover {
-  border-color: var(--panen-emerald-500);
-  color: var(--panen-emerald-600);
-}
-
-.brand-detail-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 7px 8px;
-  border-radius: 8px;
-  background: var(--panen-surface);
-  border: 1px solid var(--panen-border);
-  font-size: 10.5px;
-}
-
-.brand-detail-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 3px 0;
-  border-bottom: 1px solid var(--panen-border);
-}
-.brand-detail-item:last-child { border-bottom: none; }
-
-@media (max-width: 520px) {
-  .drawer-loc-grid,
-  .drawer-brand-spot-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.price-row:hover {
-  border-color: var(--panen-emerald-500);
-}
-
-.price-row.is-primary {
-  background: rgba(16, 185, 129, 0.08);
-  border-color: rgba(16, 185, 129, 0.38);
-}
-
-.price-comm-name {
+.price-name {
   font-size: 12px;
   font-weight: 700;
   color: var(--panen-ink);
@@ -1266,133 +1135,150 @@
   flex-wrap: wrap;
 }
 
-.price-comm-sub {
-  font-size: 10px;
-  color: var(--panen-muted);
+.price-tag {
   font-family: var(--panen-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--panen-border-strong);
+  color: var(--panen-accent);
+  background: var(--panen-surface);
+}
+
+.price-sub {
+  font-family: var(--panen-mono);
+  font-size: 9.5px;
+  color: var(--panen-muted);
   margin-top: 2px;
+  font-variant-numeric: tabular-nums;
 }
 
 .price-right {
   text-align: right;
-}
-
-.price-now {
   font-family: var(--panen-mono);
+  font-variant-numeric: tabular-nums;
+}
+.price-now {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--panen-ink);
 }
-
-.price-delta-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-family: var(--panen-mono);
-  font-size: 10px;
+.price-delta {
+  font-size: 9.5px;
   font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 99px;
-  margin-top: 2px;
+  margin-top: 1px;
 }
-.price-delta-pill.up   { background: var(--status-krisis-bg); color: var(--status-krisis-text); }
-.price-delta-pill.down { background: var(--status-aman-bg);   color: var(--status-aman-text); }
-.price-delta-pill.flat { background: var(--panen-surface-3);  color: var(--panen-muted); }
+.price-delta.up   { color: var(--status-krisis); }
+.price-delta.down { color: var(--status-aman); }
+.price-delta.flat { color: var(--panen-muted); }
 
-/* Drawer Sticky Action Footer */
-.drawer-footer {
-  padding: 13px 18px;
+.price-brands-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.price-brands-bar .panen-brand-pill {
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.brand-expand-btn {
+  border: 1px solid var(--panen-border-strong);
+  background: var(--panen-surface-2);
+  color: var(--panen-ink-2);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-family: var(--panen-mono);
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.brand-expand-btn:hover {
+  border-color: var(--panen-accent);
+  color: var(--panen-accent);
+}
+
+.brand-expanded-box {
+  padding: 8px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--panen-border);
+  background: var(--panen-surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.brand-ledger-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  padding-top: 4px;
   border-top: 1px solid var(--panen-border);
+}
+
+/* Sticky Drawer Footer */
+.drawer-footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--panen-border-strong);
   background: var(--panen-surface);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 9px;
+  gap: 8px;
   flex-shrink: 0;
 }
-
 .drawer-footer .panen-btn {
-  font-size: 12px;
-  padding: 10px 12px;
-  text-align: center;
+  font-size: 11.5px;
+  padding: 9px 11px;
+  border-radius: 4px;
 }
 
-/* ── ANIMATED MAP LOADER ── */
-.map-loader-steps {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  text-align: center;
-}
+/* Map Loader */
 .map-loader-title {
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: -0.2px;
+  font-family: var(--panen-serif);
+  font-size: 22px;
+  font-weight: 400;
 }
 .map-loader-sub {
-  font-size: 11.5px;
-  color: #a7f3d0;
   font-family: var(--panen-mono);
+  font-size: 11px;
+  opacity: 0.85;
 }
 
-/* ── RESPONSIVE MOBILE ── */
+/* ── RESPONSIVE ── */
 @media (max-width: 960px) {
-  .hud-top-right {
-    max-width: calc(100vw - 28px);
-    top: auto;
-    bottom: 84px;
-    right: 14px;
-    left: 14px;
-    justify-content: space-between;
-  }
-  .search-box {
-    flex: 1;
-    width: auto;
-  }
-  .hud-quick-jump {
-    display: none;
-  }
-  .leaflet-top.leaflet-right {
-    top: 14px;
-  }
+  .atlas-jumps { display: none; }
 }
 
 @media (max-width: 640px) {
-  .hud-controls {
-    width: calc(100vw - 68px);
-    padding: 10px 12px;
-    max-height: 55vh;
+  .atlas-rail {
+    width: calc(100vw - 64px);
+    max-height: 56vh;
   }
-  .hud-top-right {
-    bottom: 78px;
-    padding: 6px 8px;
-    flex-wrap: wrap;
+  .atlas-telemetry {
+    display: none;
   }
-  .realtime-stream-box {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .hud-legend {
+  .atlas-scale-bar {
     bottom: 10px;
     left: 10px;
     right: 10px;
-    padding: 8px 10px;
+    overflow-x: auto;
   }
-  .tier-chip {
-    padding: 4px 8px;
-    font-size: 10.5px;
-  }
-  .drawer-footer {
+  .scale-item { padding: 6px 8px; font-size: 10px; }
+  .drawer-loc-grid,
+  .drawer-footer,
+  .resilience-grid {
     grid-template-columns: 1fr;
   }
-  .score-grid {
-    grid-template-columns: 1fr;
-  }
-  .score-ring-box {
+  .resilience-score-cell {
     border-right: none;
     border-bottom: 1px solid var(--panen-border);
-    padding-right: 0;
-    padding-bottom: 10px;
   }
 }
 </style>
@@ -1400,202 +1286,189 @@
 <body class="panen-body panen-fullbleed-body">
 
 <main class="map-stage panen-fullbleed" id="mapStage">
-  <!-- Animated Map Loader -->
+  <!-- Animated Cartographic Loader -->
   <div class="panen-loader-overlay" id="loadingOverlay">
     <div class="panen-radar-spinner"></div>
-    <div class="map-loader-steps">
-      <div class="map-loader-title">Memuat Peta Geospatial PANEN-AI</div>
-      <div class="map-loader-sub" id="loaderStatusText">Sinkronisasi GeoJSON 517 Kabupaten &amp; Profil Pangan Lokal...</div>
+    <div style="text-align:center;">
+      <div class="map-loader-title">Atlas Ketahanan Pangan Nusantara</div>
+      <div class="map-loader-sub" id="loaderStatusText">Memuat 517 poligon kabupaten &amp; indeks pangan lokal...</div>
     </div>
   </div>
 
   <!-- Leaflet Map Canvas -->
   <div id="map" aria-label="Peta Ketahanan Pangan Indonesia"></div>
 
-  <!-- TOP-LEFT COMMAND CONTROL DECK -->
-  <aside class="hud-panel hud-controls" id="hudControls">
-    <div class="hud-header">
-      <div class="hud-title-group">
-        <h1>
-          <span class="panen-beacon beacon-aman" id="hudHeaderBeacon"></span>
-          Peta Ketahanan Pangan
-        </h1>
-        <p id="mapSubtitle">38 Provinsi · 517 Kabupaten/Kota · Mode Pangan Pokok Lokal</p>
+  <!-- TOP-LEFT COMPACT ARCHIVAL INSTRUMENT RAIL -->
+  <aside class="atlas-panel atlas-rail" id="hudControls">
+    <div class="rail-head">
+      <div>
+        <div class="rail-kicker">
+          <span class="panen-beacon beacon-aman" id="hudHeaderBeacon" style="width:7px;height:7px;"></span>
+          <span>Instrumen Kartografi</span>
+        </div>
+        <h1 class="rail-title">Atlas Ketahanan Pangan</h1>
+        <p class="rail-sub" id="mapSubtitle">38 Provinsi · 517 Kab/Kota · Pangan Lokal</p>
       </div>
-      <button type="button" class="hud-collapse-btn" id="hudCollapseBtn" title="Sembunyikan / tampilkan panel kontrol" aria-label="Toggle Panel Kontrol">
+      <button type="button" class="rail-toggle-btn" id="hudCollapseBtn" title="Ciutkan atau buka panel" aria-label="Toggle Panel">
         <i class="fa-solid fa-chevron-up"></i>
       </button>
     </div>
 
-    <div class="hud-body" id="hudBody">
-      <!-- Mode Evaluasi Toggle -->
-      <div>
-        <div class="hud-section-label">
-          <span><i class="fa-solid fa-scale-balanced"></i> Mode Evaluasi Ketahanan</span>
-          <span class="panen-mono" id="modeDeltaTag" style="color:var(--panen-emerald-600);">ADAPTIF LOKAL</span>
+    <div class="rail-body" id="hudBody">
+      <!-- Keyboard-navigable Region Search -->
+      <div class="rail-block">
+        <div class="rail-label">
+          <span>Cari Provinsi / Kab / Kota</span>
+          <span style="font-size:9px;">↑ ↓ Enter</span>
         </div>
-        <div class="mode-switch" role="tablist" aria-label="Mode Evaluasi Pangan">
-          <button type="button" class="mode-btn active" id="btnModeLocal" data-mode="local_adaptive" role="tab" aria-selected="true">
-            <span><i class="fa-solid fa-wheat-awn"></i> Pangan Pokok Lokal</span>
-            <small>Sagu Papua · Jagung NTT · Beras</small>
-          </button>
-          <button type="button" class="mode-btn mode-rice" id="btnModeRice" data-mode="rice_only" role="tab" aria-selected="false">
-            <span><i class="fa-solid fa-bowl-rice"></i> Standar Beras Saja</span>
-            <small>Evaluasi berbasis beras saja</small>
-          </button>
-        </div>
-
-        <div class="mode-insight" id="modeInsightBox">
-          <i class="fa-solid fa-circle-info" style="color:var(--panen-emerald-600);"></i>
-          <div id="modeInsightText">
-            <strong>Keadilan Pangan Lokal Aktif:</strong> Papua &amp; Maluku dinilai berbasis <strong>Sagu &amp; Umbi</strong>, NTT/Gorontalo berbasis <strong>Jagung</strong> — mencegah bias status krisis akibat metrik beras saja.
+        <div class="rail-search" id="searchBox">
+          <div class="rail-search-wrap">
+            <i class="fa-solid fa-magnifying-glass ico-find"></i>
+            <input type="text" id="regionSearchInput" placeholder="Ketik Papua, Jayapura, NTT, Aceh..." autocomplete="off" aria-label="Cari provinsi atau kabupaten">
+            <button type="button" class="rail-search-clear" id="searchClearBtn" aria-label="Hapus pencarian">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
           </div>
-        </div>
-
-        <button type="button" class="papua-spotlight-btn" id="btnPapuaSpotlight">
-          <span><i class="fa-solid fa-location-crosshairs"></i> Bandingkan Papua (Sagu vs Beras Saja)</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
-      </div>
-
-      <!-- Staple Food Filter Pills -->
-      <div>
-        <div class="hud-section-label">
-          <span><i class="fa-solid fa-seedling"></i> Filter Pangan Pokok Wilayah</span>
-          <span class="panen-mono" id="activeStapleLabel">Semua</span>
-        </div>
-        <div class="staple-pills" id="staplePills">
-          <button type="button" class="staple-pill active" data-staple="all">
-            <i class="fa-solid fa-globe-asia"></i> Semua <span class="pill-count" id="cntStapleAll">38</span>
-          </button>
-          <button type="button" class="staple-pill" data-staple="sagu">
-            <i class="fa-solid fa-tree"></i> Sagu <span class="pill-count" id="cntStapleSagu">8</span>
-          </button>
-          <button type="button" class="staple-pill" data-staple="beras">
-            <i class="fa-solid fa-bowl-rice"></i> Beras <span class="pill-count" id="cntStapleBeras">27</span>
-          </button>
-          <button type="button" class="staple-pill" data-staple="jagung">
-            <i class="fa-solid fa-wheat-awn"></i> Jagung <span class="pill-count" id="cntStapleJagung">3</span>
-          </button>
-          <button type="button" class="staple-pill" data-staple="umbi">
-            <i class="fa-solid fa-carrot"></i> Umbi/Singkong <span class="pill-count" id="cntStapleUmbi">11</span>
-          </button>
+          <div class="rail-search-results" id="searchResults" role="listbox"></div>
         </div>
       </div>
 
-      <!-- Layer Options -->
-      <div class="layer-row">
-        <button type="button" class="mini-toggle active" id="btnToggleBeacons" title="Tampilkan radar beacon provinsi">
-          <i class="fa-solid fa-tower-broadcast"></i> Radar Beacon
-        </button>
-        <button type="button" class="mini-toggle" id="btnToggleFsvaLayer" title="Beralih ke pewarnaan skor FSVA Nowcast klasik">
-          <i class="fa-solid fa-layer-group"></i> FSVA Klasik
-        </button>
-        <button type="button" class="mini-toggle" id="btnResetView" title="Reset tampilan ke seluruh Indonesia">
-          <i class="fa-solid fa-expand"></i> Reset
-        </button>
+      <!-- Mode Evaluasi: Pangan Lokal vs Beras Saja -->
+      <div class="rail-block">
+        <div class="rail-label">
+          <span>Mode Evaluasi</span>
+          <span id="modeDeltaTag" style="color:var(--panen-accent);">Lokal Adaptif</span>
+        </div>
+        <div class="eval-segment" role="tablist" aria-label="Mode Evaluasi Pangan">
+          <button type="button" class="eval-seg-btn active" id="btnModeLocal" data-mode="local_adaptive" role="tab" aria-selected="true">
+            <span>Pangan Lokal</span>
+            <small>Sagu · Jagung · Beras</small>
+          </button>
+          <button type="button" class="eval-seg-btn is-rice" id="btnModeRice" data-mode="rice_only" role="tab" aria-selected="false">
+            <span>Beras Saja</span>
+            <small>Metrik standar beras</small>
+          </button>
+        </div>
+
+        <div class="papua-diff-strip" id="modeInsightBox">
+          <div class="papua-diff-line" id="papuaDiffReadout">Papua: Aman 76 vs Siaga 44 (Beras Saja)</div>
+          <div class="papua-diff-note" id="modeInsightText">
+            Papua &amp; Maluku dinilai berbasis Sagu/Umbi; NTT berbasis Jagung untuk menghindari bias krisis beras-saja.
+          </div>
+          <button type="button" class="papua-focus-link" id="btnPapuaSpotlight">
+            <span>Fokus Papua (Sagu)</span>
+            <i class="fa-solid fa-arrow-right" style="font-size:9.5px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Staple Food Filter Tabs -->
+      <div class="rail-block">
+        <div class="rail-label">
+          <span>Pangan Pokok Wilayah</span>
+          <span id="activeStapleLabel">Semua</span>
+        </div>
+        <div class="staple-tabs" id="staplePills">
+          <button type="button" class="staple-tab active" data-staple="all">Semua <span class="tab-cnt" id="cntStapleAll">38</span></button>
+          <button type="button" class="staple-tab" data-staple="sagu">Sagu <span class="tab-cnt" id="cntStapleSagu">8</span></button>
+          <button type="button" class="staple-tab" data-staple="beras">Beras <span class="tab-cnt" id="cntStapleBeras">27</span></button>
+          <button type="button" class="staple-tab" data-staple="jagung">Jagung <span class="tab-cnt" id="cntStapleJagung">3</span></button>
+          <button type="button" class="staple-tab" data-staple="umbi">Umbi <span class="tab-cnt" id="cntStapleUmbi">11</span></button>
+        </div>
+      </div>
+
+      <!-- Layer & View Controls -->
+      <div class="rail-block">
+        <div class="rail-actions">
+          <button type="button" class="rail-util-btn active" id="btnToggleBeacons" title="Tampilkan atau sembunyikan beacon provinsi">
+            <i class="fa-solid fa-bullseye"></i> Beacon
+          </button>
+          <button type="button" class="rail-util-btn" id="btnResetView" title="Reset tampilan ke seluruh Indonesia">
+            <i class="fa-solid fa-expand"></i> Reset Peta
+          </button>
+        </div>
       </div>
     </div>
   </aside>
 
-  <!-- TOP-RIGHT QUICK JUMP SEARCH + REALTIME STREAM BAR -->
-  <div class="hud-panel hud-top-right" id="hudTopRight">
-    <div class="search-box">
-      <div class="search-input-wrap">
-        <i class="fa-solid fa-magnifying-glass search-ico"></i>
-        <input type="text" id="regionSearchInput" placeholder="Cari provinsi atau kabupaten (mis. Papua, NTT)..." autocomplete="off" aria-label="Cari provinsi atau kabupaten">
-        <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Hapus pencarian">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="search-results" id="searchResults" role="listbox"></div>
-    </div>
-
-    <div class="realtime-stream-box" id="realtimeStreamBox">
-      <span class="panen-beacon beacon-aman" id="rtBeaconDot"></span>
-      <span id="rtStreamLabel">LIVE</span>
-      <span class="rt-countdown" id="rtCountdown">15s</span>
-      <button type="button" class="rt-toggle-btn is-live" id="btnRtToggle" title="Aktifkan atau jeda mode data realtime">
-        <i class="fa-solid fa-pause" id="rtToggleIcon"></i>
-        <span id="rtToggleText">Auto</span>
-      </button>
-      <button type="button" class="rt-toggle-btn" id="btnRtNow" title="Refresh data sekarang">
-        <i class="fa-solid fa-rotate" id="rtSyncIcon"></i>
-      </button>
-    </div>
+  <!-- TOP-RIGHT COMPACT TELEMETRY BAR -->
+  <div class="atlas-panel atlas-telemetry" id="realtimeStreamBox">
+    <span class="tele-dot" id="rtBeaconDot"></span>
+    <span id="rtStreamLabel">LIVE</span>
+    <span style="color:var(--panen-muted);" id="rtCountdown">15s</span>
+    <span style="color:var(--panen-muted);" id="legendTickInfo">Tick #1</span>
+    <button type="button" class="tele-btn" id="btnRtToggle" title="Jeda atau lanjutkan auto-refresh">
+      <i class="fa-solid fa-pause" id="rtToggleIcon"></i>
+      <span id="rtToggleText">Auto</span>
+    </button>
+    <button type="button" class="tele-btn" id="btnRtNow" title="Sinkronkan sekarang" aria-label="Sinkronkan sekarang">
+      <i class="fa-solid fa-rotate" id="rtSyncIcon"></i>
+    </button>
   </div>
 
-  <!-- BOTTOM-LEFT INTERACTIVE 4-TIER LEGEND -->
-  <div class="hud-panel hud-legend" id="hudLegend">
-    <div class="legend-top">
-      <span class="hud-section-label" style="margin:0;">
-        <i class="fa-solid fa-signal"></i>
-        <span id="legendTitleText">Status Ketahanan 4-Tier (Klik untuk Filter)</span>
-      </span>
-      <span class="panen-mono" style="font-size:10px;color:var(--panen-muted);" id="legendTickInfo">Tick #1</span>
-    </div>
-    <div class="legend-chips" id="legendChips">
-      <button type="button" class="tier-chip active" data-tier="all">
-        <span>Semua</span>
-        <span class="tier-count" id="cntTierAll">38</span>
-      </button>
-      <button type="button" class="tier-chip" data-tier="Krisis">
-        <span class="panen-beacon beacon-krisis"></span>
-        <span>Krisis</span>
-        <span class="tier-count" id="cntTierKrisis">0</span>
-      </button>
-      <button type="button" class="tier-chip" data-tier="Siaga">
-        <span class="panen-beacon beacon-siaga"></span>
-        <span>Siaga</span>
-        <span class="tier-count" id="cntTierSiaga">0</span>
-      </button>
-      <button type="button" class="tier-chip" data-tier="Waspada">
-        <span class="panen-beacon beacon-waspada"></span>
-        <span>Waspada</span>
-        <span class="tier-count" id="cntTierWaspada">0</span>
-      </button>
-      <button type="button" class="tier-chip" data-tier="Aman">
-        <span class="panen-beacon beacon-aman"></span>
-        <span>Aman</span>
-        <span class="tier-count" id="cntTierAman">0</span>
-      </button>
-    </div>
+  <!-- BOTTOM-LEFT RAZOR-CLEAN CARTOGRAPHIC SCALE BAR -->
+  <div class="atlas-panel atlas-scale-bar" id="hudLegend" role="toolbar" aria-label="Filter Skala Ketahanan 4-Tier">
+    <button type="button" class="scale-item active" data-tier="all">
+      <span>Semua</span>
+      <span class="scale-cnt" id="cntTierAll">38</span>
+    </button>
+    <button type="button" class="scale-item" data-tier="Krisis">
+      <span class="scale-swatch" style="background:#B91C1C;"></span>
+      <span>Krisis</span>
+      <span class="scale-cnt" id="cntTierKrisis">0</span>
+    </button>
+    <button type="button" class="scale-item" data-tier="Siaga">
+      <span class="scale-swatch" style="background:#C2410C;"></span>
+      <span>Siaga</span>
+      <span class="scale-cnt" id="cntTierSiaga">0</span>
+    </button>
+    <button type="button" class="scale-item" data-tier="Waspada">
+      <span class="scale-swatch" style="background:#D97706;"></span>
+      <span>Waspada</span>
+      <span class="scale-cnt" id="cntTierWaspada">0</span>
+    </button>
+    <button type="button" class="scale-item" data-tier="Aman">
+      <span class="scale-swatch" style="background:#156142;"></span>
+      <span>Aman</span>
+      <span class="scale-cnt" id="cntTierAman">0</span>
+    </button>
+    <button type="button" class="scale-fsva-btn" id="btnToggleFsvaLayer" title="Beralih ke pewarnaan skor FSVA Nowcast klasik (1–6)">
+      <i class="fa-solid fa-layer-group"></i> FSVA Klasik
+    </button>
   </div>
 
-  <!-- BOTTOM-RIGHT QUICK JUMP REGIONAL CHIPS -->
-  <div class="hud-panel hud-quick-jump" id="hudQuickJump">
-    <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;color:var(--panen-muted);padding:0 4px;">Lompat Cepat:</span>
-    <button type="button" class="qjump-chip qjump-sagu" data-jump="Papua"><i class="fa-solid fa-tree" style="color:#10b981;"></i> Papua (Sagu)</button>
-    <button type="button" class="qjump-chip qjump-sagu" data-jump="Maluku"><i class="fa-solid fa-tree" style="color:#10b981;"></i> Maluku (Sagu)</button>
-    <button type="button" class="qjump-chip" data-jump="Nusa Tenggara Timur"><i class="fa-solid fa-wheat-awn" style="color:#eab308;"></i> NTT (Jagung)</button>
-    <button type="button" class="qjump-chip" data-jump="Jawa Timur"><i class="fa-solid fa-bowl-rice" style="color:#06b6d4;"></i> Jawa Timur</button>
-    <button type="button" class="qjump-chip" data-jump="Aceh"><i class="fa-solid fa-bowl-rice" style="color:#06b6d4;"></i> Aceh</button>
+  <!-- BOTTOM-RIGHT QUICK REGIONAL JUMP -->
+  <div class="atlas-panel atlas-jumps" id="hudQuickJump">
+    <span class="jump-label">Fokus</span>
+    <button type="button" class="jump-btn" data-jump="Papua">Papua · Sagu</button>
+    <button type="button" class="jump-btn" data-jump="Maluku">Maluku · Sagu</button>
+    <button type="button" class="jump-btn" data-jump="Nusa Tenggara Timur">NTT · Jagung</button>
+    <button type="button" class="jump-btn" data-jump="Jawa Timur">Jawa Timur</button>
   </div>
 </main>
 
-<!-- SLIDE-OVER REGION DETAIL DRAWER -->
+<!-- EDITORIAL REGION DOSSIER (SLIDE-OVER DRAWER) -->
 <div class="panen-drawer-backdrop" id="drawerBackdrop"></div>
-<aside class="panen-drawer region-drawer" id="regionDrawer" aria-hidden="true" aria-label="Detail Ketahanan Pangan Wilayah">
+<aside class="panen-drawer region-drawer" id="regionDrawer" aria-hidden="true" aria-label="Dossier Ketahanan Pangan Wilayah">
   <div class="panen-drawer-header">
-    <div class="drawer-title-wrap">
-      <h2 class="drawer-kab-title" id="drawerTitle">Memilih Wilayah...</h2>
-      <div class="drawer-prov-sub" id="drawerSubtitle"></div>
+    <div style="min-width:0;">
+      <div class="dossier-kicker" id="drawerKicker">Dossier Wilayah</div>
+      <h2 class="dossier-title" id="drawerTitle">Memilih Wilayah</h2>
+      <div class="dossier-sub" id="drawerSubtitle"></div>
     </div>
-    <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Tutup panel detail">
+    <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Tutup dossier">
       <i class="fa-solid fa-xmark"></i>
     </button>
   </div>
 
-  <div class="panen-drawer-body" id="drawerBody">
-    <!-- Populated dynamically on region click -->
-  </div>
+  <div class="panen-drawer-body" id="drawerBody"></div>
 
   <div class="drawer-footer" id="drawerFooter">
     <a class="panen-btn panen-btn-outline" id="btnGoPrediksi" href="/prediksi">
-      <i class="fa-solid fa-chart-line"></i> Prediksi Lengkap 3 Bln
+      <i class="fa-solid fa-chart-line"></i> Prediksi 3 Bulan
     </a>
     <a class="panen-btn panen-btn-primary" id="btnGoSupplyChain" href="/supply-chain">
-      <i class="fa-solid fa-route"></i> Optimasi AI SPPG (MBG)
+      <i class="fa-solid fa-route"></i> Optimasi SPPG (MBG)
     </a>
   </div>
 </aside>
@@ -1607,15 +1480,14 @@
   const API = '';
   const POLL_SEC = 15;
 
-  // Canonical 4-tier color palette
+  // Refined Cartographic 4-Tier Palette matching panen-ui.css
   const TIER_COLORS = {
-    Krisis:  '#ef4444',
-    Siaga:   '#f97316',
-    Waspada: '#eab308',
-    Aman:    '#10b981',
+    Krisis:  '#B91C1C',
+    Siaga:   '#C2410C',
+    Waspada: '#D97706',
+    Aman:    '#156142',
   };
 
-  // Jakarta & special GeoJSON aliases preserved from original peta.html
   const KAB_ALIAS = {
     'administrasi kepulauan seribu':     'kepulauan seribu',
     'kota administrasi jakarta pusat':   'jakarta pusat',
@@ -1625,26 +1497,35 @@
     'kota administrasi jakarta timur':   'jakarta timur',
   };
 
-  // Application state
+  const DRAWER_CATEGORIES = [
+    { id: 'all',                label: 'Semua',           match: () => true },
+    { id: 'karbohidrat',        label: 'Pokok',           match: c => c === 'karbohidrat' },
+    { id: 'minyak_gula_tepung', label: 'Minyak & Tepung', match: c => c === 'minyak_gula_tepung' },
+    { id: 'protein_nabati',     label: 'Tahu & Tempe',    match: c => c === 'protein_nabati' },
+    { id: 'protein_hewani',     label: 'Protein',         match: c => c === 'protein_hewani' },
+    { id: 'sayur_buah',         label: 'Sayur & Buah',    match: c => c === 'sayuran' || c === 'buah' },
+    { id: 'bumbu',              label: 'Bumbu',           match: c => c === 'bumbu' },
+  ];
+
   const state = {
-    evalMode: 'local_adaptive', // 'local_adaptive' | 'rice_only'
-    stapleFilter: 'all',        // 'all' | 'sagu' | 'beras' | 'jagung' | 'umbi'
-    tierFilter: 'all',          // 'all' | 'Krisis' | 'Siaga' | 'Waspada' | 'Aman'
+    evalMode: 'local_adaptive',
+    stapleFilter: 'all',
+    tierFilter: 'all',
     showBeacons: true,
     classicFsvaLayer: false,
 
     geoJson: null,
     fsvaYear: null,
-    fsvaLookup: {},             // normKab -> fsva record
-    regionsData: null,          // response from /api/staples/regions
-    provincesByNorm: {},        // normProv -> province obj
-    kabupatenMap: {},           // normKab -> kab obj
-    pricesCache: {},            // locKey -> /api/staples/prices response
-    wilayahCache: {},           // level|parent -> /api/wilayah/children response
+    fsvaLookup: {},
+    regionsData: null,
+    provincesByNorm: {},
+    kabupatenMap: {},
+    pricesCache: {},
+    wilayahCache: {},
     realtimeData: null,
 
     selectedLayer: null,
-    selectedContext: null,      // { kabName, provName, provObj, kabObj, fsvaObj }
+    selectedContext: null,
     drawerLoc: {
       province: '',
       kabupaten: '',
@@ -1657,7 +1538,10 @@
     drawerPricesData: null,
     drawerExpandedBrands: {},
     drawerPricesReqId: 0,
-    searchIndex: [],            // { type:'province'|'kabupaten', label, province, normKey, staple, stapleGroup, status, lat, lng, layer }
+
+    searchIndex: [],
+    searchMatches: [],
+    searchHighlightIdx: -1,
     layerByNormKab: {},
 
     liveEnabled: true,
@@ -1670,7 +1554,7 @@
     rippleGroup: null,
   };
 
-  // ── Normalization Helpers ──
+  // ── Normalization & Helpers ──
   function normText(s) {
     return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
   }
@@ -1718,7 +1602,6 @@
     if (!provName) return null;
     const key = normText(provName);
     if (state.provincesByNorm[key]) return state.provincesByNorm[key];
-    // Handle slight variations (e.g. DKI Jakarta vs Dki Jakarta, Papua extensions)
     for (const [k, obj] of Object.entries(state.provincesByNorm)) {
       if (k === key || k.includes(key) || key.includes(k)) return obj;
     }
@@ -1727,12 +1610,12 @@
 
   function getClassicFsvaColor(score) {
     if (score == null) return '#cbd5e1';
-    if (score <= 1.5) return '#7f1d1d';
-    if (score <= 2.5) return '#dc2626';
-    if (score <= 3.5) return '#fb923c';
-    if (score <= 4.5) return '#86efac';
-    if (score <= 5.5) return '#16a34a';
-    return '#14532d';
+    if (score <= 1.5) return '#7F1D1D';
+    if (score <= 2.5) return '#B91C1C';
+    if (score <= 3.5) return '#C2410C';
+    if (score <= 4.5) return '#65A30D';
+    if (score <= 5.5) return '#156142';
+    return '#0F3D2B';
   }
 
   function getClassicFsvaKelas(score) {
@@ -1753,12 +1636,8 @@
   }
 
   function getActiveColor(obj) {
-    if (!obj) return '#94a3b8';
     const status = getActiveStatus(obj);
-    if (state.evalMode === 'rice_only') {
-      return obj.rice_only_color || TIER_COLORS[status] || '#10b981';
-    }
-    return obj.color || TIER_COLORS[status] || '#10b981';
+    return TIER_COLORS[status] || '#156142';
   }
 
   function getActiveScore(obj) {
@@ -1775,33 +1654,51 @@
     const prim = normText(kabObj?.primary_staple || provObj?.primary_staple || '');
     const secs = (provObj?.secondary_staples || []).map(normText).join(' ');
 
-    if (state.stapleFilter === 'sagu') {
-      return grp === 'sagu' || prim.includes('sagu') || secs.includes('sagu');
-    }
-    if (state.stapleFilter === 'jagung') {
-      return grp === 'jagung' || prim.includes('jagung');
-    }
-    if (state.stapleFilter === 'beras') {
-      return grp === 'beras' || prim.includes('beras');
-    }
-    if (state.stapleFilter === 'umbi') {
-      return grp === 'umbi' || prim.includes('ubi') || prim.includes('singkong')
-        || secs.includes('ubi') || secs.includes('singkong');
-    }
+    if (state.stapleFilter === 'sagu')   return grp === 'sagu' || prim.includes('sagu') || secs.includes('sagu');
+    if (state.stapleFilter === 'jagung') return grp === 'jagung' || prim.includes('jagung');
+    if (state.stapleFilter === 'beras')  return grp === 'beras' || prim.includes('beras');
+    if (state.stapleFilter === 'umbi')   return grp === 'umbi' || prim.includes('ubi') || prim.includes('singkong') || secs.includes('ubi') || secs.includes('singkong');
     return true;
   }
 
   function matchesTierFilter(status) {
-    if (state.tierFilter === 'all') return true;
-    return status === state.tierFilter;
+    return state.tierFilter === 'all' || status === state.tierFilter;
   }
 
-  function stapleDisplayBadge(group, primaryStaple) {
-    const g = normText(group || primaryStaple);
-    if (g.includes('sagu'))   return { icon: 'fa-tree',      label: primaryStaple || 'Sagu',   color: '#10b981' };
-    if (g.includes('jagung')) return { icon: 'fa-wheat-awn', label: primaryStaple || 'Jagung', color: '#eab308' };
-    if (g.includes('umbi') || g.includes('singkong')) return { icon: 'fa-carrot', label: primaryStaple || 'Umbi/Singkong', color: '#f97316' };
-    return { icon: 'fa-bowl-rice', label: primaryStaple || 'Beras', color: '#06b6d4' };
+  function shortBrandLabel(brandName) {
+    const s = String(brandName || '');
+    if (/minyakkita/i.test(s)) return 'MinyakKita';
+    if (/bimoli/i.test(s)) return 'Bimoli';
+    if (/curah/i.test(s)) return 'Curah';
+    if (/sania/i.test(s)) return 'Sania/Filma';
+    if (/lencana merah/i.test(s)) return 'Lencana Merah';
+    if (/segitiga biru/i.test(s)) return 'Segitiga Biru';
+    if (/cakra kembar/i.test(s)) return 'Cakra Kembar';
+    if (/ladaku/i.test(s)) return 'Ladaku';
+    if (/desaku/i.test(s)) return 'Desaku';
+    if (/sphp/i.test(s)) return 'SPHP Bulog';
+    if (/sagu tani/i.test(s)) return 'Sagu Tani';
+    if (/sagu basah/i.test(s)) return 'Sagu Basah';
+    if (/gulaku/i.test(s)) return 'Gulaku';
+    if (/tahu putih/i.test(s)) return 'Tahu Pasar';
+    if (/tahu sutera/i.test(s)) return 'Tahu Sutera';
+    if (/tempe.*lokal/i.test(s)) return 'Tempe Lokal';
+    if (/tempe.*super|higienis/i.test(s)) return 'Tempe Super';
+    return s.split('(')[0].split('/')[0].trim();
+  }
+
+  function pickHighlightBrands(brands) {
+    if (!Array.isArray(brands) || !brands.length) return [];
+    const subsidi = brands.find(b => b.is_subsidi || b.grade === 'subsidi') || brands.find(b => b.grade === 'curah' || b.grade === 'lokal') || brands[0];
+    const premium = brands.find(b => b.is_premium || b.grade === 'premium') || brands[brands.length - 1];
+    const picks = [];
+    if (subsidi) picks.push(subsidi);
+    if (premium && premium.brand !== subsidi?.brand) picks.push(premium);
+    if (picks.length < 2 && brands.length > 1) {
+      const other = brands.find(b => b.brand !== picks[0]?.brand);
+      if (other) picks.push(other);
+    }
+    return picks;
   }
 
   function escapeHtml(str) {
@@ -1817,12 +1714,10 @@
     fullBleed: true,
     showTicker: true,
     pollIntervalMs: POLL_SEC * 1000,
-    onRealtimeUpdate: (data, meta) => {
-      handleRealtimeTick(data, meta);
-    },
+    onRealtimeUpdate: (data, meta) => handleRealtimeTick(data, meta),
   });
 
-  // ── Initialize Leaflet Map ──
+  // ── Initialize Leaflet Map with Keyless Esri Gray Canvas Light/Dark ──
   const map = L.map('map', {
     center: [-2.4, 118.0],
     zoom: 5,
@@ -1835,12 +1730,9 @@
   L.control.zoom({ position: 'topright' }).addTo(map);
 
   function setBasemapForTheme(theme) {
-    if (state.tileLayer) {
-      map.removeLayer(state.tileLayer);
-    }
-    if (state.refTileLayer) {
-      map.removeLayer(state.refTileLayer);
-    }
+    if (state.tileLayer) map.removeLayer(state.tileLayer);
+    if (state.refTileLayer) map.removeLayer(state.refTileLayer);
+
     const isDark = theme === 'dark';
     const baseUrl = isDark
       ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
@@ -1849,15 +1741,8 @@
       ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
       : 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
 
-    state.tileLayer = L.tileLayer(baseUrl, {
-      maxZoom: 14,
-      maxNativeZoom: 10,
-    }).addTo(map);
-    state.refTileLayer = L.tileLayer(refUrl, {
-      maxZoom: 14,
-      maxNativeZoom: 10,
-      opacity: 0.72,
-    }).addTo(map);
+    state.tileLayer = L.tileLayer(baseUrl, { maxZoom: 14, maxNativeZoom: 10 }).addTo(map);
+    state.refTileLayer = L.tileLayer(refUrl, { maxZoom: 14, maxNativeZoom: 10, opacity: 0.68 }).addTo(map);
     state.tileLayer.bringToBack();
   }
 
@@ -1870,30 +1755,26 @@
   state.beaconGroup = L.layerGroup().addTo(map);
   state.rippleGroup = L.layerGroup().addTo(map);
 
-  // Ensure Leaflet recalculates size cleanly after layout/ticker injection
   setTimeout(() => map.invalidateSize(), 120);
   window.addEventListener('resize', () => map.invalidateSize());
 
-  // ── Resolve Feature Data Helper ──
+  // ── Feature Metadata & Choropleth Styling ──
   function resolveFeatureMeta(feature) {
     const kabRaw = getKabFromProps(feature.properties);
     const fsvaObj = findFsvaRecord(kabRaw);
     const kabObj = findKabRegionRecord(kabRaw);
     const provName = kabObj?.province || fsvaObj?.Provinsi || getProvFromProps(feature.properties) || '';
     const provObj = findProvinceObj(provName);
-    const displayKab = kabObj?.kabupaten || fsvaObj?.Kabupaten || kabRaw || 'Wilayah';
-    const displayProv = provObj?.province || provName || 'Indonesia';
     return {
       kabRaw,
-      displayKab,
-      displayProv,
+      displayKab: kabObj?.kabupaten || fsvaObj?.Kabupaten || kabRaw || 'Wilayah',
+      displayProv: provObj?.province || provName || 'Indonesia',
       fsvaObj,
       kabObj,
       provObj,
     };
   }
 
-  // ── Style Function for GeoJSON Polygons ──
   function computeFeatureStyle(feature, isHovered, isSelected) {
     const meta = feature._panenMeta || resolveFeatureMeta(feature);
     const dataObj = meta.kabObj || meta.provObj;
@@ -1903,37 +1784,33 @@
     const visibleMatch = passStaple && passTier;
     const isDark = PanenUI.getTheme() === 'dark';
 
-    let fillColor;
-    if (state.classicFsvaLayer) {
-      const fsvaScore = meta.fsvaObj?.nowcast_score ?? meta.fsvaObj?.fsva_score ?? meta.kabObj?.fsva_nowcast_score ?? null;
-      fillColor = getClassicFsvaColor(fsvaScore);
-    } else {
-      fillColor = getActiveColor(dataObj);
-    }
+    const fillColor = state.classicFsvaLayer
+      ? getClassicFsvaColor(meta.fsvaObj?.nowcast_score ?? meta.fsvaObj?.fsva_score ?? meta.kabObj?.fsva_nowcast_score ?? null)
+      : getActiveColor(dataObj);
 
     const baseOpacity = visibleMatch
       ? (state.stapleFilter !== 'all' || state.tierFilter !== 'all' ? 0.88 : 0.78)
       : 0.14;
 
-    let strokeColor = isDark ? 'rgba(15, 38, 28, 0.85)' : 'rgba(255, 255, 255, 0.85)';
+    let strokeColor = isDark ? 'rgba(22, 27, 25, 0.9)' : 'rgba(245, 242, 234, 0.88)';
     let weight = 0.55;
 
     if (visibleMatch && state.stapleFilter !== 'all') {
-      strokeColor = isDark ? '#6ee7b7' : '#065f46';
+      strokeColor = isDark ? '#F2EFE9' : '#171A18';
       weight = 1.05;
     }
     if (isHovered) {
-      strokeColor = isDark ? '#ffffff' : '#05140d';
-      weight = 2.0;
+      strokeColor = isDark ? '#F2EFE9' : '#171A18';
+      weight = 1.85;
     }
     if (isSelected) {
-      strokeColor = '#06b6d4';
-      weight = 2.8;
+      strokeColor = isDark ? '#E07A47' : '#171A18';
+      weight = 2.4;
     }
 
     return {
       fillColor,
-      fillOpacity: isHovered ? Math.min(0.96, baseOpacity + 0.14) : (isSelected ? 0.94 : baseOpacity),
+      fillOpacity: isHovered ? Math.min(0.95, baseOpacity + 0.14) : (isSelected ? 0.94 : baseOpacity),
       color: strokeColor,
       weight,
       opacity: visibleMatch || isHovered || isSelected ? 0.95 : 0.25,
@@ -1949,7 +1826,7 @@
     });
   }
 
-  // ── Animated Radar Beacons per Province ──
+  // ── Provincial Cartographic Beacons ──
   function renderProvinceBeacons() {
     state.beaconGroup.clearLayers();
     if (!state.showBeacons || !state.regionsData?.provinces) return;
@@ -1959,84 +1836,70 @@
     state.regionsData.provinces.forEach((prov) => {
       if (typeof prov.lat !== 'number' || typeof prov.lng !== 'number') return;
       const status = getActiveStatus(prov);
-      const passStaple = matchesStapleFilter(prov, null);
-      const passTier = matchesTierFilter(status);
-      if (!passStaple || !passTier) return;
+      if (!matchesStapleFilter(prov, null) || !matchesTierFilter(status)) return;
 
-      // Always render Krisis & Siaga radar beacons; also render Waspada/Aman when filtered or Sagu/Jagung highlighted
       const isHighlightStaple = showStapleLabel || prov.staple_group === 'sagu' || prov.staple_group === 'jagung';
-      if (status === 'Aman' && !showStapleLabel && state.tierFilter === 'all' && !isHighlightStaple) {
-        return;
-      }
+      if (status === 'Aman' && !showStapleLabel && state.tierFilter === 'all' && !isHighlightStaple) return;
 
       const cls = `map-beacon-${status.toLowerCase()}`;
-      const badge = stapleDisplayBadge(prov.staple_group, prov.primary_staple);
-      const showTag = showStapleLabel || (prov.staple_group === 'sagu' && prov.province === 'Papua') || (prov.staple_group === 'jagung' && prov.province === 'Nusa Tenggara Timur');
+      const showTag = showStapleLabel
+        || (prov.staple_group === 'sagu' && prov.province === 'Papua')
+        || (prov.staple_group === 'jagung' && prov.province === 'Nusa Tenggara Timur');
+      const shortTag = prov.province === 'Nusa Tenggara Timur'
+        ? 'NTT · JAGUNG'
+        : `${prov.province.split(' ')[0].toUpperCase()} · ${(prov.primary_staple || '').split(' ')[0].toUpperCase()}`;
 
       const html = `
         <div class="map-beacon-wrap ${cls}" title="${escapeHtml(prov.province)} — ${escapeHtml(status)}">
           ${status === 'Krisis' ? '<span class="map-beacon-ring"></span><span class="map-beacon-ring map-beacon-ring-2"></span>' : ''}
           ${status === 'Siaga'  ? '<span class="map-beacon-ring"></span>' : ''}
           <span class="map-beacon-core"></span>
-          ${showTag ? `<span class="map-staple-tag">${escapeHtml(prov.province === 'Nusa Tenggara Timur' ? 'NTT · Jagung' : `${prov.province.split(' ')[0]} · ${badge.label.split(' ')[0]}`)}</span>` : ''}
+          ${showTag ? `<span class="map-staple-tag">${escapeHtml(shortTag)}</span>` : ''}
         </div>`;
 
-      const icon = L.divIcon({
-        className: '',
-        html,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
-      });
-
       const marker = L.marker([prov.lat, prov.lng], {
-        icon,
+        icon: L.divIcon({ className: '', html, iconSize: [24, 24], iconAnchor: [12, 12] }),
         zIndexOffset: status === 'Krisis' ? 600 : (status === 'Siaga' ? 400 : 200),
       });
 
       marker.bindTooltip(`
         <div style="font-weight:800;font-size:12px;">${escapeHtml(prov.province)}</div>
-        <div style="display:flex;align-items:center;gap:6px;margin-top:3px;">
-          <span style="width:7px;height:7px;border-radius:50%;background:${getActiveColor(prov)};display:inline-block;"></span>
-          <span>Status: <strong>${escapeHtml(status)}</strong> (Skor ${Math.round(getActiveScore(prov))})</span>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
+          <span style="width:7px;height:7px;border-radius:2px;background:${getActiveColor(prov)};display:inline-block;"></span>
+          <span>${escapeHtml(status)} · Skor <strong class="panen-mono">${Math.round(getActiveScore(prov))}</strong></span>
         </div>
-        <div style="margin-top:2px;color:#a7f3d0;">Pangan Pokok: <strong>${escapeHtml(prov.primary_staple)}</strong></div>
-      `, { direction: 'top', offset: [0, -10], className: 'panen-map-tooltip' });
+        <div style="margin-top:2px;color:var(--panen-muted);">Pokok: <strong style="color:var(--panen-ink);">${escapeHtml(prov.primary_staple)}</strong></div>
+      `, { direction: 'top', offset: [0, -8], className: 'panen-map-tooltip' });
 
-      marker.on('click', () => {
-        selectProvince(prov.province, true);
-      });
-
+      marker.on('click', () => selectProvince(prov.province, true));
       marker.addTo(state.beaconGroup);
     });
   }
 
-  // ── Live Update Animated Ripple on Map ──
   function triggerLiveMapRipple(provinces) {
     if (!state.regionsData?.provinces) return;
     state.rippleGroup.clearLayers();
     const targets = (provinces && provinces.length ? provinces : state.regionsData.provinces.filter(p => {
       const s = getActiveStatus(p);
       return s === 'Krisis' || s === 'Siaga' || p.staple_group === 'sagu';
-    })).slice(0, 8);
+    })).slice(0, 6);
 
     targets.forEach((p, idx) => {
       if (typeof p.lat !== 'number' || typeof p.lng !== 'number') return;
       setTimeout(() => {
-        const icon = L.divIcon({
-          className: '',
-          html: '<div class="map-live-ripple"></div>',
-          iconSize: [34, 34],
-          iconAnchor: [17, 17],
-        });
-        const m = L.marker([p.lat, p.lng], { icon, interactive: false, zIndexOffset: 900 }).addTo(state.rippleGroup);
+        const m = L.marker([p.lat, p.lng], {
+          icon: L.divIcon({ className: '', html: '<div class="map-live-ripple"></div>', iconSize: [28, 28], iconAnchor: [14, 14] }),
+          interactive: false,
+          zIndexOffset: 900,
+        }).addTo(state.rippleGroup);
         setTimeout(() => {
           if (state.rippleGroup.hasLayer(m)) state.rippleGroup.removeLayer(m);
-        }, 1300);
-      }, idx * 110);
+        }, 1250);
+      }, idx * 100);
     });
   }
 
-  // ── Update Legend & Staple Counts ──
+  // ── Update Counters, Papua Live Diff & Scale Bar ──
   function updateHudCounters() {
     const provs = state.regionsData?.provinces || [];
     const tierCounts = { Krisis: 0, Siaga: 0, Waspada: 0, Aman: 0 };
@@ -2054,11 +1917,11 @@
       if (grp === 'umbi' || secs.includes('ubi') || secs.includes('singkong')) cntUmbi++;
     });
 
-    PanenUI.animateNumber('#cntTierAll', provs.length, { duration: 450 });
-    PanenUI.animateNumber('#cntTierKrisis', tierCounts.Krisis, { duration: 450 });
-    PanenUI.animateNumber('#cntTierSiaga', tierCounts.Siaga, { duration: 450 });
-    PanenUI.animateNumber('#cntTierWaspada', tierCounts.Waspada, { duration: 450 });
-    PanenUI.animateNumber('#cntTierAman', tierCounts.Aman, { duration: 450 });
+    PanenUI.animateNumber('#cntTierAll', provs.length, { duration: 380 });
+    PanenUI.animateNumber('#cntTierKrisis', tierCounts.Krisis, { duration: 380 });
+    PanenUI.animateNumber('#cntTierSiaga', tierCounts.Siaga, { duration: 380 });
+    PanenUI.animateNumber('#cntTierWaspada', tierCounts.Waspada, { duration: 380 });
+    PanenUI.animateNumber('#cntTierAman', tierCounts.Aman, { duration: 380 });
 
     document.getElementById('cntStapleAll').textContent = provs.length;
     document.getElementById('cntStapleSagu').textContent = cntSagu;
@@ -2066,40 +1929,48 @@
     document.getElementById('cntStapleJagung').textContent = cntJagung;
     document.getElementById('cntStapleUmbi').textContent = cntUmbi;
 
-    // Update mode insight message with live numbers
-    const insightBox = document.getElementById('modeInsightBox');
-    const insightText = document.getElementById('modeInsightText');
-    const modeDeltaTag = document.getElementById('modeDeltaTag');
-    const subtitle = document.getElementById('mapSubtitle');
+    // Live Papua diff readout
+    const papua = findProvinceObj('Papua');
+    if (papua) {
+      const lSt = PanenUI.normalizeStatus(papua.status);
+      const rSt = PanenUI.normalizeStatus(papua.rice_only_status || papua.status);
+      const lSc = Math.round(papua.resilience_score ?? 76);
+      const rSc = Math.round(papua.rice_only_score ?? 44);
+      document.getElementById('papuaDiffReadout').textContent = `Papua: ${lSt} ${lSc} (Sagu) vs ${rSt} ${rSc} (Beras)`;
+    }
 
     const localCounts = state.regionsData?.summary?.tier_counts || tierCounts;
     const riceCounts = state.regionsData?.summary?.tier_counts_rice_only || tierCounts;
     const falseCrisisDiff = Math.max(0, (riceCounts.Krisis || 0) - (localCounts.Krisis || 0));
 
+    const insightBox = document.getElementById('modeInsightBox');
+    const insightText = document.getElementById('modeInsightText');
+    const modeDeltaTag = document.getElementById('modeDeltaTag');
+    const subtitle = document.getElementById('mapSubtitle');
+
     if (state.evalMode === 'local_adaptive') {
-      insightBox.classList.remove('rice-warning');
-      modeDeltaTag.textContent = 'ADAPTIF LOKAL';
-      modeDeltaTag.style.color = 'var(--panen-emerald-600)';
-      insightText.innerHTML = `<strong>Keadilan Pangan Lokal Aktif:</strong> Papua &amp; Maluku dinilai berbasis <strong>Sagu &amp; Umbi</strong>, NTT/Gorontalo berbasis <strong>Jagung</strong> — menghindarkan <strong>${falseCrisisDiff} provinsi</strong> dari bias status Krisis beras-saja.`;
-      subtitle.textContent = `${provs.length} Provinsi · ${state.geoJson?.features?.length || 517} Kab/Kota · Mode Pangan Pokok Lokal`;
+      insightBox.classList.remove('is-rice-warn');
+      modeDeltaTag.textContent = 'Lokal Adaptif';
+      modeDeltaTag.style.color = 'var(--panen-accent)';
+      insightText.textContent = `Evaluasi Sagu (Papua/Maluku) & Jagung (NTT) menghindari ${falseCrisisDiff} bias status Krisis dari metrik beras-saja.`;
+      subtitle.textContent = `${provs.length} Provinsi · ${state.geoJson?.features?.length || 517} Kab/Kota · Pangan Lokal`;
     } else {
-      insightBox.classList.add('rice-warning');
-      modeDeltaTag.textContent = 'BIAS BERAS SAJA';
-      modeDeltaTag.style.color = 'var(--status-siaga)';
-      insightText.innerHTML = `<strong>Peringatan Bias Beras Saja:</strong> Evaluasi mengabaikan Sagu Papua &amp; Jagung NTT sehingga wilayah Timur tampak <strong>+${falseCrisisDiff} lebih banyak Krisis</strong> padahal pangan pokok lokalnya tersedia.`;
-      subtitle.textContent = `${provs.length} Provinsi · Mode Standar Beras Saja (Perbandingan Bias)`;
+      insightBox.classList.add('is-rice-warn');
+      modeDeltaTag.textContent = 'Bias Beras';
+      modeDeltaTag.style.color = 'var(--panen-terra)';
+      insightText.textContent = `Mode beras-saja menaikkan +${falseCrisisDiff} provinsi ke Krisis karena mengabaikan pasokan Sagu & Jagung lokal.`;
+      subtitle.textContent = `${provs.length} Provinsi · Perbandingan Metrik Beras Saja`;
     }
 
-    // Update tier chip dimmed state
-    document.querySelectorAll('#legendChips .tier-chip').forEach((chip) => {
-      const t = chip.dataset.tier;
+    document.querySelectorAll('#hudLegend .scale-item').forEach((btn) => {
+      const t = btn.dataset.tier;
       const isAct = t === state.tierFilter;
-      chip.classList.toggle('active', isAct);
-      chip.classList.toggle('dimmed', state.tierFilter !== 'all' && !isAct && t !== 'all');
+      btn.classList.toggle('active', isAct);
+      btn.classList.toggle('dimmed', state.tierFilter !== 'all' && !isAct && t !== 'all');
     });
   }
 
-  // ── Build Instant Search Index (Provinces + Kabupaten) ──
+  // ── Search Index & Keyboard Navigation ──
   function buildSearchIndex() {
     const list = [];
     (state.regionsData?.provinces || []).forEach((p) => {
@@ -2136,13 +2007,11 @@
     state.searchIndex = list;
   }
 
-  // ── Region Selection & Smooth FlyTo + Slide-Over Drawer ──
+  // ── Region Selection & Editorial Dossier Drawer ──
   function highlightSelectedLayer(layer) {
     const prev = state.selectedLayer;
     state.selectedLayer = layer || null;
-    if (prev && prev.feature) {
-      prev.setStyle(computeFeatureStyle(prev.feature, false, false));
-    }
+    if (prev && prev.feature) prev.setStyle(computeFeatureStyle(prev.feature, false, false));
     if (layer && layer.feature) {
       layer.setStyle(computeFeatureStyle(layer.feature, false, true));
       if (layer.bringToFront) layer.bringToFront();
@@ -2155,12 +2024,11 @@
     highlightSelectedLayer(layer);
 
     if (shouldFly && layer.getBounds) {
-      const bounds = layer.getBounds();
-      map.flyToBounds(bounds, {
-        paddingTopLeft: [390, 90],
-        paddingBottomRight: [490, 90],
+      map.flyToBounds(layer.getBounds(), {
+        paddingTopLeft: [340, 70],
+        paddingBottomRight: [560, 70],
         maxZoom: 8,
-        duration: 0.95,
+        duration: 0.9,
       });
     }
 
@@ -2180,7 +2048,7 @@
     highlightSelectedLayer(null);
 
     if (shouldFly && typeof provObj.lat === 'number' && typeof provObj.lng === 'number') {
-      map.flyTo([provObj.lat, provObj.lng], 7, { duration: 1.0 });
+      map.flyTo([provObj.lat, provObj.lng], 7, { duration: 0.95 });
     }
 
     openRegionDrawer({
@@ -2200,12 +2068,9 @@
     state.drawerExpandedBrands = {};
     state.drawerPricesData = null;
 
-    // Pre-populate 4-level location state (pre-selecting clicked Kabupaten/Kota)
     state.drawerLoc = {
       province: ctx.provinceName || '',
-      kabupaten: (initialLoc && initialLoc.kabupaten != null)
-        ? initialLoc.kabupaten
-        : (ctx.isKabupaten ? ctx.title : ''),
+      kabupaten: (initialLoc && initialLoc.kabupaten != null) ? initialLoc.kabupaten : (ctx.isKabupaten ? ctx.title : ''),
       kecamatan: (initialLoc && initialLoc.kecamatan) ? initialLoc.kecamatan : '',
       desa: (initialLoc && initialLoc.desa) ? initialLoc.desa : '',
       market_tier: (initialLoc && initialLoc.market_tier) ? initialLoc.market_tier : 'pasar_kecamatan',
@@ -2219,6 +2084,15 @@
 
     renderDrawerBase(ctx);
     initDrawerWilayahControls(ctx);
+  }
+
+  function closeRegionDrawer() {
+    const drawer = document.getElementById('regionDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    backdrop.classList.remove('open');
+    highlightSelectedLayer(null);
   }
 
   function updateDrawerCtaLinks() {
@@ -2255,6 +2129,7 @@
     if (scBtn) scBtn.href = `/supply-chain?${paramsSc.toString()}`;
   }
 
+  // ── 4-Level Wilayah Cascading API Helpers ──
   async function fetchWilayahChildren(level, { province = '', kabupaten = '', kecamatan = '' } = {}) {
     const cacheKey = `${level}|${normText(province)}|${normText(kabupaten)}|${normText(kecamatan)}`;
     if (state.wilayahCache[cacheKey]) return state.wilayahCache[cacheKey];
@@ -2350,7 +2225,7 @@
     const selTier = document.getElementById('drawerSelTier');
     if (!selKab || !selKec || !selDesa || !selTier) {
       updateDrawerCtaLinks();
-      loadRegionPrices();
+      loadRegionPrices(false);
       return;
     }
 
@@ -2359,7 +2234,6 @@
     selKab.innerHTML = '<option value="">Memuat Kab/Kota...</option>';
 
     const kabData = await fetchWilayahChildren('kabupaten', { province: ctx.provinceName });
-    // Abort if drawer switched to another province
     if (!state.selectedContext || normText(state.selectedContext.provinceName) !== normText(ctx.provinceName)) return;
 
     const kabItems = Array.isArray(kabData.items) ? kabData.items : [];
@@ -2367,14 +2241,12 @@
       kabItems.map(it => `<option value="${escapeHtml(it.name)}">${escapeHtml(it.name)}</option>`).join('');
     selKab.disabled = kabItems.length === 0;
 
-    // Pre-select clicked kabupaten (or deep-linked kabupaten)
     const matchedKab = matchWilayahOption(kabItems, state.drawerLoc.kabupaten);
     state.drawerLoc.kabupaten = matchedKab;
     selKab.value = matchedKab;
 
     await populateKecamatanOptions(state.drawerLoc.kecamatan);
 
-    // Wire cascading listeners
     selKab.onchange = async () => {
       state.drawerLoc.kabupaten = selKab.value;
       state.drawerLoc.kecamatan = '';
@@ -2383,7 +2255,6 @@
       updateDrawerCtaLinks();
       loadRegionPrices(true);
     };
-
     selKec.onchange = async () => {
       state.drawerLoc.kecamatan = selKec.value;
       state.drawerLoc.desa = '';
@@ -2391,13 +2262,11 @@
       updateDrawerCtaLinks();
       loadRegionPrices(true);
     };
-
     selDesa.onchange = () => {
       state.drawerLoc.desa = selDesa.value;
       updateDrawerCtaLinks();
       loadRegionPrices(true);
     };
-
     selTier.onchange = () => {
       state.drawerLoc.market_tier = selTier.value;
       updateDrawerCtaLinks();
@@ -2408,15 +2277,7 @@
     loadRegionPrices(false);
   }
 
-  function closeRegionDrawer() {
-    const drawer = document.getElementById('regionDrawer');
-    const backdrop = document.getElementById('drawerBackdrop');
-    drawer.classList.remove('open');
-    drawer.setAttribute('aria-hidden', 'true');
-    backdrop.classList.remove('open');
-    highlightSelectedLayer(null);
-  }
-
+  // ── Render Editorial Dossier Base ──
   function renderDrawerBase(ctx) {
     const prov = ctx.provObj || {};
     const kab = ctx.kabObj || null;
@@ -2432,56 +2293,27 @@
     const riceScore = Math.round(dataObj.rice_only_score ?? localScore);
 
     const primaryStaple = kab?.primary_staple || prov.primary_staple || 'Beras Medium';
-    const stapleGroup = kab?.staple_group || prov.staple_group || 'beras';
-    const badge = stapleDisplayBadge(stapleGroup, primaryStaple);
     const secondaryStaples = prov.secondary_staples || [];
 
-    // Header
+    document.getElementById('drawerKicker').textContent = ctx.isKabupaten
+      ? `Dossier Kabupaten · Provinsi ${ctx.provinceName}`
+      : `Dossier Provinsi · ${prov.island || 'Indonesia'}`;
     document.getElementById('drawerTitle').textContent = ctx.title;
     document.getElementById('drawerSubtitle').innerHTML = `
-      ${ctx.isKabupaten ? `<span><i class="fa-solid fa-map-pin"></i> Provinsi ${escapeHtml(ctx.provinceName)}</span>` : `<span><i class="fa-solid fa-map"></i> ${escapeHtml(prov.island || 'Indonesia')} · ${prov.kabupaten_count || '—'} Kab/Kota</span>`}
       ${PanenUI.statusBadgeHTML(activeStatus, { pulse: true })}
+      <span class="panen-mono" style="font-size:11px;">Skor ${activeScore}/100</span>
+      <span>·</span>
+      <span>Pokok: <strong style="color:var(--panen-ink);">${escapeHtml(primaryStaple)}</strong></span>
     `;
 
-    // Update Footer CTAs with full 4-level query params
     updateDrawerCtaLinks();
 
-    // Fairness callout if local vs rice-only differs OR sagu/jagung region
-    const showFairness = (localStatus !== riceStatus) || stapleGroup === 'sagu' || stapleGroup === 'jagung';
-    const fairnessHtml = showFairness ? `
-      <div class="fairness-callout">
-        <div style="font-weight:800;color:var(--panen-ink);display:flex;align-items:center;gap:6px;">
-          <i class="fa-solid fa-scale-balanced" style="color:var(--panen-emerald-600);"></i>
-          Perbandingan Metrik: Pangan Lokal vs Beras Saja
-        </div>
-        <div style="color:var(--panen-muted);margin-top:3px;">
-          ${escapeHtml(prov.rice_only_bias_note || `Wilayah ini mengandalkan ${primaryStaple} sebagai pangan pokok utama sehingga evaluasi beras saja dapat menimbulkan bias risiko.`)}
-        </div>
-        <div class="fairness-compare-row">
-          <div class="fairness-box" style="border-color:rgba(16,185,129,0.4);">
-            <div class="fairness-box-lbl">Mode Pangan Lokal (${escapeHtml(badge.label.split(' ')[0])})</div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
-              ${PanenUI.statusBadgeHTML(localStatus, { pulse: false })}
-              <span class="panen-mono" style="font-weight:800;font-size:13px;">${localScore}/100</span>
-            </div>
-          </div>
-          <div class="fairness-box">
-            <div class="fairness-box-lbl">Mode Beras Saja</div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
-              ${PanenUI.statusBadgeHTML(riceStatus, { pulse: false })}
-              <span class="panen-mono" style="font-weight:800;font-size:13px;">${riceScore}/100</span>
-            </div>
-          </div>
-        </div>
-      </div>` : '';
-
-    // 4-Index Resilience breakdown
     const adequacy = Math.round(kab?.local_staple_adequacy ?? prov.local_staple_adequacy ?? 75);
     const pricePressure = Math.round(prov.price_pressure_index ?? 35);
     const climateShock = Math.round(prov.climate_shock_index ?? 30);
     const scReady = Math.round(prov.supply_chain_readiness ?? 74);
 
-    // FSVA Nowcast breakdown (preserved from original peta.html!)
+    // Preserved FSVA Nowcast breakdown for clicked kabupaten
     let fsvaHtml = '';
     if (ctx.fsvaObj) {
       const f = ctx.fsvaObj;
@@ -2507,207 +2339,165 @@
         }).join('');
 
       fsvaHtml = `
-        <div class="drawer-section">
-          <div class="drawer-section-title">
-            <span><i class="fa-solid fa-layer-group"></i> FSVA Nowcast Kabupaten (${state.fsvaYear || 'Terbaru'})</span>
+        <section class="dossier-sec">
+          <div class="dossier-sec-head">
+            <span class="dossier-sec-title">FSVA Nowcast Kabupaten (${state.fsvaYear || 'Terbaru'})</span>
             <span class="panen-badge panen-badge-info">${escapeHtml(getClassicFsvaKelas(nowcast))}</span>
           </div>
-          <div class="fsva-strip">
-            <div class="fsva-cell">
-              <div class="fsva-cell-val">${nowcast.toFixed(2)}</div>
-              <div class="fsva-cell-lbl">Nowcast</div>
-            </div>
-            <div class="fsva-cell">
-              <div class="fsva-cell-val">${struktural.toFixed(2)}</div>
-              <div class="fsva-cell-lbl">Struktural</div>
-            </div>
-            <div class="fsva-cell">
-              <div class="fsva-cell-val" style="color:${delta >= 0 ? 'var(--status-aman)' : 'var(--status-krisis)'};">${delta > 0 ? '+' : ''}${delta.toFixed(2)}</div>
-              <div class="fsva-cell-lbl">Delta</div>
-            </div>
+          <div class="fsva-ledger-strip">
+            <div class="fsva-cell"><div class="fsva-val">${nowcast.toFixed(2)}</div><div class="fsva-lbl">Nowcast</div></div>
+            <div class="fsva-cell"><div class="fsva-val">${struktural.toFixed(2)}</div><div class="fsva-lbl">Struktural</div></div>
+            <div class="fsva-cell"><div class="fsva-val" style="color:${delta >= 0 ? 'var(--status-aman)' : 'var(--status-krisis)'};">${delta > 0 ? '+' : ''}${delta.toFixed(2)}</div><div class="fsva-lbl">Delta</div></div>
           </div>
-          ${faktorRows ? `<div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:var(--panen-surface-2);border:1px solid var(--panen-border);">${faktorRows}</div>` : ''}
-        </div>`;
+          ${faktorRows ? `<div style="margin-top:8px;padding:7px 10px;border:1px solid var(--panen-border);border-radius:4px;background:var(--panen-surface-2);">${faktorRows}</div>` : ''}
+        </section>`;
     }
 
     document.getElementById('drawerBody').innerHTML = `
-      <!-- Local Staple Food Profile -->
-      <div class="drawer-section">
-        <div class="drawer-section-title">
-          <span><i class="fa-solid fa-seedling"></i> Profil Pangan Pokok Lokal</span>
-          <span class="panen-badge panen-badge-staple"><i class="fa-solid ${badge.icon}"></i> ${escapeHtml(badge.label)}</span>
+      <!-- 01. Local Staple Profile & Local vs Rice-Only Visual Bar -->
+      <section class="dossier-sec">
+        <div class="dossier-sec-head">
+          <span class="dossier-sec-title">01 · Profil Pangan Pokok &amp; Perbandingan Metrik</span>
+          <span class="panen-mono" style="font-size:10px;color:var(--panen-muted);">${state.evalMode === 'rice_only' ? 'Beras Saja' : 'Adaptif Lokal'}</span>
         </div>
-        <div class="staple-profile-card">
-          <div class="staple-profile-top">
-            <div class="staple-primary-name">
-              <i class="fa-solid ${badge.icon}" style="color:${badge.color};"></i>
-              <span>${escapeHtml(primaryStaple)}</span>
-            </div>
-            <span style="font-size:10.5px;font-weight:700;color:var(--panen-emerald-700);">Pangan Pokok Primer</span>
+        <div class="staple-dossier-box">
+          <div class="staple-dossier-top">
+            <div class="staple-dossier-name">${escapeHtml(primaryStaple)}</div>
+            <span class="panen-mono" style="font-size:9.5px;font-weight:700;text-transform:uppercase;color:var(--panen-accent);">Pangan Pokok Primer</span>
           </div>
-          <div style="font-size:12px;line-height:1.55;color:var(--panen-ink-2);">
-            ${escapeHtml(prov.explanation || `Ketahanan pangan wilayah ${ctx.provinceName} dievaluasi berdasarkan ketersediaan ${primaryStaple} serta stabilitas harga komoditas strategis lokal.`)}
+          <div style="font-size:11.5px;line-height:1.5;color:var(--panen-ink-2);">
+            ${escapeHtml(prov.explanation || `Ketahanan pangan ${ctx.provinceName} dievaluasi berdasarkan ketersediaan ${primaryStaple} dan stabilitas harga komoditas lokal.`)}
           </div>
           ${secondaryStaples.length ? `
-          <div class="staple-secondary-list">
-            <span style="font-size:10px;font-weight:700;color:var(--panen-muted);align-self:center;margin-right:2px;">Pendukung:</span>
-            ${secondaryStaples.map(s => `<span class="staple-chip">${escapeHtml(s)}</span>`).join('')}
+          <div class="staple-sec-tags">
+            ${secondaryStaples.map(s => `<span class="staple-tag-item">${escapeHtml(s)}</span>`).join('')}
           </div>` : ''}
-          ${fairnessHtml}
-        </div>
-      </div>
 
-      <!-- Composite Resilience Score -->
-      <div class="drawer-section">
-        <div class="drawer-section-title">
-          <span><i class="fa-solid fa-gauge-high"></i> Skor Ketahanan Komposit</span>
-          <span class="panen-mono" style="font-size:10.5px;color:var(--panen-muted);">${state.evalMode === 'rice_only' ? 'Mode Beras Saja' : 'Mode Adaptif Lokal'}</span>
-        </div>
-        <div class="score-grid">
-          <div class="score-ring-box">
-            <div class="score-big-num" style="color:${activeColor};" id="drawerResilienceNum">${activeScore}</div>
-            <div class="score-big-lbl">Skor / 100</div>
+          <!-- Side-by-Side Local Staple vs Rice-Only Visual Comparison Bar -->
+          <div class="compare-bars">
+            <div class="compare-bar-row">
+              <div class="compare-bar-meta">
+                <span><strong>Mode Pangan Lokal</strong> (${escapeHtml(primaryStaple.split(' ')[0])})</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;">
+                  ${PanenUI.statusBadgeHTML(localStatus, { pulse: false })}
+                  <strong class="panen-mono">${localScore}/100</strong>
+                </span>
+              </div>
+              <div class="compare-bar-track">
+                <div class="compare-bar-fill" style="width:${Math.max(4, Math.min(100, localScore))}%;background:${TIER_COLORS[localStatus] || '#156142'};"></div>
+              </div>
+            </div>
+            <div class="compare-bar-row">
+              <div class="compare-bar-meta">
+                <span><strong>Mode Beras Saja</strong> (Baseline Bias)</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;">
+                  ${PanenUI.statusBadgeHTML(riceStatus, { pulse: false })}
+                  <strong class="panen-mono">${riceScore}/100</strong>
+                </span>
+              </div>
+              <div class="compare-bar-track">
+                <div class="compare-bar-fill" style="width:${Math.max(4, Math.min(100, riceScore))}%;background:${TIER_COLORS[riceStatus] || '#C2410C'};"></div>
+              </div>
+            </div>
+            ${prov.rice_only_bias_note ? `<div style="font-size:10.5px;color:var(--panen-muted);line-height:1.4;">${escapeHtml(prov.rice_only_bias_note)}</div>` : ''}
           </div>
-          <div class="metric-bars">
-            <div class="metric-bar-row">
-              <div class="metric-bar-head"><span>Kecukupan Pangan Lokal</span><strong class="panen-mono">${adequacy}%</strong></div>
-              <div class="metric-bar-track"><div class="metric-bar-fill" style="width:${adequacy}%;background:#10b981;"></div></div>
+        </div>
+      </section>
+
+      <!-- 02. Composite Resilience Breakdown -->
+      <section class="dossier-sec">
+        <div class="dossier-sec-head">
+          <span class="dossier-sec-title">02 · Indeks Ketahanan Komposit</span>
+        </div>
+        <div class="resilience-grid">
+          <div class="resilience-score-cell">
+            <div class="resilience-num" style="color:${activeColor};" id="drawerResilienceNum">${activeScore}</div>
+            <div class="resilience-sub">Skor / 100</div>
+          </div>
+          <div class="metric-stack">
+            <div>
+              <div class="metric-row-head"><span>Kecukupan Pangan Lokal</span><strong class="panen-mono">${adequacy}%</strong></div>
+              <div class="metric-track"><div class="metric-fill" style="width:${adequacy}%;background:#156142;"></div></div>
             </div>
-            <div class="metric-bar-row">
-              <div class="metric-bar-head"><span>Kesiapan Rantai Pasok MBG</span><strong class="panen-mono">${scReady}%</strong></div>
-              <div class="metric-bar-track"><div class="metric-bar-fill" style="width:${scReady}%;background:#06b6d4;"></div></div>
+            <div>
+              <div class="metric-row-head"><span>Kesiapan Rantai Pasok MBG</span><strong class="panen-mono">${scReady}%</strong></div>
+              <div class="metric-track"><div class="metric-fill" style="width:${scReady}%;background:#334155;"></div></div>
             </div>
-            <div class="metric-bar-row">
-              <div class="metric-bar-head"><span>Tekanan Harga Pangan</span><strong class="panen-mono">${pricePressure}%</strong></div>
-              <div class="metric-bar-track"><div class="metric-bar-fill" style="width:${pricePressure}%;background:${pricePressure >= 65 ? '#ef4444' : '#f97316'};"></div></div>
+            <div>
+              <div class="metric-row-head"><span>Tekanan Harga Pangan</span><strong class="panen-mono">${pricePressure}%</strong></div>
+              <div class="metric-track"><div class="metric-fill" style="width:${pricePressure}%;background:${pricePressure >= 65 ? '#B91C1C' : '#C2410C'};"></div></div>
             </div>
-            <div class="metric-bar-row">
-              <div class="metric-bar-head"><span>Risiko Iklim &amp; Pasokan</span><strong class="panen-mono">${climateShock}%</strong></div>
-              <div class="metric-bar-track"><div class="metric-bar-fill" style="width:${climateShock}%;background:${climateShock >= 65 ? '#ef4444' : '#eab308'};"></div></div>
+            <div>
+              <div class="metric-row-head"><span>Risiko Iklim &amp; Pasokan</span><strong class="panen-mono">${climateShock}%</strong></div>
+              <div class="metric-track"><div class="metric-fill" style="width:${climateShock}%;background:${climateShock >= 65 ? '#B91C1C' : '#D97706'};"></div></div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       ${fsvaHtml}
 
-      <!-- 4-Level Location Drill-Down + Tipe Pasar Selector -->
-      <div class="drawer-section" id="drawerWilayahSection">
-        <div class="drawer-section-title">
-          <span><i class="fa-solid fa-location-dot"></i> Drill-Down Harga s/d Desa &amp; Tipe Pasar</span>
-          <span class="panen-mono" style="font-size:10px;color:var(--panen-emerald-600);">4 TINGKAT</span>
+      <!-- 03. 4-Level Wilayah Drill-Down + Tipe Pasar -->
+      <section class="dossier-sec" id="drawerWilayahSection">
+        <div class="dossier-sec-head">
+          <span class="dossier-sec-title">03 · Drill-Down Wilayah s/d Desa &amp; Tipe Pasar</span>
+          <span class="panen-mono" style="font-size:9.5px;color:var(--panen-accent);">4 Tingkat</span>
         </div>
-        <div class="drawer-loc-card">
-          <div class="drawer-loc-grid">
-            <div class="panen-loc-step">
-              <label for="drawerSelKab"><i class="fa-solid fa-city"></i> Kabupaten / Kota</label>
-              <select class="panen-select" id="drawerSelKab">
-                <option value="">Memuat Kab/Kota...</option>
-              </select>
-            </div>
-            <div class="panen-loc-step">
-              <label for="drawerSelKec"><i class="fa-solid fa-map-signs"></i> Kecamatan</label>
-              <select class="panen-select" id="drawerSelKec" disabled>
-                <option value="">Semua Kecamatan</option>
-              </select>
-            </div>
-            <div class="panen-loc-step">
-              <label for="drawerSelDesa"><i class="fa-solid fa-house-chimney"></i> Desa / Kelurahan</label>
-              <select class="panen-select" id="drawerSelDesa" disabled>
-                <option value="">Semua Desa / Kel.</option>
-              </select>
-            </div>
-            <div class="panen-loc-step">
-              <label for="drawerSelTier"><i class="fa-solid fa-store"></i> Tipe Pasar</label>
-              <select class="panen-select" id="drawerSelTier">
-                <option value="pasar_kecamatan">Pasar Kecamatan</option>
-                <option value="pasar_induk">Pasar Induk Kota</option>
-                <option value="pasar_desa">Pasar Desa / Warung</option>
-                <option value="minimarket">Minimarket / Modern</option>
-                <option value="wilayah_3t">Wilayah 3T / Pedalaman</option>
-              </select>
-            </div>
+        <div class="drawer-loc-grid">
+          <div class="panen-loc-step">
+            <label for="drawerSelKab">Kabupaten / Kota</label>
+            <select class="panen-select" id="drawerSelKab"><option value="">Memuat Kab/Kota...</option></select>
           </div>
-          <div class="drawer-loc-crumb-wrap" id="drawerLocCrumbWrap">
-            <div class="panen-loc-crumb">
-              <span id="drawerLocCrumbText">${escapeHtml(ctx.provinceName)}${ctx.isKabupaten ? ` › ${escapeHtml(ctx.title)}` : ''}</span>
-              <span class="panen-loc-factor" id="drawerLocFactorBadge">×1,00</span>
-            </div>
-            <div class="drawer-loc-note" id="drawerLocNoteText">Pilih Kecamatan, Desa/Kelurahan, atau Tipe Pasar untuk kalibrasi harga realtime lokal.</div>
+          <div class="panen-loc-step">
+            <label for="drawerSelKec">Kecamatan</label>
+            <select class="panen-select" id="drawerSelKec" disabled><option value="">Semua Kecamatan</option></select>
+          </div>
+          <div class="panen-loc-step">
+            <label for="drawerSelDesa">Desa / Kelurahan</label>
+            <select class="panen-select" id="drawerSelDesa" disabled><option value="">Semua Desa / Kel.</option></select>
+          </div>
+          <div class="panen-loc-step">
+            <label for="drawerSelTier">Tipe Pasar</label>
+            <select class="panen-select" id="drawerSelTier">
+              <option value="pasar_kecamatan">Pasar Kecamatan</option>
+              <option value="pasar_induk">Pasar Induk Kota</option>
+              <option value="pasar_desa">Pasar Desa / Warung</option>
+              <option value="minimarket">Minimarket / Modern</option>
+              <option value="wilayah_3t">Wilayah 3T / Pedalaman</option>
+            </select>
           </div>
         </div>
-      </div>
+        <div class="drawer-loc-meta" id="drawerLocCrumbWrap">
+          <div class="panen-loc-crumb">
+            <span id="drawerLocCrumbText">${escapeHtml(ctx.provinceName)}${ctx.isKabupaten ? ` › ${escapeHtml(ctx.title)}` : ''}</span>
+            <span class="panen-loc-factor" id="drawerLocFactorBadge">×1,00</span>
+          </div>
+          <div class="drawer-loc-note" id="drawerLocNoteText">Pilih Kecamatan, Desa/Kelurahan, atau Tipe Pasar untuk kalibrasi harga realtime lokal.</div>
+        </div>
+      </section>
 
-      <!-- All Regional Staple Prices + 3-Month Forecasts -->
-      <div class="drawer-section" id="drawerPricesSection">
-        <div class="drawer-section-title">
-          <span><i class="fa-solid fa-tags"></i> Harga 39 Komoditas, Merk &amp; Prediksi 3 Bln</span>
+      <!-- 04. 39 Commodities, Brand Spread Bars & 3-Month Forecasts -->
+      <section class="dossier-sec" id="drawerPricesSection">
+        <div class="dossier-sec-head">
+          <span class="dossier-sec-title">04 · Harga 39 Komoditas, Merk &amp; Proyeksi 3 Bln</span>
           <span class="panen-mono" style="font-size:10px;color:var(--panen-muted);" id="drawerPricesCount">Memuat...</span>
         </div>
         <div id="drawerPricesContent">
-          <div class="panen-skeleton" style="height:86px;margin-bottom:8px;"></div>
+          <div class="panen-skeleton" style="height:82px;margin-bottom:8px;"></div>
           <div class="panen-skeleton panen-skeleton-line"></div>
-          <div class="panen-skeleton panen-skeleton-line"></div>
-          <div class="panen-skeleton panen-skeleton-line" style="width:72%;"></div>
+          <div class="panen-skeleton panen-skeleton-line" style="width:78%;"></div>
         </div>
-      </div>
+      </section>
     `;
   }
 
-  // Compact Category Groups for Drawer Filter Pills
-  const DRAWER_CATEGORIES = [
-    { id: 'all',                label: 'Semua',           icon: 'fa-border-all',   match: () => true },
-    { id: 'karbohidrat',        label: 'Pokok',           icon: 'fa-wheat-awn',    match: c => c === 'karbohidrat' },
-    { id: 'minyak_gula_tepung', label: 'Minyak & Tepung', icon: 'fa-bottle-droplet', match: c => c === 'minyak_gula_tepung' },
-    { id: 'protein_nabati',     label: 'Tahu & Tempe',    icon: 'fa-cubes',        match: c => c === 'protein_nabati' },
-    { id: 'protein_hewani',     label: 'Protein',         icon: 'fa-drumstick-bite', match: c => c === 'protein_hewani' },
-    { id: 'sayur_buah',         label: 'Sayur & Buah',    icon: 'fa-carrot',       match: c => c === 'sayuran' || c === 'buah' },
-    { id: 'bumbu',              label: 'Bumbu',           icon: 'fa-pepper-hot',   match: c => c === 'bumbu' },
-  ];
-
-  function shortBrandLabel(brandName) {
-    const s = String(brandName || '');
-    if (/minyakkita/i.test(s)) return 'MinyakKita';
-    if (/bimoli/i.test(s)) return 'Bimoli';
-    if (/curah/i.test(s)) return 'Curah';
-    if (/sania/i.test(s)) return 'Sania/Filma';
-    if (/lencana merah/i.test(s)) return 'Lencana Merah';
-    if (/segitiga biru/i.test(s)) return 'Segitiga Biru';
-    if (/cakra kembar/i.test(s)) return 'Cakra Kembar';
-    if (/ladaku/i.test(s)) return 'Ladaku';
-    if (/desaku/i.test(s)) return 'Desaku';
-    if (/sphp/i.test(s)) return 'SPHP Bulog';
-    if (/sagu tani/i.test(s)) return 'Sagu Tani';
-    if (/sagu basah/i.test(s)) return 'Sagu Basah';
-    if (/gulaku/i.test(s)) return 'Gulaku';
-    if (/tahu putih/i.test(s)) return 'Tahu Pasar';
-    if (/tahu sutera/i.test(s)) return 'Tahu Sutera';
-    if (/tempe.*lokal/i.test(s)) return 'Tempe Lokal';
-    if (/tempe.*super|higienis/i.test(s)) return 'Tempe Super';
-    return s.split('(')[0].split('/')[0].trim();
-  }
-
-  function pickHighlightBrands(brands) {
-    if (!Array.isArray(brands) || !brands.length) return [];
-    const subsidi = brands.find(b => b.is_subsidi || b.grade === 'subsidi') || brands.find(b => b.grade === 'curah' || b.grade === 'lokal') || brands[0];
-    const premium = brands.find(b => b.is_premium || b.grade === 'premium') || brands[brands.length - 1];
-    const picks = [];
-    if (subsidi) picks.push(subsidi);
-    if (premium && premium.brand !== subsidi?.brand) picks.push(premium);
-    if (picks.length < 2 && brands.length > 1) {
-      const other = brands.find(b => b.brand !== picks[0]?.brand);
-      if (other) picks.push(other);
-    }
-    return picks;
-  }
-
+  // ── Render Prices, Brand Spread Range Bars & Category Ledger ──
   function renderDrawerPricesUI() {
     const container = document.getElementById('drawerPricesContent');
     const countEl = document.getElementById('drawerPricesCount');
     const data = state.drawerPricesData;
     if (!container || !data) return;
 
-    // Update Location Breadcrumb & Calibration Badge
     const crumbText = document.getElementById('drawerLocCrumbText');
     const factorBadge = document.getElementById('drawerLocFactorBadge');
     const noteText = document.getElementById('drawerLocNoteText');
@@ -2718,11 +2508,10 @@
       const parts = [locObj.province, locObj.kabupaten, locObj.kecamatan, locObj.desa].filter(Boolean);
       const tierLbl = locObj.market_tier_label || lb.market_tier_label || '';
       crumbText.innerHTML = parts.map(p => `<span>${escapeHtml(p)}</span>`).join('<span class="panen-loc-crumb-sep">›</span>')
-        + (tierLbl ? `<span class="panen-loc-crumb-sep">·</span><strong style="color:var(--panen-emerald-600);">${escapeHtml(tierLbl)}</strong>` : '');
+        + (tierLbl ? `<span class="panen-loc-crumb-sep">·</span><strong style="color:var(--panen-accent);">${escapeHtml(tierLbl)}</strong>` : '');
     }
     if (factorBadge && typeof lb.total_multiplier === 'number') {
       factorBadge.textContent = `×${lb.total_multiplier.toFixed(3).replace('.', ',')}`;
-      factorBadge.title = `Prov ×${(lb.province_factor ?? 1).toFixed(2)} · Kab ×${(lb.kabupaten_factor ?? 1).toFixed(2)} · Kec/Desa ×${(lb.kecamatan_desa_factor ?? 1).toFixed(2)} · Pasar ×${(lb.market_tier_factor ?? 1).toFixed(2)}`;
     }
     if (noteText && lb.logistics_note) {
       noteText.textContent = lb.logistics_note;
@@ -2731,14 +2520,13 @@
     const items = Array.isArray(data.items) ? data.items : [];
     if (countEl) countEl.textContent = `${items.length} Komoditas`;
 
-    // Sort primary staple first, then secondary, then Minyak Goreng / key staples, then volatility
     const sortedAll = [...items].sort((a, b) => {
       if (a.is_primary_staple !== b.is_primary_staple) return a.is_primary_staple ? -1 : 1;
       if (a.is_secondary_staple !== b.is_secondary_staple) return a.is_secondary_staple ? -1 : 1;
       return Math.abs(b.forecast_3m_pct || 0) - Math.abs(a.forecast_3m_pct || 0);
     });
 
-    // Featured Primary Staple 3-Month Forecast Card
+    // Primary Staple 3-Month Forecast Box
     const primaryItem = sortedAll.find(x => x.is_primary_staple) || sortedAll[0];
     let featuredHtml = '';
     if (primaryItem) {
@@ -2746,76 +2534,62 @@
       const hist = Array.isArray(primaryItem.history_3m) ? primaryItem.history_3m.map(h => h.price) : [];
       const series = [...hist, primaryItem.current_price, ...f3.map(x => x.price)].filter(v => typeof v === 'number');
       const pct3m = Number(primaryItem.forecast_3m_pct || 0);
-      const strokeCol = pct3m > 4 ? '#ef4444' : (pct3m > 1.5 ? '#f97316' : '#10b981');
+      const strokeCol = pct3m > 4 ? '#B91C1C' : (pct3m > 1.5 ? '#C2410C' : '#156142');
 
       featuredHtml = `
-        <div class="primary-forecast-card">
+        <div class="primary-f3m-box">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <div>
-              <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--panen-emerald-600);letter-spacing:0.6px;">
-                <i class="fa-solid fa-star"></i> Fokus Pangan Pokok Utama · Proyeksi 3 Bulan
-              </div>
-              <div style="font-size:14px;font-weight:800;margin-top:2px;">${escapeHtml(primaryItem.commodity)} <span style="font-size:11px;font-weight:600;color:var(--panen-muted);">(${escapeHtml(primaryItem.unit || 'Rp/kg')})</span></div>
+              <div class="panen-mono" style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--panen-accent);letter-spacing:0.6px;">Proyeksi 3 Bulan · Pangan Pokok Utama</div>
+              <div style="font-size:13.5px;font-weight:800;margin-top:2px;">${escapeHtml(primaryItem.commodity)} <span style="font-size:10.5px;font-weight:500;color:var(--panen-muted);">(${escapeHtml(primaryItem.unit || 'Rp/kg')})</span></div>
             </div>
-            <div style="text-align:right;">
-              ${PanenUI.sparklineSVG(series, { width: 102, height: 32, color: strokeCol, strokeWidth: 2.2 })}
-            </div>
+            <div>${PanenUI.sparklineSVG(series, { width: 96, height: 30, color: strokeCol, strokeWidth: 2 })}</div>
           </div>
-          <div class="forecast-3m-grid">
-            <div class="f3m-step">
-              <div class="f3m-step-lbl">Saat Ini</div>
-              <div class="f3m-step-val">${PanenUI.formatRupiah(primaryItem.current_price)}</div>
-              <div class="f3m-step-pct" style="color:var(--panen-muted);">Live</div>
+          <div class="f3m-grid">
+            <div class="f3m-cell">
+              <div class="f3m-lbl">Saat Ini</div>
+              <div class="f3m-val">${PanenUI.formatRupiah(primaryItem.current_price)}</div>
+              <div class="f3m-pct" style="color:var(--panen-muted);">Live</div>
             </div>
             ${f3.slice(0, 3).map((m, idx) => {
               const mp = Number(m.pct_change || 0);
               const col = mp > 3 ? 'var(--status-krisis)' : (mp < 0 ? 'var(--status-aman)' : 'var(--panen-muted)');
               return `
-                <div class="f3m-step">
-                  <div class="f3m-step-lbl">Bulan +${m.horizon_month || (idx + 1)}</div>
-                  <div class="f3m-step-val">${PanenUI.formatRupiah(m.price)}</div>
-                  <div class="f3m-step-pct" style="color:${col};">${PanenUI.formatPercent(mp)}</div>
+                <div class="f3m-cell">
+                  <div class="f3m-lbl">Bln +${m.horizon_month || (idx + 1)}</div>
+                  <div class="f3m-val">${PanenUI.formatRupiah(m.price)}</div>
+                  <div class="f3m-pct" style="color:${col};">${PanenUI.formatPercent(mp)}</div>
                 </div>`;
             }).join('')}
           </div>
-          ${primaryItem.driver_reason ? `
-          <div style="margin-top:8px;font-size:11px;color:var(--panen-muted);line-height:1.45;">
-            <i class="fa-solid fa-bolt" style="color:var(--panen-emerald-600);"></i> ${escapeHtml(primaryItem.driver_reason)}
-          </div>` : ''}
+          ${primaryItem.driver_reason ? `<div style="margin-top:7px;font-size:10.5px;color:var(--panen-muted);line-height:1.4;">${escapeHtml(primaryItem.driver_reason)}</div>` : ''}
         </div>`;
     }
 
-    // Compact Brand Comparison Spotlight (Minyak Goreng: MinyakKita vs Bimoli, plus Tepung Terigu)
+    // Interactive Brand Spread Range Bars (using PanenUI.priceRangeBarHTML) for Minyak Goreng + Tepung Terigu
     const minyakItem = items.find(x => /minyak goreng/i.test(x.commodity));
     const tepungItem = items.find(x => /tepung terigu/i.test(x.commodity));
-    let brandSpotHtml = '';
-    const spotItems = [minyakItem, tepungItem].filter(x => x && Array.isArray(x.brands) && x.brands.length >= 2);
-    if (spotItems.length) {
-      brandSpotHtml = `
-        <div class="drawer-brand-spotlight">
-          <div class="drawer-brand-spot-head">
-            <span><i class="fa-solid fa-tags" style="color:var(--panen-emerald-600);"></i> Perbandingan Merk Realtime di Lokasi Ini</span>
-            <span class="panen-mono" style="font-size:9.5px;">Subsidi vs Premium</span>
+    const spreadTargets = [minyakItem, tepungItem].filter(x => x && Array.isArray(x.brands) && x.brands.length >= 2);
+    let brandSpreadHtml = '';
+    if (spreadTargets.length && typeof PanenUI.priceRangeBarHTML === 'function') {
+      brandSpreadHtml = `
+        <div class="brand-spread-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="panen-mono" style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--panen-muted);">Rentang Harga per Merk di Lokasi Ini</span>
+            <span class="panen-mono" style="font-size:9.5px;color:var(--panen-accent);">Subsidi vs Premium</span>
           </div>
-          <div class="drawer-brand-spot-grid">
-            ${spotItems.map(it => {
-              const picks = pickHighlightBrands(it.brands);
-              return `
-                <div class="drawer-brand-spot-card">
-                  <div style="font-size:11px;font-weight:800;color:var(--panen-ink);">${escapeHtml(it.commodity)}</div>
-                  <div style="display:flex;flex-wrap:wrap;gap:4px;">
-                    ${picks.map(b => {
-                      const cls = (b.is_subsidi || b.grade === 'subsidi' || b.grade === 'curah') ? 'is-subsidi' : (b.is_premium || b.grade === 'premium' ? 'is-premium' : '');
-                      return `<span class="panen-brand-pill ${cls}" style="font-size:9.5px;padding:2px 6px;">${escapeHtml(shortBrandLabel(b.brand))} <strong>${PanenUI.formatRupiah(b.price)}</strong></span>`;
-                    }).join('')}
-                  </div>
-                </div>`;
-            }).join('')}
-          </div>
+          ${spreadTargets.map(it => {
+            const subBrand = (it.brands.find(b => b.is_subsidi || b.grade === 'subsidi') || it.brands[0])?.brand || '';
+            return PanenUI.priceRangeBarHTML(it.brands, subBrand, {
+              unit: it.unit || 'Rp/kg',
+              compact: true,
+              title: it.commodity,
+            });
+          }).join('')}
         </div>`;
     }
 
-    // Category Filter Tabs + Mini Search
+    // Category Filter Tabs + Search
     const catTabsHtml = `
       <div class="drawer-cat-wrap">
         <div class="panen-cat-tabs" id="drawerCatTabs" role="tablist">
@@ -2824,7 +2598,6 @@
             const act = state.drawerCategory === cat.id ? 'active' : '';
             return `
               <button type="button" class="panen-cat-tab ${act}" data-dcat="${cat.id}" role="tab" aria-selected="${act ? 'true' : 'false'}">
-                <i class="fa-solid ${cat.icon}"></i>
                 <span>${cat.label}</span>
                 <span class="panen-cat-count">${cnt}</span>
               </button>`;
@@ -2832,11 +2605,10 @@
         </div>
         <div class="drawer-search-mini">
           <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="drawerCommSearch" value="${escapeHtml(state.drawerSearch)}" placeholder="Cari komoditas atau merk (MinyakKita, Bimoli, Tahu, Merica...)" autocomplete="off">
+          <input type="text" id="drawerCommSearch" value="${escapeHtml(state.drawerSearch)}" placeholder="Filter komoditas atau merk (MinyakKita, Bimoli, Tahu, Merica...)" autocomplete="off">
         </div>
       </div>`;
 
-    // Filter items by active category + search query
     const activeCatObj = DRAWER_CATEGORIES.find(c => c.id === state.drawerCategory) || DRAWER_CATEGORIES[0];
     const q = normText(state.drawerSearch);
     const filtered = sortedAll.filter(it => {
@@ -2846,81 +2618,66 @@
       return hay.includes(q);
     });
 
-    // Commodity rows with Brand Price Comparison Pills + expandable all-brands detail
     const rowsHtml = filtered.length ? filtered.map((item) => {
       const f3 = Array.isArray(item.forecast_3m) ? item.forecast_3m : [];
       const series = [item.current_price, ...f3.map(x => x.price)].filter(v => typeof v === 'number');
       const pct = Number(item.forecast_3m_pct || 0);
       const dirCls = pct > 1.2 ? 'up' : (pct < -0.5 ? 'down' : 'flat');
-      const sparkCol = pct > 4 ? '#ef4444' : (pct > 1.2 ? '#f97316' : '#10b981');
+      const sparkCol = pct > 4 ? '#B91C1C' : (pct > 1.2 ? '#C2410C' : '#156142');
       const endPrice = item.forecast_3m_end_price || (f3[2]?.price) || item.current_price;
       const brands = Array.isArray(item.brands) ? item.brands : [];
-      const highlightBrands = pickHighlightBrands(brands);
+      const picks = pickHighlightBrands(brands);
       const isExpanded = !!state.drawerExpandedBrands[item.commodity];
-      const extraCount = Math.max(0, brands.length - highlightBrands.length);
+      const extraCount = Math.max(0, brands.length - picks.length);
 
       const brandStripHtml = brands.length ? `
-        <div class="price-brand-strip">
-          ${highlightBrands.map(b => {
+        <div class="price-brands-bar">
+          ${picks.map(b => {
             const cls = (b.is_subsidi || b.grade === 'subsidi' || b.grade === 'curah') ? 'is-subsidi'
               : ((b.is_premium || b.grade === 'premium') ? 'is-premium' : '');
             return `<span class="panen-brand-pill ${cls}" title="${escapeHtml(b.brand)}">${escapeHtml(shortBrandLabel(b.brand))} <strong class="panen-mono">${PanenUI.formatRupiah(b.price)}</strong></span>`;
           }).join('')}
           ${brands.length > 1 ? `
-            <button type="button" class="brand-more-btn" data-toggle-brand="${escapeHtml(item.commodity)}">
-              ${isExpanded ? 'Tutup Merk' : (extraCount > 0 ? `+${extraCount} Merk` : 'Detail Merk')}
+            <button type="button" class="brand-expand-btn" data-toggle-brand="${escapeHtml(item.commodity)}">
+              ${isExpanded ? 'Tutup' : (extraCount > 0 ? `+${extraCount} Merk` : 'Spektrum')}
             </button>` : ''}
         </div>
         ${isExpanded ? `
-        <div class="brand-detail-list">
-          ${brands.map(b => {
-            const cls = (b.is_subsidi || b.grade === 'subsidi') ? 'is-subsidi' : ((b.is_premium || b.grade === 'premium') ? 'is-premium' : '');
-            return `
-              <div class="brand-detail-item">
-                <div style="min-width:0;">
-                  <span style="font-weight:700;color:var(--panen-ink);">${escapeHtml(b.brand)}</span>
-                  ${b.badge ? `<span class="panen-brand-pill ${cls}" style="font-size:9px;padding:1px 5px;margin-left:4px;">${escapeHtml(b.badge)}</span>` : ''}
-                </div>
-                <div class="panen-mono" style="text-align:right;white-space:nowrap;">
-                  <strong>${PanenUI.formatRupiah(b.price)}</strong>
-                  <span style="color:var(--panen-muted);font-size:9.5px;"> · B+3 ${PanenUI.formatRupiah(b.forecast_m3)}</span>
-                </div>
-              </div>`;
-          }).join('')}
+        <div class="brand-expanded-box">
+          ${typeof PanenUI.priceRangeBarHTML === 'function' ? PanenUI.priceRangeBarHTML(brands, brands[0]?.brand, { unit: item.unit || 'Rp/kg', compact: true }) : ''}
+          <div>
+            ${brands.map(b => `
+              <div class="brand-ledger-line">
+                <span style="font-weight:600;color:var(--panen-ink);">${escapeHtml(b.brand)}</span>
+                <span class="panen-mono" style="white-space:nowrap;"><strong>${PanenUI.formatRupiah(b.price)}</strong> <span style="color:var(--panen-muted);font-size:9.5px;">· B+3 ${PanenUI.formatRupiah(b.forecast_m3)}</span></span>
+              </div>`).join('')}
+          </div>
         </div>` : ''}` : '';
 
       return `
         <div class="price-row ${item.is_primary_staple ? 'is-primary' : ''}">
           <div class="price-row-top">
             <div style="min-width:0;">
-              <div class="price-comm-name">
+              <div class="price-name">
                 <span>${escapeHtml(item.commodity)}</span>
-                ${item.is_primary_staple ? '<span style="font-size:9px;padding:1px 5px;border-radius:4px;background:rgba(16,185,129,0.2);color:var(--panen-emerald-700);font-weight:800;">UTAMA</span>' : ''}
-                ${item.is_secondary_staple ? '<span style="font-size:9px;padding:1px 5px;border-radius:4px;background:rgba(6,182,212,0.16);color:#0891b2;font-weight:800;">LOKAL</span>' : ''}
-                ${item.is_local_desa_produce ? '<span style="font-size:9px;padding:1px 5px;border-radius:4px;background:rgba(16,185,129,0.14);color:var(--panen-emerald-600);font-weight:700;">SENTRA DESA</span>' : ''}
+                ${item.is_primary_staple ? '<span class="price-tag">Utama</span>' : ''}
+                ${item.is_secondary_staple ? '<span class="price-tag">Lokal</span>' : ''}
+                ${item.is_local_desa_produce ? '<span class="price-tag">Sentra Desa</span>' : ''}
               </div>
-              <div class="price-comm-sub">
-                ${item.price_range_text ? `${escapeHtml(item.price_range_text)} · ` : ''}Bln+3: ${PanenUI.formatRupiah(endPrice)} · ${escapeHtml(item.unit || 'Rp/kg')}
-              </div>
+              <div class="price-sub">Bln+3 ${PanenUI.formatRupiah(endPrice)} · ${escapeHtml(item.unit || 'Rp/kg')}</div>
             </div>
-            <div>
-              ${PanenUI.sparklineSVG(series, { width: 66, height: 24, color: sparkCol, strokeWidth: 2 })}
-            </div>
+            <div>${PanenUI.sparklineSVG(series, { width: 62, height: 22, color: sparkCol, strokeWidth: 1.8 })}</div>
             <div class="price-right">
               <div class="price-now">${PanenUI.formatRupiah(item.current_price)}</div>
-              <div class="price-delta-pill ${dirCls}">
-                <i class="fa-solid ${pct > 0.5 ? 'fa-arrow-trend-up' : (pct < -0.5 ? 'fa-arrow-trend-down' : 'fa-minus')}"></i>
-                3B ${PanenUI.formatPercent(pct)}
-              </div>
+              <div class="price-delta ${dirCls}">3B ${PanenUI.formatPercent(pct)}</div>
             </div>
           </div>
           ${brandStripHtml}
         </div>`;
-    }).join('') : `<div style="padding:14px;text-align:center;font-size:12px;color:var(--panen-muted);background:var(--panen-surface-2);border-radius:10px;border:1px solid var(--panen-border);">Tidak ada komoditas yang cocok dengan filter ini.</div>`;
+    }).join('') : `<div style="padding:14px;text-align:center;font-size:11.5px;color:var(--panen-muted);">Tidak ada komoditas yang cocok dengan filter ini.</div>`;
 
-    container.innerHTML = `${featuredHtml}${brandSpotHtml}${catTabsHtml}<div class="price-list">${rowsHtml}</div>`;
+    container.innerHTML = `${featuredHtml}${brandSpreadHtml}${catTabsHtml}<div class="price-ledger">${rowsHtml}</div>`;
 
-    // Bind Category Tab Clicks
     container.querySelectorAll('#drawerCatTabs .panen-cat-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         state.drawerCategory = tab.dataset.dcat || 'all';
@@ -2928,7 +2685,6 @@
       });
     });
 
-    // Bind Mini Search Input (preserve focus & cursor position)
     const commInput = document.getElementById('drawerCommSearch');
     if (commInput) {
       commInput.addEventListener('input', (e) => {
@@ -2943,7 +2699,6 @@
       });
     }
 
-    // Bind Brand Detail Expand/Collapse Buttons
     container.querySelectorAll('[data-toggle-brand]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const comm = btn.getAttribute('data-toggle-brand');
@@ -2977,30 +2732,24 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         data = await res.json();
         state.pricesCache[cacheKey] = data;
-      } catch (err) {
+      } catch (_) {
         if (reqId !== state.drawerPricesReqId) return;
-        container.innerHTML = `
-          <div style="padding:12px;border-radius:10px;background:var(--panen-surface-2);border:1px solid var(--panen-border);font-size:12px;color:var(--panen-muted);">
-            <i class="fa-solid fa-circle-info"></i> Data harga detail untuk ${escapeHtml(provinceName)} sedang disinkronkan. Klik <strong>Prediksi Lengkap 3 Bln</strong> di bawah untuk melihat seluruh komoditas.
-          </div>`;
+        container.innerHTML = `<div style="padding:12px;border:1px solid var(--panen-border);border-radius:4px;font-size:11.5px;color:var(--panen-muted);">Data harga detail untuk ${escapeHtml(provinceName)} sedang disinkronkan. Buka Prediksi 3 Bulan untuk tampilan penuh.</div>`;
         if (countEl) countEl.textContent = 'Offline';
         return;
       }
     }
 
-    // Race-safe guard: ignore stale responses if user changed region/dropdown while fetching
     if (reqId !== state.drawerPricesReqId) return;
-
     state.drawerPricesData = data;
     renderDrawerPricesUI();
 
     if (flashOnUpdate) {
       PanenUI.flashElement('#drawerLocCrumbWrap');
-      PanenUI.flashElement('#drawerPricesSection');
     }
   }
 
-  // ── Realtime Telemetry Tick & Countdown ──
+  // ── Realtime Telemetry Tick ──
   function handleRealtimeTick(data, meta) {
     state.realtimeData = data;
     state.countdown = POLL_SEC;
@@ -3009,17 +2758,12 @@
     const tickInfo = document.getElementById('legendTickInfo');
     if (tickInfo) {
       const tickLabel = data?.tick_id ? `Tick #${data.tick_id}` : `Tick #${meta?.tick || 1}`;
-      const clock = data?.server_time_wib || PanenUI.formatClockWIB();
-      tickInfo.textContent = `${tickLabel} · ${clock}`;
+      tickInfo.textContent = tickLabel;
     }
 
-    // Visual pulse on HUD & updated provinces on telemetry refresh
     if ((meta?.tick || 0) > 1 || meta?.manual) {
-      PanenUI.flashElement('#hudLegend');
       PanenUI.flashElement('#realtimeStreamBox');
-      const alertProvs = (data?.alerts || [])
-        .map(a => findProvinceObj(a.province))
-        .filter(Boolean);
+      const alertProvs = (data?.alerts || []).map(a => findProvinceObj(a.province)).filter(Boolean);
       triggerLiveMapRipple(alertProvs);
     }
   }
@@ -3028,22 +2772,19 @@
     const cd = document.getElementById('rtCountdown');
     const lbl = document.getElementById('rtStreamLabel');
     const dot = document.getElementById('rtBeaconDot');
-    const btn = document.getElementById('btnRtToggle');
     const ico = document.getElementById('rtToggleIcon');
     const txt = document.getElementById('rtToggleText');
 
     if (state.liveEnabled) {
       if (cd) cd.textContent = `${state.countdown}s`;
       if (lbl) lbl.textContent = 'LIVE';
-      if (dot) dot.className = 'panen-beacon beacon-aman';
-      if (btn) btn.classList.add('is-live');
+      if (dot) dot.classList.remove('is-paused');
       if (ico) ico.className = 'fa-solid fa-pause';
       if (txt) txt.textContent = 'Auto';
     } else {
-      if (cd) cd.textContent = 'PAUSED';
-      if (lbl) lbl.textContent = 'JEDA';
-      if (dot) dot.className = 'panen-beacon beacon-waspada';
-      if (btn) btn.classList.remove('is-live');
+      if (cd) cd.textContent = 'JEDA';
+      if (lbl) lbl.textContent = 'PAUSED';
+      if (dot) dot.classList.add('is-paused');
       if (ico) ico.className = 'fa-solid fa-play';
       if (txt) txt.textContent = 'Mulai';
     }
@@ -3057,7 +2798,6 @@
   }, 1000);
 
   // ── UI Event Bindings ──
-  // Mode Evaluasi Toggle
   function setEvalMode(mode) {
     if (state.evalMode === mode) return;
     state.evalMode = mode;
@@ -3069,69 +2809,46 @@
     updateHudCounters();
     restyleGeoLayer();
     renderProvinceBeacons();
-    PanenUI.flashElement('#hudLegend');
 
-    // Re-render open drawer so scores & status update live while preserving selected Desa/Tipe Pasar
     if (state.selectedContext && document.getElementById('regionDrawer').classList.contains('open')) {
       const preservedLoc = { ...state.drawerLoc };
       renderDrawerBase(state.selectedContext);
       state.drawerLoc = preservedLoc;
       initDrawerWilayahControls(state.selectedContext);
     }
-
-    if (mode === 'rice_only') {
-      PanenUI.toast('Mode Standar Beras Saja aktif — perhatikan perubahan warna di Papua & Maluku', 'warning', 3200);
-    } else {
-      PanenUI.toast('Mode Pangan Pokok Lokal aktif (Sagu Papua · Jagung NTT · Beras)', 'success', 2800);
-    }
   }
 
   document.getElementById('btnModeLocal').addEventListener('click', () => setEvalMode('local_adaptive'));
   document.getElementById('btnModeRice').addEventListener('click', () => setEvalMode('rice_only'));
 
-  // Papua Sagu vs Beras Spotlight Button
   document.getElementById('btnPapuaSpotlight').addEventListener('click', () => {
     state.stapleFilter = 'sagu';
     state.tierFilter = 'all';
-    document.querySelectorAll('#staplePills .staple-pill').forEach(b => b.classList.toggle('active', b.dataset.staple === 'sagu'));
+    document.querySelectorAll('#staplePills .staple-tab').forEach(b => b.classList.toggle('active', b.dataset.staple === 'sagu'));
     document.getElementById('activeStapleLabel').textContent = 'Sagu (Papua & Maluku)';
     updateHudCounters();
     restyleGeoLayer();
     renderProvinceBeacons();
     selectProvince('Papua', true);
-    PanenUI.toast('Fokus Papua (Sagu) — coba klik toggle "Standar Beras Saja" untuk melihat bias metrik beras!', 'info', 4000);
   });
 
-  // Staple Food Filter Pills
-  document.querySelectorAll('#staplePills .staple-pill').forEach((btn) => {
+  document.querySelectorAll('#staplePills .staple-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       const val = btn.dataset.staple || 'all';
       state.stapleFilter = val;
-      document.querySelectorAll('#staplePills .staple-pill').forEach(b => b.classList.toggle('active', b === btn));
-      const labels = {
-        all: 'Semua',
-        sagu: 'Sagu (Papua & Maluku)',
-        beras: 'Beras',
-        jagung: 'Jagung (NTT/Gorontalo)',
-        umbi: 'Umbi/Singkong',
-      };
+      document.querySelectorAll('#staplePills .staple-tab').forEach(b => b.classList.toggle('active', b === btn));
+      const labels = { all: 'Semua', sagu: 'Sagu', beras: 'Beras', jagung: 'Jagung', umbi: 'Umbi/Singkong' };
       document.getElementById('activeStapleLabel').textContent = labels[val] || val;
       restyleGeoLayer();
       renderProvinceBeacons();
-
-      // Smooth focus to iconic region when picking Sagu or Jagung
-      if (val === 'sagu') {
-        map.flyTo([-3.6, 134.5], 6, { duration: 0.9 });
-      } else if (val === 'jagung') {
-        map.flyTo([-6.5, 121.8], 6, { duration: 0.9 });
-      }
+      if (val === 'sagu') map.flyTo([-3.6, 134.5], 6, { duration: 0.85 });
+      else if (val === 'jagung') map.flyTo([-6.5, 121.8], 6, { duration: 0.85 });
     });
   });
 
-  // 4-Tier Legend Filter Chips
-  document.querySelectorAll('#legendChips .tier-chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const t = chip.dataset.tier || 'all';
+  document.querySelectorAll('#hudLegend .scale-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.tier || 'all';
       state.tierFilter = (state.tierFilter === t && t !== 'all') ? 'all' : t;
       updateHudCounters();
       restyleGeoLayer();
@@ -3139,7 +2856,6 @@
     });
   });
 
-  // Layer Mini Toggles
   document.getElementById('btnToggleBeacons').addEventListener('click', function () {
     state.showBeacons = !state.showBeacons;
     this.classList.toggle('active', state.showBeacons);
@@ -3149,9 +2865,6 @@
   document.getElementById('btnToggleFsvaLayer').addEventListener('click', function () {
     state.classicFsvaLayer = !state.classicFsvaLayer;
     this.classList.toggle('active', state.classicFsvaLayer);
-    document.getElementById('legendTitleText').textContent = state.classicFsvaLayer
-      ? 'Lapisan FSVA Nowcast Klasik (Skor 1–6)'
-      : 'Status Ketahanan 4-Tier (Klik untuk Filter)';
     restyleGeoLayer();
   });
 
@@ -3160,23 +2873,20 @@
     state.tierFilter = 'all';
     state.classicFsvaLayer = false;
     document.getElementById('btnToggleFsvaLayer').classList.remove('active');
-    document.querySelectorAll('#staplePills .staple-pill').forEach(b => b.classList.toggle('active', b.dataset.staple === 'all'));
+    document.querySelectorAll('#staplePills .staple-tab').forEach(b => b.classList.toggle('active', b.dataset.staple === 'all'));
     document.getElementById('activeStapleLabel').textContent = 'Semua';
     updateHudCounters();
     restyleGeoLayer();
     renderProvinceBeacons();
     closeRegionDrawer();
-    map.flyTo([-2.4, 118.0], 5, { duration: 0.85 });
+    map.flyTo([-2.4, 118.0], 5, { duration: 0.8 });
   });
 
-  // Collapse HUD panel (great for mobile & full-map viewing)
   document.getElementById('hudCollapseBtn').addEventListener('click', function () {
-    const panel = document.getElementById('hudControls');
-    const collapsed = panel.classList.toggle('collapsed');
+    const collapsed = document.getElementById('hudControls').classList.toggle('collapsed');
     this.innerHTML = collapsed ? '<i class="fa-solid fa-chevron-down"></i>' : '<i class="fa-solid fa-chevron-up"></i>';
   });
 
-  // Realtime controls in map HUD + sync with shared navbar live pill
   document.getElementById('btnRtToggle').addEventListener('click', () => {
     state.liveEnabled = PanenUI.toggleLive();
     state.countdown = POLL_SEC;
@@ -3196,31 +2906,44 @@
     const ico = document.getElementById('rtSyncIcon');
     ico.classList.add('fa-spin');
     await PanenUI.refreshRealtime(true);
-    setTimeout(() => ico.classList.remove('fa-spin'), 450);
+    setTimeout(() => ico.classList.remove('fa-spin'), 400);
   });
 
-  // Quick Jump Chips
-  document.querySelectorAll('#hudQuickJump .qjump-chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const target = chip.dataset.jump;
+  document.querySelectorAll('#hudQuickJump .jump-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.jump;
       if (target) selectProvince(target, true);
     });
   });
 
-  // Drawer Close Events
   document.getElementById('drawerCloseBtn').addEventListener('click', closeRegionDrawer);
   document.getElementById('drawerBackdrop').addEventListener('click', closeRegionDrawer);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeRegionDrawer();
-      document.getElementById('searchResults').classList.remove('open');
-    }
-  });
 
-  // Search Autocomplete
+  // ── Keyboard-Navigable Province / Kabupaten Search ──
   const searchInput = document.getElementById('regionSearchInput');
   const searchResults = document.getElementById('searchResults');
   const searchClearBtn = document.getElementById('searchClearBtn');
+
+  function selectSearchItem(chosen) {
+    if (!chosen) return;
+    searchInput.value = chosen.label;
+    searchClearBtn.classList.add('visible');
+    searchResults.classList.remove('open');
+    state.searchHighlightIdx = -1;
+    if (chosen.type === 'kabupaten' && chosen.layer) {
+      selectKabupatenLayer(chosen.layer, true);
+    } else {
+      selectProvince(chosen.province, true);
+    }
+  }
+
+  function updateSearchHighlight() {
+    searchResults.querySelectorAll('.search-opt').forEach((el, idx) => {
+      const active = idx === state.searchHighlightIdx;
+      el.classList.toggle('is-highlighted', active);
+      if (active) el.scrollIntoView({ block: 'nearest' });
+    });
+  }
 
   function renderSearchDropdown(query) {
     const q = normText(query);
@@ -3228,48 +2951,43 @@
 
     let matches;
     if (!q) {
-      // Show featured provinces when focused empty
       const featured = ['Papua', 'Papua Pegunungan', 'Maluku', 'Nusa Tenggara Timur', 'DKI Jakarta', 'Jawa Timur', 'Aceh', 'Sulawesi Selatan'];
       matches = state.searchIndex.filter(it => it.type === 'province' && featured.includes(it.label));
     } else {
-      matches = state.searchIndex.filter(it => it.searchStr.includes(q)).slice(0, 14);
+      matches = state.searchIndex.filter(it => it.searchStr.includes(q)).slice(0, 12);
     }
 
+    state.searchMatches = matches;
+    state.searchHighlightIdx = matches.length ? 0 : -1;
+
     if (!matches.length) {
-      searchResults.innerHTML = `<div style="padding:12px;font-size:12px;color:var(--panen-muted);text-align:center;">Wilayah tidak ditemukan untuk "${escapeHtml(query)}"</div>`;
+      searchResults.innerHTML = `<div style="padding:10px;font-size:11px;color:var(--panen-muted);text-align:center;">Tidak ditemukan: "${escapeHtml(query)}"</div>`;
       searchResults.classList.add('open');
       return;
     }
 
     searchResults.innerHTML = matches.map((m, idx) => {
       const obj = m.kabObj || m.provObj;
-      const st = getActiveStatus(obj);
       const col = getActiveColor(obj);
-      const b = stapleDisplayBadge(m.stapleGroup, m.staple);
+      const st = getActiveStatus(obj);
       return `
-        <button type="button" class="search-item" data-idx="${idx}" role="option">
-          <div class="search-item-main">
-            <span class="search-item-name">${escapeHtml(m.label)}</span>
-            <span class="search-item-sub">${m.type === 'province' ? 'Provinsi' : `Kab/Kota · ${escapeHtml(m.province)}`}</span>
+        <button type="button" class="search-opt ${idx === 0 ? 'is-highlighted' : ''}" data-idx="${idx}" role="option">
+          <div style="min-width:0;">
+            <div class="search-opt-title">${escapeHtml(m.label)}</div>
+            <div class="search-opt-sub">${m.type === 'province' ? 'Provinsi' : escapeHtml(m.province)}</div>
           </div>
-          <div class="search-item-meta">
-            <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:99px;background:var(--panen-surface-2);color:var(--panen-ink-2);">${escapeHtml(b.label.split(' ')[0])}</span>
-            <span style="width:8px;height:8px;border-radius:50%;background:${col};display:inline-block;" title="${escapeHtml(st)}"></span>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <span class="panen-mono" style="font-size:9.5px;color:var(--panen-muted);">${escapeHtml((m.staple || 'Beras').split(' ')[0])}</span>
+            <span style="width:8px;height:8px;border-radius:2px;background:${col};display:inline-block;" title="${escapeHtml(st)}"></span>
           </div>
         </button>`;
     }).join('');
 
-    searchResults.querySelectorAll('.search-item').forEach((btn, idx) => {
-      btn.addEventListener('click', () => {
-        const chosen = matches[idx];
-        searchInput.value = chosen.label;
-        searchClearBtn.classList.add('visible');
-        searchResults.classList.remove('open');
-        if (chosen.type === 'kabupaten' && chosen.layer) {
-          selectKabupatenLayer(chosen.layer, true);
-        } else {
-          selectProvince(chosen.province, true);
-        }
+    searchResults.querySelectorAll('.search-opt').forEach((btn, idx) => {
+      btn.addEventListener('click', () => selectSearchItem(matches[idx]));
+      btn.addEventListener('mouseenter', () => {
+        state.searchHighlightIdx = idx;
+        updateSearchHighlight();
       });
     });
 
@@ -3278,18 +2996,48 @@
 
   searchInput.addEventListener('input', (e) => renderSearchDropdown(e.target.value));
   searchInput.addEventListener('focus', () => renderSearchDropdown(searchInput.value));
-  searchClearBtn.addEventListener('click', () => {
-    searchInput.value = '';
-    searchClearBtn.classList.remove('visible');
-    searchResults.classList.remove('open');
-  });
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.search-box')) {
+  searchInput.addEventListener('keydown', (e) => {
+    if (!searchResults.classList.contains('open')) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (state.searchMatches.length) {
+        state.searchHighlightIdx = (state.searchHighlightIdx + 1) % state.searchMatches.length;
+        updateSearchHighlight();
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (state.searchMatches.length) {
+        state.searchHighlightIdx = (state.searchHighlightIdx - 1 + state.searchMatches.length) % state.searchMatches.length;
+        updateSearchHighlight();
+      }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (state.searchHighlightIdx >= 0 && state.searchMatches[state.searchHighlightIdx]) {
+        selectSearchItem(state.searchMatches[state.searchHighlightIdx]);
+      }
+    } else if (e.key === 'Escape') {
       searchResults.classList.remove('open');
     }
   });
 
-  // ── Apply URL Query Params (?province=... / ?region=... / ?staple=... / ?tier=...) ──
+  searchClearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    searchClearBtn.classList.remove('visible');
+    searchResults.classList.remove('open');
+    searchInput.focus();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#searchBox')) searchResults.classList.remove('open');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeRegionDrawer();
+      searchResults.classList.remove('open');
+    }
+  });
+
+  // ── URL Query Params Deep-Linking ──
   function applyUrlParams() {
     const params = new URLSearchParams(window.location.search);
     const staple = params.get('staple');
@@ -3303,16 +3051,16 @@
     };
 
     if (staple && ['sagu', 'beras', 'jagung', 'umbi'].includes(staple.toLowerCase())) {
-      const btn = document.querySelector(`#staplePills .staple-pill[data-staple="${staple.toLowerCase()}"]`);
+      const btn = document.querySelector(`#staplePills .staple-tab[data-staple="${staple.toLowerCase()}"]`);
       if (btn) btn.click();
     }
     if (tier) {
       const normTier = PanenUI.normalizeStatus(tier);
-      const chip = document.querySelector(`#legendChips .tier-chip[data-tier="${normTier}"]`);
+      const chip = document.querySelector(`#hudLegend .scale-item[data-tier="${normTier}"]`);
       if (chip) chip.click();
     }
     if (region) {
-      setTimeout(() => selectProvince(region, true, initLoc), 350);
+      setTimeout(() => selectProvince(region, true, initLoc), 320);
     }
   }
 
@@ -3322,7 +3070,7 @@
     const loaderOverlay = document.getElementById('loadingOverlay');
 
     try {
-      if (loaderText) loaderText.textContent = 'Mengambil GeoJSON 517 Kabupaten, FSVA & Profil Pangan Lokal...';
+      if (loaderText) loaderText.textContent = 'Mengambil GeoJSON 517 kabupaten, FSVA & indeks pangan lokal...';
 
       const [geoRes, fsvaRes, regionsRes] = await Promise.all([
         fetch(`${API}/api/geojson`),
@@ -3360,14 +3108,12 @@
         state.regionsData = { provinces: [], kabupaten_map: {}, summary: {} };
       }
 
-      if (loaderText) loaderText.textContent = 'Merender lapisan interaktif & radar status 4-tier...';
+      if (loaderText) loaderText.textContent = 'Merender lapisan kartografi 4-tier...';
 
-      // Pre-attach resolved metadata to each feature for fast restyling
       (state.geoJson.features || []).forEach((f) => {
         f._panenMeta = resolveFeatureMeta(f);
       });
 
-      // Render GeoJSON layer
       state.geoLayer = L.geoJSON(state.geoJson, {
         style: (feature) => computeFeatureStyle(feature, false, false),
         onEachFeature: (feature, layer) => {
@@ -3388,12 +3134,12 @@
 
               const tipHtml = `
                 <div style="font-weight:800;font-size:12px;">${escapeHtml(meta.displayKab)}</div>
-                <div style="font-size:10.5px;color:#94a3b8;">${escapeHtml(meta.displayProv)}</div>
+                <div style="font-size:10px;color:var(--panen-muted);">${escapeHtml(meta.displayProv)}</div>
                 <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
-                  <span style="width:7px;height:7px;border-radius:50%;background:${col};display:inline-block;"></span>
-                  <span><strong>${escapeHtml(st)}</strong> · Skor ${score}</span>
+                  <span style="width:7px;height:7px;border-radius:2px;background:${col};display:inline-block;"></span>
+                  <span><strong>${escapeHtml(st)}</strong> · Skor <span class="panen-mono">${score}</span></span>
                 </div>
-                <div style="margin-top:2px;color:#6ee7b7;font-size:11px;">Pangan Pokok: <strong>${escapeHtml(staple)}</strong></div>
+                <div style="margin-top:2px;font-size:10.5px;color:var(--panen-muted);">Pokok: <strong style="color:var(--panen-ink);">${escapeHtml(staple)}</strong></div>
               `;
               if (l.getTooltip()) {
                 l.setTooltipContent(tipHtml);
@@ -3407,9 +3153,7 @@
               l.setStyle(computeFeatureStyle(feature, false, l === state.selectedLayer));
               l.closeTooltip();
             },
-            click: () => {
-              selectKabupatenLayer(layer, true);
-            },
+            click: () => selectKabupatenLayer(layer, true),
           });
         },
       }).addTo(map);
@@ -3419,27 +3163,21 @@
       buildSearchIndex();
       applyUrlParams();
 
-      // Auto-collapse HUD on small mobile screens so map is clear immediately
       if (window.innerWidth <= 640) {
         document.getElementById('hudControls').classList.add('collapsed');
         document.getElementById('hudCollapseBtn').innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
       }
 
-      // Smoothly hide loader
       setTimeout(() => {
         loaderOverlay.classList.add('hidden');
-        setTimeout(() => { loaderOverlay.style.display = 'none'; }, 320);
-      }, 150);
-
+        setTimeout(() => { loaderOverlay.style.display = 'none'; }, 300);
+      }, 120);
     } catch (err) {
-      console.error('[PANEN-AI Peta]', err);
+      console.error('[PANEN-AI Atlas]', err);
       loaderOverlay.innerHTML = `
-        <i class="fa-solid fa-circle-exclamation" style="font-size:32px;color:#ef4444;"></i>
-        <div class="map-loader-title">Gagal Memuat Peta</div>
-        <div class="map-loader-sub" style="color:#fca5a5;">${escapeHtml(err.message)}</div>
-        <button type="button" class="panen-btn panen-btn-primary panen-btn-sm" onclick="window.location.reload()">
-          <i class="fa-solid fa-rotate"></i> Coba Muat Ulang
-        </button>`;
+        <div class="map-loader-title" style="color:#B91C1C;">Gagal Memuat Atlas</div>
+        <div class="map-loader-sub">${escapeHtml(err.message)}</div>
+        <button type="button" class="panen-btn panen-btn-primary panen-btn-sm" onclick="window.location.reload()">Muat Ulang</button>`;
     }
   }
 
